@@ -189,7 +189,6 @@ private struct AppearanceSection: View {
 /// wanting dark windows.
 private struct DockIconSection: View {
     @AppStorage(DockIconTheme.storageKey) private var themeRaw = DockIconTheme.auto.rawValue
-    @AppStorage(DockIcon.glassKey) private var glass = true
 
     private var theme: DockIconTheme { DockIconTheme(rawValue: themeRaw) ?? .auto }
 
@@ -204,7 +203,6 @@ private struct DockIconSection: View {
                     ForEach(DockIconTheme.allCases) { option in
                         DockIconChoice(
                             option: option,
-                            glass: glass,
                             isSelected: option == theme
                         ) {
                             themeRaw = option.rawValue
@@ -213,24 +211,12 @@ private struct DockIconSection: View {
                     }
                 }
             }
-
-            SettingsRow(
-                title: L("Liquid Glass"),
-                subtitle: L("A lit edge, a soft sheen and a shadow under the mark. It fades out on its own at small sizes, so the Dock stays legible.")
-            ) {
-                Toggle("", isOn: Binding(
-                    get: { glass },
-                    set: { glass = $0; DockIcon.apply() }
-                ))
-                .labelsHidden()
-            }
         }
     }
 }
 
 private struct DockIconChoice: View {
     let option: DockIconTheme
-    let glass: Bool
     let isSelected: Bool
     let action: () -> Void
 
@@ -241,7 +227,7 @@ private struct DockIconChoice: View {
         Button(action: action) {
             VStack(spacing: 6) {
                 Group {
-                    if let image = DockIcon.preview(theme: option, glass: glass) {
+                    if let image = DockIcon.preview(theme: option) {
                         Image(nsImage: image).resizable()
                     } else {
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
@@ -327,10 +313,6 @@ private struct GeneralSection: View {
 // MARK: - Language
 
 private struct LanguageSection: View {
-    @AppStorage(AppLanguage.storageKey) private var raw = AppLanguage.system.rawValue
-
-    private var language: AppLanguage { AppLanguage(rawValue: raw) ?? .system }
-
     var body: some View {
         SettingsCard() {
             SettingsRow(
@@ -338,19 +320,34 @@ private struct LanguageSection: View {
                 subtitle: L("Applies right away — no need to restart."),
                 isFirst: true
             ) {
-                Picker("", selection: Binding(
-                    get: { language },
-                    set: { chosen in
-                        AppLanguage.apply(chosen)
-                        Localizer.shared.set(chosen)
-                    }
-                )) {
-                    ForEach(AppLanguage.allCases) { Text($0.label).tag($0) }
-                }
-                .labelsHidden()
-                .fixedSize()
+                LanguagePicker()
             }
         }
+    }
+}
+
+/// The interface language menu, shared by Settings and the welcome sheet.
+///
+/// The welcome sheet carries it too because someone who doesn't read the
+/// language macOS picked for them should not have to find Settings first.
+struct LanguagePicker: View {
+    @AppStorage(AppLanguage.storageKey) private var raw = AppLanguage.system.rawValue
+
+    private var language: AppLanguage { AppLanguage(rawValue: raw) ?? .system }
+
+    var body: some View {
+        Picker("", selection: Binding(
+            get: { language },
+            set: { chosen in
+                AppLanguage.apply(chosen)
+                Localizer.shared.set(chosen)
+            }
+        )) {
+            ForEach(AppLanguage.allCases) { Text($0.label).tag($0) }
+        }
+        .labelsHidden()
+        .fixedSize()
+        .accessibilityLabel(L("Interface Language"))
     }
 }
 

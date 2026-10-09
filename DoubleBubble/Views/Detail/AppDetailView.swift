@@ -38,7 +38,7 @@ struct AppDetailView: View {
         }
         .background(palette.windowBackground)
         .navigationTitle(app.name)
-        .toolbar { toolbar }
+        .toolbar { toolbar.withoutGlass() }
     }
 
     // MARK: - List

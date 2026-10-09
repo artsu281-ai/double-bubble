@@ -142,8 +142,9 @@ The settings icon in the top-right of the main window (or ⌘,):
   interface density (Comfortable/Compact).
 - **General** — launch at login, notifications on launch failure, checking
   for updates.
-- **Language** — interface language (EN/RU/System); switching requires a
-  relaunch, and the app will tell you so itself.
+- **Language** — interface language (System/English/Русский/Кыргызча);
+  it switches right away, no relaunch. The same menu is at the top of the
+  welcome window on first launch.
 - **Advanced** — advanced library settings.
 - **About** — version, publisher, and a manual update check.
 

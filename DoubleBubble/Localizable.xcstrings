@@ -9,6 +9,12 @@
             "state": "translated",
             "value": " После этого у приложения не останется аккаунтов, пока вы не добавите новый."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": " Сиз жаңысын кайра кошмоюнча, бул колдонмодо бир да аккаунт калбайт."
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
             "state": "translated",
             "value": "%@ — аккаунтов: %lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ — %lld аккаунтта"
+          }
         }
       }
     },
@@ -31,6 +43,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ — такие имена уже есть. Аккаунты различаются не только именем, так что всё сработает, просто читать будет сложнее."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ — мындай аталыштар бар. Аккаунттар аты менен гана айырмаланбайт, андыктан баары иштейт — жөн гана окуу кыйыныраак болот."
           }
         }
       }
@@ -43,6 +61,12 @@
             "state": "translated",
             "value": "У «%@» уже есть аккаунт на собственном профиле"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» өз профилинде мурунтан эле аккаунту бар"
+          }
         }
       }
     },
@@ -53,6 +77,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "У «%@» уже есть аккаунт на собственном профиле."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» өз профилинде мурунтан эле аккаунту бар."
           }
         }
       }
@@ -65,6 +95,12 @@
             "state": "translated",
             "value": "%@ не запускается в двух аккаунтах"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ эки аккаунт менен иштей албайт"
+          }
         }
       }
     },
@@ -75,6 +111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ копия"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ көчүрмөсү"
           }
         }
       }
@@ -87,6 +129,12 @@
             "state": "translated",
             "value": "свободно %@"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ бош"
+          }
         }
       }
     },
@@ -97,6 +145,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "«%@» установлен и умеет работать с двумя аккаунтами"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» орнотулган жана эки аккаунт менен иштей алат"
           }
         }
       }
@@ -109,6 +163,12 @@
             "state": "translated",
             "value": "Вместо %@ подставляется номер."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ордуна номер коюлат."
+          }
         }
       }
     },
@@ -119,6 +179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ из %@"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%2$@ ичинен %1$@"
           }
         }
       }
@@ -131,6 +197,12 @@
             "state": "translated",
             "value": "По %@ на аккаунт."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ар бир аккаунтка %@."
+          }
         }
       }
     },
@@ -142,6 +214,12 @@
             "state": "translated",
             "value": "%@ — пока нет аккаунтов"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ — азырынча аккаунттар жок"
+          }
         }
       }
     },
@@ -152,6 +230,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, запущено аккаунтов: %lld из %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@, иштеп жаткан аккаунттар: %3$lld ичинен %2$lld"
           }
         }
       }
@@ -174,6 +258,12 @@
             "state": "translated",
             "value": "Аккаунтов: %lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунт"
+          }
         }
       }
     },
@@ -184,6 +274,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открыто аккаунтов: %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунт ачык"
           }
         }
       }
@@ -196,6 +292,12 @@
             "state": "translated",
             "value": "Открыто аккаунтов: %lld — все будут остановлены."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунт ачык — баары токтотулат."
+          }
         }
       }
     },
@@ -206,6 +308,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ещё открыто аккаунтов: %lld. Они продолжат работать в фоне — Double Bubble снова подключится к ним при следующем запуске."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунт дагы эле ачык. Алар фондо иштей берет — Double Bubble кийинки жолу ишке киргенде аларга кайра туташат."
           }
         }
       }
@@ -218,6 +326,12 @@
             "state": "translated",
             "value": "Аккаунтов «%2$@»: %1$lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%2$@» аккаунттары: %1$lld"
+          }
         }
       }
     },
@@ -228,6 +342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Приложений с известным способом изоляции: %lld."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Изоляциялоо жолу белгилүү болгон колдонмолор: %lld."
           }
         }
       }
@@ -240,6 +360,12 @@
             "state": "translated",
             "value": "%lld из %lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%2$lld ичинен %1$lld"
+          }
         }
       }
     },
@@ -250,6 +376,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аккаунтов: %lld из %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттар: %2$lld ичинен %1$lld"
           }
         }
       }
@@ -262,6 +394,12 @@
             "state": "translated",
             "value": "Запущено аккаунтов: %lld из %lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштеп жаткан аккаунттар: %2$lld ичинен %1$lld"
+          }
         }
       }
     },
@@ -272,6 +410,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Из них запущено: %lld — они будут остановлены."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алардын ичинен %lld иштеп жатат — алар токтотулат."
           }
         }
       }
@@ -284,6 +428,12 @@
             "state": "translated",
             "value": "Запущено: %lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштеп жатат: %lld"
+          }
         }
       }
     },
@@ -294,6 +444,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выбрано: %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тандалды: %lld"
           }
         }
       }
@@ -306,6 +462,12 @@
             "state": "translated",
             "value": "из них с запущенными: %lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "алардын ичинен иштеп жаткандары: %lld"
+          }
         }
       }
     },
@@ -315,6 +477,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "01, 02, 03"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "01, 02, 03"
           }
         }
@@ -328,6 +496,12 @@
             "state": "translated",
             "value": "1, 2, 3"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1, 2, 3"
+          }
         }
       }
     },
@@ -338,6 +512,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Клон: делит место с приложением, с которого сделан. Собственного места занимает почти нисколько, и точную величину не назовёт ни одно средство в системе."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Клон: өзү жасалган колдонмо менен орунду чогуу колдонот. Өзүнө дээрлик орун ээлебейт жана бул тутумдагы бир да курал анын канчалык аз экенин так айта албайт."
           }
         }
       }
@@ -350,6 +530,12 @@
             "state": "translated",
             "value": "Копия существующего аккаунта"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Учурдагы аккаунттун көчүрмөсү"
+          }
         }
       }
     },
@@ -361,16 +547,11 @@
             "state": "translated",
             "value": "Копия «%@»"
           }
-        }
-      }
-    },
-    "A lit edge, a soft sheen and a shadow under the mark. It fades out on its own at small sizes, so the Dock stays legible.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
+        },
+        "ky": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Лёгкая обводка сверху, мягкий блеск и тень под значком. При уменьшении масштаба эффект сам сходит на нет, чтобы значок оставался чётким в Dock."
+            "state": "needs_review",
+            "value": "«%@» көчүрмөсү"
           }
         }
       }
@@ -383,6 +564,12 @@
             "state": "translated",
             "value": "Новый аккаунт %@ с копией данных оригинала."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтарынын көчүрмөсү менен жаңы %@ аккаунту."
+          }
         }
       }
     },
@@ -393,6 +580,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отдельный вход со своими данными."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Өз маалыматтары менен өзүнчө кирүү."
           }
         }
       }
@@ -405,6 +598,12 @@
             "state": "translated",
             "value": "АККАУНТЫ"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "АККАУНТТАР"
+          }
         }
       }
     },
@@ -415,6 +614,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "О приложении"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо жөнүндө"
           }
         }
       }
@@ -427,6 +632,12 @@
             "state": "translated",
             "value": "Около %@ данных"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Болжол менен %@ маалымат"
+          }
         }
       }
     },
@@ -438,6 +649,12 @@
             "state": "translated",
             "value": "Будет скопировано около %@"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Болжол менен %@ көчүрүлөт"
+          }
         }
       }
     },
@@ -447,6 +664,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "Аккаунт"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "Аккаунт"
           }
         }
@@ -460,6 +683,12 @@
             "state": "translated",
             "value": "Данные аккаунта"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт маалыматтары"
+          }
         }
       }
     },
@@ -470,6 +699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аккаунт запущен"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт иштеп жатат"
           }
         }
       }
@@ -482,6 +717,12 @@
             "state": "translated",
             "value": "Аккаунты"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттар"
+          }
         }
       }
     },
@@ -492,6 +733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Добавить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кошуу"
           }
         }
       }
@@ -504,6 +751,12 @@
             "state": "translated",
             "value": "Добавить «%@»"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» кошуу"
+          }
         }
       }
     },
@@ -514,6 +767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Добавить «%@» вместо этого"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Анын ордуна «%@» кошуу"
           }
         }
       }
@@ -526,6 +785,12 @@
             "state": "translated",
             "value": "Добавить аккаунт"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт кошуу"
+          }
         }
       }
     },
@@ -536,6 +801,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Добавить приложение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо кошуу"
           }
         }
       }
@@ -548,6 +819,12 @@
             "state": "translated",
             "value": "Добавить приложение…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо кошуу…"
+          }
         }
       }
     },
@@ -558,6 +835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Добавить приложение…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо кошуу…"
           }
         }
       }
@@ -570,6 +853,12 @@
             "state": "translated",
             "value": "Добавьте второй аккаунт, чтобы работать в обоих одновременно — у каждого свой вход и свои данные."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ушул аккаунт менен катар иштетүү үчүн экинчи аккаунт кошуңуз — ар биринин өз кирүүсү жана өз маалыматтары болот."
+          }
         }
       }
     },
@@ -580,6 +869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Добавьте аккаунт, чтобы запускать это приложение через Double Bubble."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул колдонмону Double Bubble аркылуу ишке киргизүү үчүн аккаунт кошуңуз."
           }
         }
       }
@@ -592,6 +887,12 @@
             "state": "translated",
             "value": "Добавьте приложение, чтобы запустить рядом второй полностью отдельный аккаунт."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жанына толугу менен өзүнчө экинчи аккаунтту ишке киргизүү үчүн колдонмо кошуңуз."
+          }
         }
       }
     },
@@ -602,6 +903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Добавить приложение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо кошуу"
           }
         }
       }
@@ -614,6 +921,12 @@
             "state": "translated",
             "value": "Добавить ещё один аккаунт рядом с этим"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Мунун жанына дагы бир аккаунт кошуу"
+          }
         }
       }
     },
@@ -624,6 +937,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дополнительно"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кошумча"
           }
         }
       }
@@ -636,6 +955,12 @@
             "state": "translated",
             "value": "Дополнительно"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кошумча жөндөөлөр"
+          }
         }
       }
     },
@@ -646,6 +971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Баары"
           }
         }
       }
@@ -658,6 +989,12 @@
             "state": "translated",
             "value": "Все %lld аккаунтов удаляются из списка."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык %lld аккаунт тизмеден чыгарылат."
+          }
         }
       }
     },
@@ -668,6 +1005,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все аккаунты"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык аккаунттар"
           }
         }
       }
@@ -680,6 +1023,12 @@
             "state": "translated",
             "value": "Всё в порядке"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Баары жайында"
+          }
         }
       }
     },
@@ -690,6 +1039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все аккаунты запущены"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык аккаунттар иштеп жатат"
           }
         }
       }
@@ -702,6 +1057,12 @@
             "state": "translated",
             "value": "Всего у «%@»"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» боюнча бардыгы"
+          }
         }
       }
     },
@@ -712,6 +1073,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Уже добавлено"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Мурунтан эле кошулган"
           }
         }
       }
@@ -724,6 +1091,12 @@
             "state": "translated",
             "value": "Уже занят другим аккаунтом"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Башка аккаунтта колдонулууда"
+          }
         }
       }
     },
@@ -734,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Янтарный"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Янтарь"
           }
         }
       }
@@ -746,6 +1125,12 @@
             "state": "translated",
             "value": "Так уже называется другой аккаунт."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Мындай аталыштагы башка аккаунт бар."
+          }
         }
       }
     },
@@ -756,6 +1141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Этот цвет уже занят другим аккаунтом."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул түстү башка аккаунт колдонуп жатат."
           }
         }
       }
@@ -768,6 +1159,12 @@
             "state": "translated",
             "value": "Этот цвет уже занят другим аккаунтом."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул түстү башка аккаунт колдонуп жатат."
+          }
         }
       }
     },
@@ -778,6 +1175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Любое приложение всё равно можно добавить через «Выбрать другое…»."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Каалаган колдонмону «Башкасын тандоо…» аркылуу кошууга болот."
           }
         }
       }
@@ -790,6 +1193,12 @@
             "state": "translated",
             "value": "Копия приложения"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо көчүрмөсү"
+          }
         }
       }
     },
@@ -800,6 +1209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Настройки приложения"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо жөндөөлөрү"
           }
         }
       }
@@ -812,6 +1227,12 @@
             "state": "translated",
             "value": "Оформление"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көрүнүш"
+          }
         }
       }
     },
@@ -822,6 +1243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Приложение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо"
           }
         }
       }
@@ -834,6 +1261,12 @@
             "state": "translated",
             "value": "Приложение не найдено"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо табылган жок"
+          }
         }
       }
     },
@@ -844,6 +1277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Приложение не найдено"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо табылган жок"
           }
         }
       }
@@ -856,6 +1295,12 @@
             "state": "translated",
             "value": "Приложения нет на прежнем месте"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо мурунку ордунда табылган жок"
+          }
         }
       }
     },
@@ -866,6 +1311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Приложения"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмолор"
           }
         }
       }
@@ -878,6 +1329,12 @@
             "state": "translated",
             "value": "Установленные приложения, которые можно запустить дважды"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул Mac’та эки жолу ишке киргизүүгө мүмкүн болгон колдонмолор"
+          }
         }
       }
     },
@@ -888,6 +1345,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Приложения на этом Mac, которые Double Bubble умеет разделять."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул Mac’тагы Double Bubble бөлүп иштете алган колдонмолор."
           }
         }
       }
@@ -900,6 +1363,12 @@
             "state": "translated",
             "value": "Применяется сразу — перезапуск не нужен."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дароо колдонулат — кайра иштетүүнүн кереги жок."
+          }
         }
       }
     },
@@ -910,6 +1379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Действует, пока Double Bubble запущен. Когда он не запущен, macOS показывает значок, встроенный в приложение."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble иштеп турганда колдонулат. Ал иштебей турганда, macOS колдонмонун өзүнө камтылган сүрөтчөнү көрсөтөт."
           }
         }
       }
@@ -922,6 +1397,12 @@
             "state": "translated",
             "value": "Приложения"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмолор"
+          }
         }
       }
     },
@@ -932,6 +1413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Собственный аккаунт приложения"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмонун өз аккаунту"
           }
         }
       }
@@ -944,6 +1431,12 @@
             "state": "translated",
             "value": "Раз в день проверяет на GitHub, не вышла ли новая версия — ничего не скачивается и не устанавливается автоматически. Это единственный случай, когда Double Bubble обращается к сети, и запрос не содержит никаких данных о вас или ваших аккаунтах."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Күнүнө бир жолу GitHub аркылуу жаңы версия бар-жогун текшерет — сиз үчүн эч нерсе жүктөлүп алынбайт же орнотулбайт. Бул Double Bubble тармакты колдонгон жалгыз учур, жана суроо-талапта сиз же сиз иштеткен аккаунттар жөнүндө эч кандай маалымат болбойт."
+          }
         }
       }
     },
@@ -954,6 +1447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Автоматически"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Автоматтык"
           }
         }
       }
@@ -966,6 +1465,12 @@
             "state": "translated",
             "value": "Назад"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Артка"
+          }
         }
       }
     },
@@ -976,6 +1481,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Крупнее аватары, просторнее кнопки. Хорошо подходит, если приложений немного."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Чоңураак аватарлар жана кененирээк баскычтар. Колдонмолор аз болгон учурда эң жакшы."
           }
         }
       }
@@ -988,6 +1499,12 @@
             "state": "translated",
             "value": "С нуля"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Башынан"
+          }
         }
       }
     },
@@ -998,6 +1515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пустые аккаунты"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бош аккаунттар"
           }
         }
       }
@@ -1010,6 +1533,12 @@
             "state": "translated",
             "value": "Показать «%@» поверх остальных"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» алдыга чыгаруу"
+          }
         }
       }
     },
@@ -1020,6 +1549,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать поверх"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алдыга чыгаруу"
           }
         }
       }
@@ -1032,6 +1567,12 @@
             "state": "translated",
             "value": "По последнему запуску"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Акыркы ачылганы боюнча"
+          }
         }
       }
     },
@@ -1042,6 +1583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "По имени"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аты боюнча"
           }
         }
       }
@@ -1054,6 +1601,12 @@
             "state": "translated",
             "value": "По добавлению"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кошулган убактысы боюнча"
+          }
         }
       }
     },
@@ -1064,6 +1617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отмена"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жокко чыгаруу"
           }
         }
       }
@@ -1076,6 +1635,12 @@
             "state": "translated",
             "value": "Это приложение нельзя запустить дважды"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул колдонмону эки жолу ишке киргизүүгө болбойт"
+          }
         }
       }
     },
@@ -1086,6 +1651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нельзя запустить дважды"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эки жолу ишке киргизүүгө болбойт"
           }
         }
       }
@@ -1098,6 +1669,12 @@
             "state": "translated",
             "value": "Дважды не запустить — попробуйте %@"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эки жолу ишке киргизүүгө болбойт — %@ байкап көрүңүз"
+          }
         }
       }
     },
@@ -1108,6 +1685,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не запускается в двух аккаунтах"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эки аккаунт менен иштетүүгө болбойт"
           }
         }
       }
@@ -1120,6 +1703,12 @@
             "state": "translated",
             "value": "Проверить сейчас"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азыр текшерүү"
+          }
         }
       }
     },
@@ -1130,6 +1719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверка обновлений"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңыртууларды текшерүү"
           }
         }
       }
@@ -1142,6 +1737,12 @@
             "state": "translated",
             "value": "Проверяю загруженное…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жүктөлгөн файл текшерилүүдө…"
+          }
         }
       }
     },
@@ -1152,6 +1753,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выбрать"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тандоо"
           }
         }
       }
@@ -1164,6 +1771,12 @@
             "state": "translated",
             "value": "Выбрать другое…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Башкасын тандоо…"
+          }
         }
       }
     },
@@ -1174,6 +1787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выбрать картинку для «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» үчүн сүрөт тандоо"
           }
         }
       }
@@ -1186,6 +1805,12 @@
             "state": "translated",
             "value": "Выберите приложение"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо тандаңыз"
+          }
         }
       }
     },
@@ -1196,6 +1821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выберите приложение слева или добавьте новое."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Каптал тилкеден колдонмо тандаңыз же жаңысын кошуңуз."
           }
         }
       }
@@ -1208,6 +1839,12 @@
             "state": "translated",
             "value": "Выберите приложение, чтобы завести для него второй отдельный аккаунт"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Экинчи өзүнчө аккаунт ачуу үчүн колдонмо тандаңыз"
+          }
         }
       }
     },
@@ -1218,6 +1855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выберите приложение из списка"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тизмеден колдонмо тандаңыз"
           }
         }
       }
@@ -1230,6 +1873,12 @@
             "state": "translated",
             "value": "Выбрать…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тандоо…"
+          }
         }
       }
     },
@@ -1240,6 +1889,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Очистить данные «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» маалыматтарын тазалоо"
           }
         }
       }
@@ -1252,6 +1907,12 @@
             "state": "translated",
             "value": "Очистить данные"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтарды тазалоо"
+          }
         }
       }
     },
@@ -1262,6 +1923,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Очистить данные «%@»?"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» маалыматтары тазалансынбы?"
           }
         }
       }
@@ -1274,6 +1941,12 @@
             "state": "translated",
             "value": "Очистить данные…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтарды тазалоо…"
+          }
         }
       }
     },
@@ -1284,6 +1957,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Очистить данные «%@»?"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» маалыматтары тазалансынбы?"
           }
         }
       }
@@ -1296,6 +1975,12 @@
             "state": "translated",
             "value": "Очистить поиск"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Издөөнү тазалоо"
+          }
         }
       }
     },
@@ -1306,6 +1991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Снять выделение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тандоону алып салуу"
           }
         }
       }
@@ -1318,6 +2009,12 @@
             "state": "translated",
             "value": "Очищает список приложений вместе с именами и цветами аккаунтов. Всё запущенное сначала останавливается. Сами приложения и их данные на диске не трогаются."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмолордун тизмесин аккаунттардын аттары жана түстөрү менен кошо тазалайт. Иштеп жаткандардын баары алгач токтотулат. Колдонмолордун өздөрүнө жана алардын дисктеги маалыматтарына тийилбейт."
+          }
         }
       }
     },
@@ -1328,6 +2025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Очистить…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тазалоо…"
           }
         }
       }
@@ -1340,6 +2043,12 @@
             "state": "translated",
             "value": "Цвет"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түс"
+          }
         }
       }
     },
@@ -1350,6 +2059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Цвет"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түс"
           }
         }
       }
@@ -1362,6 +2077,12 @@
             "state": "translated",
             "value": "Цвета"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түстөр"
+          }
         }
       }
     },
@@ -1372,6 +2093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Просторно"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кенен"
           }
         }
       }
@@ -1384,6 +2111,12 @@
             "state": "translated",
             "value": "Компактно"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Чакан"
+          }
         }
       }
     },
@@ -1394,6 +2127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тёплая глина и крем ConstantaAI — оттенок приложения без перекраски системных элементов."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ConstantaAI’дын жылуу чопо жана крем түстөрү — тутум элементтерин кайра боёбостон колдонмого өң берет."
           }
         }
       }
@@ -1406,6 +2145,12 @@
             "state": "translated",
             "value": "Копия"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көчүрмө"
+          }
         }
       }
     },
@@ -1416,6 +2161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скопировать путь к данным"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтардын жолун көчүрүү"
           }
         }
       }
@@ -1428,6 +2179,12 @@
             "state": "translated",
             "value": "Копировать из"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Мындан көчүрүү"
+          }
         }
       }
     },
@@ -1438,6 +2195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Взять у оригинала"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түп нускадан көчүрүү"
           }
         }
       }
@@ -1450,6 +2213,12 @@
             "state": "translated",
             "value": "Копировать и передавать каталог данных"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көчүрүү жана маалыматтар каталогун өткөрүү"
+          }
         }
       }
     },
@@ -1460,6 +2229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Копировать приложение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмону көчүрүү"
           }
         }
       }
@@ -1472,6 +2247,12 @@
             "state": "translated",
             "value": "Не удалось открыть"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ачууга мүмкүн болгон жок"
+          }
         }
       }
     },
@@ -1482,6 +2263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось создать аккаунт"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунтту түзүүгө мүмкүн болгон жок"
           }
         }
       }
@@ -1494,6 +2281,12 @@
             "state": "translated",
             "value": "Касается запуска из строки меню, где нет окна, чтобы показать ошибку."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Катаны көрсөтө турган терезе жок болгон меню тилкесинен ишке киргизүүгө тиешелүү."
+          }
         }
       }
     },
@@ -1504,6 +2297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Всегда кремовая плитка"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дайыма крем түстөгү плитка"
           }
         }
       }
@@ -1516,6 +2315,12 @@
             "state": "translated",
             "value": "Создать"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түзүү"
+          }
         }
       }
     },
@@ -1526,6 +2331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создать аккаунтов: %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунт түзүү"
           }
         }
       }
@@ -1538,6 +2349,12 @@
             "state": "translated",
             "value": "Создать несколько аккаунтов «%@»"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир нече «%@» аккаунтун түзүү"
+          }
         }
       }
     },
@@ -1548,6 +2365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создать несколько…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир нечесин түзүү…"
           }
         }
       }
@@ -1560,6 +2383,12 @@
             "state": "translated",
             "value": "Создать по пресету"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Пресет боюнча түзүү"
+          }
         }
       }
     },
@@ -1570,6 +2399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создать аккаунт"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт түзүү"
           }
         }
       }
@@ -1582,6 +2417,12 @@
             "state": "translated",
             "value": "Создать аккаунты"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттарды түзүү"
+          }
         }
       }
     },
@@ -1592,6 +2433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создать копию"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көчүрмөсүн түзүү"
           }
         }
       }
@@ -1604,6 +2451,12 @@
             "state": "translated",
             "value": "Создан"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түзүлдү"
+          }
         }
       }
     },
@@ -1614,6 +2467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создано аккаунтов: %lld."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунт түзүлдү."
           }
         }
       }
@@ -1626,6 +2485,12 @@
             "state": "translated",
             "value": "Создано %lld из %lld"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%2$lld ичинен %1$lld түзүлдү"
+          }
         }
       }
     },
@@ -1636,6 +2501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создаётся"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түзүлүүдө"
           }
         }
       }
@@ -1648,6 +2519,12 @@
             "state": "translated",
             "value": "Создание аккаунтов"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттар түзүлүүдө"
+          }
         }
       }
     },
@@ -1658,6 +2535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Создаётся…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түзүлүүдө…"
           }
         }
       }
@@ -1670,6 +2553,12 @@
             "state": "translated",
             "value": "Другой цвет"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Башка түс"
+          }
         }
       }
     },
@@ -1680,6 +2569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тёмное"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Караңгы"
           }
         }
       }
@@ -1692,6 +2587,12 @@
             "state": "translated",
             "value": "Данные"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтар"
+          }
         }
       }
     },
@@ -1702,6 +2603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Папка данных"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтар папкасы"
           }
         }
       }
@@ -1714,6 +2621,12 @@
             "state": "translated",
             "value": "Обычное"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Демейки"
+          }
         }
       }
     },
@@ -1724,6 +2637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Джинсовый"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Джинс"
           }
         }
       }
@@ -1736,6 +2655,12 @@
             "state": "translated",
             "value": "Плотность"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тыгыздык"
+          }
         }
       }
     },
@@ -1745,6 +2670,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "Диск"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "Диск"
           }
         }
@@ -1758,6 +2689,12 @@
             "state": "translated",
             "value": "Занято на диске"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дисктин колдонулушу"
+          }
         }
       }
     },
@@ -1768,6 +2705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Место на диске по аккаунтам"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт боюнча диск колдонулушу"
           }
         }
       }
@@ -1780,6 +2723,12 @@
             "state": "translated",
             "value": "Значок в Dock"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dock сүрөтчөсү"
+          }
         }
       }
     },
@@ -1791,6 +2740,12 @@
             "state": "translated",
             "value": "Готово"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Даяр"
+          }
         }
       }
     },
@@ -1800,6 +2755,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "Double Bubble"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "Double Bubble"
           }
         }
@@ -1813,6 +2774,12 @@
             "state": "translated",
             "value": "Double Bubble %@"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble %@"
+          }
         }
       }
     },
@@ -1823,6 +2790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Доступна версия Double Bubble %@ — скачайте её со страницы релиза."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble %@ жеткиликтүү — аны релиз барагынан жүктөп алыңыз."
           }
         }
       }
@@ -1835,6 +2808,12 @@
             "state": "translated",
             "value": "Доступна версия Double Bubble %@."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble %@ жеткиликтүү."
+          }
         }
       }
     },
@@ -1845,6 +2824,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Справка Double Bubble"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble жардамы"
           }
         }
       }
@@ -1857,6 +2842,12 @@
             "state": "translated",
             "value": "Double Bubble больше не находит «%@» там, где приложение было раньше. Его могли переместить, переименовать или обновить под новым именем."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble «%@» колдонмосун мурунку ордунан таппай жатат. Ал жылдырылган, аты өзгөртүлгөн же жаңы ат менен жаңыртылган болушу мүмкүн."
+          }
         }
       }
     },
@@ -1867,6 +2858,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Double Bubble больше не находит это приложение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble бул колдонмону таппай жатат"
           }
         }
       }
@@ -1879,6 +2876,12 @@
             "state": "translated",
             "value": "Double Bubble не может определить, как это приложение хранит данные."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble бул колдонмо өз маалыматтарын кантип сактай турганын аныктай алган жок."
+          }
         }
       }
     },
@@ -1889,6 +2892,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Double Bubble не смог прочитать свою библиотеку и поэтому ничего не менял: ни один аккаунт, ни его данные, ни копии приложений не тронуты, и ничего не перезаписано. Выходить безопасно. Библиотека хранится под ключом com.doublebubble.library в настройках приложения, копия — в ~/.double_bubble/library.json."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble өз китепканасын окуй алган жок, ошондуктан эч нерсени өзгөрткөн жок: бир дагы аккаунтка, маалыматка же колдонмо көчүрмөсүнө тийилген жок жана эч нерсе кайра жазылган жок. Чыгуу коопсуз. Китепкана бул колдонмонун жөндөөлөрүндө com.doublebubble.library астында сакталат, ал эми көчүрмөсү ~/.double_bubble/library.json дарегинде жайгашкан."
           }
         }
       }
@@ -1901,6 +2910,12 @@
             "state": "translated",
             "value": "Загружаю Double Bubble %@…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble %@ жүктөлүүдө…"
+          }
         }
       }
     },
@@ -1911,6 +2926,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перетащите сюда приложение, чтобы управлять им через Double Bubble."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble аркылуу башкаруу үчүн колдонмону бул жерге сүйрөп келиңиз."
           }
         }
       }
@@ -1923,6 +2944,12 @@
             "state": "translated",
             "value": "Дублировать «%@»"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» көчүрмөсүн жасоо"
+          }
         }
       }
     },
@@ -1933,6 +2960,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дублировать «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» көчүрмөсүн жасоо"
           }
         }
       }
@@ -1945,6 +2978,12 @@
             "state": "translated",
             "value": "Дублирование «%@»"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» көчүрмөсү жасалууда"
+          }
         }
       }
     },
@@ -1955,6 +2994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аккаунты работают одновременно, у каждого свой вход и свои данные."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттар бир убакта иштейт, ар биринин өз кирүүсү жана өз маалыматтары болот."
           }
         }
       }
@@ -1967,6 +3012,12 @@
             "state": "translated",
             "value": "Редактирование аккаунта"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунтту түзөтүү"
+          }
         }
       }
     },
@@ -1977,6 +3028,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Изменить аккаунт…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунтту түзөтүү…"
           }
         }
       }
@@ -1989,6 +3046,12 @@
             "state": "translated",
             "value": "Изменить…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түзөтүү…"
+          }
         }
       }
     },
@@ -1999,6 +3062,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Введите имя аккаунта"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттун атын киргизиңиз"
           }
         }
       }
@@ -2011,6 +3080,12 @@
             "state": "translated",
             "value": "Каждый аккаунт хотя бы раз открывали."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул жердеги ар бир аккаунт жок дегенде бир жолу ачылган."
+          }
         }
       }
     },
@@ -2021,6 +3096,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Здесь лежат изолированные данные всех аккаунтов и переподписанные копии приложений."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул жерде бардык аккаунттардын изоляцияланган маалыматтары жана кайра кол коюлган колдонмо көчүрмөлөрү жайгашкан."
           }
         }
       }
@@ -2033,6 +3114,12 @@
             "state": "translated",
             "value": "Всё уже открывали"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Баары ачылган"
+          }
         }
       }
     },
@@ -2043,6 +3130,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аткарылган жок"
           }
         }
       }
@@ -2055,6 +3148,12 @@
             "state": "translated",
             "value": "Фильтр"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Чыпка"
+          }
         }
       }
     },
@@ -2065,6 +3164,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Досоздаст текущий аккаунт и остановится. Уже созданные останутся."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Учурда жасалып жаткан аккаунтту бүтүрүп, андан кийин токтойт. Түзүлүп бүткөндөрү калат."
           }
         }
       }
@@ -2077,6 +3182,12 @@
             "state": "translated",
             "value": "Папки в домашнем каталоге, которые аккаунт держит при себе"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Үй каталогуңуздагы бул аккаунт өзүндө гана сактай турган папкалар"
+          }
         }
       }
     },
@@ -2087,6 +3198,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Как в системном оформлении"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS көрүнүшүнө ылайык"
           }
         }
       }
@@ -2099,6 +3216,12 @@
             "state": "translated",
             "value": "Следует системному оформлению macOS."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS көрүнүш жөндөөсүнө ылайыкташат."
+          }
         }
       }
     },
@@ -2109,6 +3232,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Общие"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жалпы"
           }
         }
       }
@@ -2121,6 +3250,12 @@
             "state": "translated",
             "value": "Перейти к приложению"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмого өтүү"
+          }
         }
       }
     },
@@ -2131,6 +3266,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сетка"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Торчо"
           }
         }
       }
@@ -2143,6 +3284,12 @@
             "state": "translated",
             "value": "Скрыть инспектор"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Инспекторду жашыруу"
+          }
         }
       }
     },
@@ -2153,6 +3300,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скрыть инспектор"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Инспекторду жашыруу"
           }
         }
       }
@@ -2165,6 +3318,12 @@
             "state": "translated",
             "value": "Скрыть до следующего выпуска"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кийинки чыгарылышка чейин жашыруу"
+          }
         }
       }
     },
@@ -2175,6 +3334,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "История и кэш"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тарых жана кэш"
           }
         }
       }
@@ -2187,6 +3352,12 @@
             "state": "translated",
             "value": "Сколько"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Канча"
+          }
         }
       }
     },
@@ -2197,6 +3368,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Количество и имена"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Саны жана аталыштары"
           }
         }
       }
@@ -2209,6 +3386,12 @@
             "state": "translated",
             "value": "Сколько места занимает копия или папка данных каждого аккаунта — показывается рядом с его статусом."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ар бир аккаунттун көчүрмөсү же маалыматтар папкасы канча орун ээлей турганы анын абалынын жанында көрсөтүлөт."
+          }
         }
       }
     },
@@ -2219,6 +3402,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сколько места занимает изолированная копия или папка данных каждого аккаунта — показывается рядом со статусом."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ар бир аккаунттун бөлүнгөн көчүрмөсү же маалыматтар папкасы канча орун колдонуп жатканы статусунун жанында көрсөтүлөт."
           }
         }
       }
@@ -2231,6 +3420,12 @@
             "state": "translated",
             "value": "Если это приложение не работает"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эгер бул колдонмо иштебей жатса"
+          }
         }
       }
     },
@@ -2241,6 +3436,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "В Dock"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dock ичинде"
           }
         }
       }
@@ -2253,6 +3454,12 @@
             "state": "translated",
             "value": "Информация"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалымат"
+          }
         }
       }
     },
@@ -2262,6 +3469,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "Инспектор"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "Инспектор"
           }
         }
@@ -2275,6 +3488,12 @@
             "state": "translated",
             "value": "Устанавливаю. Double Bubble откроется сам."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Орнотулууда. Double Bubble өзү кайра ачылат."
+          }
         }
       }
     },
@@ -2286,6 +3505,12 @@
             "state": "translated",
             "value": "Язык интерфейса"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Интерфейс тили"
+          }
         }
       }
     },
@@ -2295,6 +3520,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "Изоляция"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "Изоляция"
           }
         }
@@ -2308,6 +3539,12 @@
             "state": "translated",
             "value": "Приложение обязано запускаться из своего бандла — второму отдельному профилю негде разместиться."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо өзү орнотулган бандлдан ишке киргизилиши керек — экинчи өзүнчө профилди жайгаштырууга орун жок."
+          }
         }
       }
     },
@@ -2318,6 +3555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Его аккаунт удаляется из списка."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Анын аккаунту тизмеден чыгарылат."
           }
         }
       }
@@ -2330,6 +3573,12 @@
             "state": "translated",
             "value": "Данные копируются в том виде, в каком они сейчас, поэтому часть из них может оказаться недописанной."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтар учурдагы абалында көчүрүлөт, андыктан алардын айрым бөлүктөрү толук жазылбай калышы мүмкүн."
+          }
         }
       }
     },
@@ -2340,6 +3589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Его данные — вход, история, всё, что относится только к нему, — отправятся в Корзину."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Анын маалыматтары — кирүү, тарых жана ага гана тиешелүү бардык нерсе — Себетке жөнөтүлөт."
           }
         }
       }
@@ -2352,6 +3607,12 @@
             "state": "translated",
             "value": "Закрепить %@ сверху"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ жогоруда кармоо"
+          }
         }
       }
     },
@@ -2362,6 +3623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Double Bubble появится в строке меню сразу после входа, и оставленные запущенными аккаунты не потеряются при перезагрузке."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сиз киргенден кийин Double Bubble дароо меню тилкесинде жеткиликтүү болот, ошондуктан иштеп калган аккаунттар кайра жүктөөдө жоголбойт."
           }
         }
       }
@@ -2374,6 +3641,12 @@
             "state": "translated",
             "value": "Держит Double Bubble в строке меню с момента входа в систему, чтобы запущенные аккаунты не осиротели после перезагрузки."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble тутумга киргенден баштап меню тилкесинде турат, андыктан иштеп калган аккаунттар кайра жүктөөдөн кийин жоголбойт."
+          }
         }
       }
     },
@@ -2384,6 +3657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Язык"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тил"
           }
         }
       }
@@ -2396,6 +3675,12 @@
             "state": "translated",
             "value": "Последний запуск"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Акыркы ачылган"
+          }
         }
       }
     },
@@ -2406,6 +3691,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Последний запуск: %@"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Акыркы ачылган: %@"
           }
         }
       }
@@ -2418,6 +3709,12 @@
             "state": "translated",
             "value": "Запускать Double Bubble при входе"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Системага киргенде Double Bubble’ды ишке киргизүү"
+          }
         }
       }
     },
@@ -2428,6 +3725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запуск при входе в систему"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Системага киргенде ишке киргизүү"
           }
         }
       }
@@ -2440,16 +3743,11 @@
             "state": "translated",
             "value": "Светлое"
           }
-        }
-      }
-    },
-    "Liquid Glass": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
+        },
+        "ky": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Liquid Glass"
+            "state": "needs_review",
+            "value": "Жарык"
           }
         }
       }
@@ -2462,6 +3760,12 @@
             "state": "translated",
             "value": "Список"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тизме"
+          }
         }
       }
     },
@@ -2472,6 +3776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Указать приложение…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмону көрсөтүү…"
           }
         }
       }
@@ -2484,6 +3794,12 @@
             "state": "translated",
             "value": "Если указать приложение заново, все аккаунты и их данные останутся нетронутыми."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмону көрсөтүү бардык аккаунттарды жана алардын маалыматтарын өзгөртүүсүз сактап калат."
+          }
         }
       }
     },
@@ -2494,6 +3810,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Расположение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жайгашкан жери"
           }
         }
       }
@@ -2506,6 +3828,12 @@
             "state": "translated",
             "value": "Просматриваю приложения…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмолоруңуз каралууда…"
+          }
         }
       }
     },
@@ -2516,6 +3844,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ищу…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Издөөдө…"
           }
         }
       }
@@ -2528,6 +3862,12 @@
             "state": "translated",
             "value": "Только метка"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Белги гана"
+          }
         }
       }
     },
@@ -2538,6 +3878,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Считаю, сколько занимает каждый аккаунт…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ар бир аккаунт канча орун ээлей турганы эсептелүүдө…"
           }
         }
       }
@@ -2550,6 +3896,12 @@
             "state": "translated",
             "value": "Считаю, что там есть…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ал жерде эмне бар экени эсептелүүдө…"
+          }
         }
       }
     },
@@ -2560,6 +3912,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подсчёт…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эсептелүүдө…"
           }
         }
       }
@@ -2572,6 +3930,12 @@
             "state": "translated",
             "value": "Способ"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ыкма"
+          }
         }
       }
     },
@@ -2582,6 +3946,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не найдено"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Табылган жок"
           }
         }
       }
@@ -2594,6 +3964,12 @@
             "state": "translated",
             "value": "Ещё"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дагы"
+          }
         }
       }
     },
@@ -2604,6 +3980,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ещё действия"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дагы аракеттер"
           }
         }
       }
@@ -2616,6 +3998,12 @@
             "state": "translated",
             "value": "Другие действия для «%@»"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» үчүн башка аракеттер"
+          }
         }
       }
     },
@@ -2626,6 +4014,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Мшистый"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эңилчек"
           }
         }
       }
@@ -2638,6 +4032,12 @@
             "state": "translated",
             "value": "Имя"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аты"
+          }
         }
       }
     },
@@ -2648,6 +4048,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Шаблон имени"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ат үлгүсү"
           }
         }
       }
@@ -2660,6 +4066,12 @@
             "state": "translated",
             "value": "Назовите пресет или снимите галочку сохранения"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Пресетке ат бериңиз же сактоону өчүрүңүз"
+          }
         }
       }
     },
@@ -2670,6 +4082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Имена: %@"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аттары: %@"
           }
         }
       }
@@ -2682,6 +4100,12 @@
             "state": "translated",
             "value": "Всегда почти чёрная плитка"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дайыма карага жакын плитка"
+          }
         }
       }
     },
@@ -2692,6 +4116,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Требует внимания"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көңүл бурууну талап кылат"
           }
         }
       }
@@ -2704,6 +4134,12 @@
             "state": "translated",
             "value": "Никогда"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эч качан"
+          }
         }
       }
     },
@@ -2714,6 +4150,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не открытые"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ачылбагандар"
           }
         }
       }
@@ -2726,6 +4168,12 @@
             "state": "translated",
             "value": "Ни разу не открывался"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эч качан ачылган эмес"
+          }
         }
       }
     },
@@ -2736,6 +4184,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Новый аккаунт «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңы «%@» аккаунту"
           }
         }
       }
@@ -2748,6 +4202,12 @@
             "state": "translated",
             "value": "Новый аккаунт"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңы аккаунт"
+          }
         }
       }
     },
@@ -2758,6 +4218,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Новый на основе выбранного…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тандалгандын негизинде жаңы…"
           }
         }
       }
@@ -2770,6 +4236,12 @@
             "state": "translated",
             "value": "Новый на основе этого…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Мунун негизинде жаңы…"
+          }
         }
       }
     },
@@ -2780,6 +4252,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Новый аккаунт на основе «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» негизиндеги жаңы аккаунт"
           }
         }
       }
@@ -2792,6 +4270,12 @@
             "state": "translated",
             "value": "Далее"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кийинки"
+          }
         }
       }
     },
@@ -2802,6 +4286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пока нет аккаунтов"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азырынча аккаунттар жок"
           }
         }
       }
@@ -2814,6 +4304,12 @@
             "state": "translated",
             "value": "Приложение не выбрано"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо тандалган жок"
+          }
         }
       }
     },
@@ -2824,6 +4320,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пока нет приложений"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азырынча колдонмолор жок"
           }
         }
       }
@@ -2836,6 +4338,12 @@
             "state": "translated",
             "value": "Ни один аккаунт не запущен"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир дагы аккаунт иштебей жатат"
+          }
         }
       }
     },
@@ -2846,6 +4354,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Нет запущенных аккаунтов"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштеп жаткан аккаунттар жок"
           }
         }
       }
@@ -2858,6 +4372,12 @@
             "state": "translated",
             "value": "Пока нет аккаунтов"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азырынча аккаунттар жок"
+          }
         }
       }
     },
@@ -2868,6 +4388,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ни один аккаунт пока не перевалил за гигабайт."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир дагы аккаунттун маалыматтары бир гигабайттан аша элек."
           }
         }
       }
@@ -2880,6 +4406,12 @@
             "state": "translated",
             "value": "Здесь нет приложений, которые Double Bubble узнаёт."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул жерде Double Bubble тааный турган колдонмолор жок."
+          }
         }
       }
     },
@@ -2890,6 +4422,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пока нет приложений"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азырынча колдонмолор жок"
           }
         }
       }
@@ -2902,6 +4440,12 @@
             "state": "translated",
             "value": "Не сейчас"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азыр эмес"
+          }
         }
       }
     },
@@ -2912,6 +4456,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не хватает места"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Орун жетишсиз"
           }
         }
       }
@@ -2924,6 +4474,12 @@
             "state": "translated",
             "value": "Не хватает места на диске"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дискте орун жетишсиз"
+          }
         }
       }
     },
@@ -2934,6 +4490,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разделить можно не всё. Некоторые приложения — прежде всего браузеры — требуют быть единственной своей копией, и Double Bubble прямо об этом скажет, а не сделает вид, что получилось."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык эле нерсени бөлүүгө болбойт. Айрым колдонмолор — баарынан мурда браузерлер — өздөрүнүн жалгыз көчүрмөсү болушун талап кылат жана Double Bubble жалган көрсөтпөстөн, бул жөнүндө түз айтат."
           }
         }
       }
@@ -2946,6 +4508,12 @@
             "state": "translated",
             "value": "Не запущен"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштебей жатат"
+          }
         }
       }
     },
@@ -2956,6 +4524,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ничего больше 1 ГБ"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 ГБ ашкан эч нерсе жок"
           }
         }
       }
@@ -2968,6 +4542,12 @@
             "state": "translated",
             "value": "Ничего не запущено"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эч нерсе иштебей жатат"
+          }
         }
       }
     },
@@ -2978,6 +4558,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Знакомых пока не нашлось. Выберите приложение сами — способ изоляции подберётся автоматически."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азырынча таанылган эч нерсе жок. Колдонмону өзүңүз тандаңыз — изоляциялоо ыкмасы автоматтык түрдө аныкталат."
           }
         }
       }
@@ -2990,6 +4576,12 @@
             "state": "translated",
             "value": "По запросу «%@» ничего нет."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» боюнча эч нерсе табылган жок."
+          }
         }
       }
     },
@@ -3000,6 +4592,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ничего не запущено"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эч нерсе иштебей жатат"
           }
         }
       }
@@ -3012,6 +4610,12 @@
             "state": "translated",
             "value": "Ограничений нет, но %lld копий одного приложения долго открываются и занимают много места."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эч кандай чектөө жок, бирок бир колдонмонун %lld көчүрмөсү көп убакытта ачылат жана сактоо үчүн көп орун ээлейт."
+          }
         }
       }
     },
@@ -3022,6 +4626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Переносить нечего"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Өткөрө турган эч нерсе жок"
           }
         }
       }
@@ -3034,6 +4644,12 @@
             "state": "translated",
             "value": "Уведомлять, если аккаунт не открылся"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт ачылбай калса, мага кабарлоо"
+          }
         }
       }
     },
@@ -3044,6 +4660,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Уведомлять о сбое запуска"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ишке кирбей калганда кабарлоо"
           }
         }
       }
@@ -3056,6 +4678,12 @@
             "state": "translated",
             "value": "Нумерация"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Номерлөө"
+          }
         }
       }
     },
@@ -3066,6 +4694,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ОК"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Макул"
           }
         }
       }
@@ -3078,6 +4712,12 @@
             "state": "translated",
             "value": "На цветной подложке"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Түстүү негизде"
+          }
         }
       }
     },
@@ -3088,6 +4728,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "На диске"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дискте"
           }
         }
       }
@@ -3100,6 +4746,12 @@
             "state": "translated",
             "value": "Один аккаунт открыт и будет остановлен."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир аккаунт ачык жана ал токтотулат."
+          }
         }
       }
     },
@@ -3110,6 +4762,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Один аккаунт ещё открыт. Он продолжит работать в фоне — Double Bubble снова подключится к нему при следующем запуске."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир аккаунт дагы эле ачык. Ал фондо иштей берет — Double Bubble кийинки жолу ишке киргенде ага кайра туташат."
           }
         }
       }
@@ -3122,6 +4780,12 @@
             "state": "translated",
             "value": "Один цвет на всю партию"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бүтүндөй топтом үчүн бир түс"
+          }
         }
       }
     },
@@ -3132,6 +4796,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Один из них запущен и будет остановлен."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бирөө иштеп жатат жана ал токтотулат."
           }
         }
       }
@@ -3144,6 +4814,12 @@
             "state": "translated",
             "value": "Открыть"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ачуу"
+          }
         }
       }
     },
@@ -3154,6 +4830,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открыть «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» ачуу"
           }
         }
       }
@@ -3166,6 +4848,12 @@
             "state": "translated",
             "value": "Открыть «Универсальный доступ»…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«Атайын мүмкүнчүлүктөр» жөндөөлөрүн ачуу…"
+          }
         }
       }
     },
@@ -3176,6 +4864,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запустить все"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Баарын ачуу"
           }
         }
       }
@@ -3188,6 +4882,12 @@
             "state": "translated",
             "value": "Открыть Double Bubble…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble ачуу…"
+          }
         }
       }
     },
@@ -3198,6 +4898,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обычный запуск"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кадимкидей ачуу"
           }
         }
       }
@@ -3210,6 +4916,12 @@
             "state": "translated",
             "value": "Запустить только остановленные"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Токтотулгандарды гана ачуу"
+          }
         }
       }
     },
@@ -3220,6 +4932,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открыть «Доступ к экрану»…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«Экранды жаздыруу» жөндөөлөрүн ачуу…"
           }
         }
       }
@@ -3232,6 +4950,12 @@
             "state": "translated",
             "value": "Откройте аккаунт — и он появится здесь."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт ачыңыз — ал бул жерде пайда болот."
+          }
         }
       }
     },
@@ -3242,6 +4966,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запустить все аккаунты"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык аккаунттарды ачуу"
           }
         }
       }
@@ -3254,6 +4984,12 @@
             "state": "translated",
             "value": "Открыть в фоне"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Фондо ачуу"
+          }
         }
       }
     },
@@ -3264,6 +5000,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открывает приложение под тем входом, что уже есть, но с этим именем и иконкой — чтобы запускать его отсюда, а не с его иконки в Dock. Отдельно ничего не хранится, и удаление такого аккаунта не трогает эти данные."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмону мурун киргизилген бойдон, бирок ушул ат жана сүрөтчө менен ачат — аны Dock сүрөтчөсүнөн эмес, ушул жерден ишке киргизүү үчүн. Өзүнчө эч нерсе сакталбайт жана бул аккаунтту алып салуу ал маалыматтарга тийбейт."
           }
         }
       }
@@ -3276,6 +5018,12 @@
             "state": "translated",
             "value": "Или оставьте первую букву имени."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Же атынын баш тамгасын калтырыңыз."
+          }
         }
       }
     },
@@ -3285,6 +5033,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "> 1 ГБ"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "> 1 ГБ"
           }
         }
@@ -3298,6 +5052,12 @@
             "state": "translated",
             "value": "Обзор"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сереп"
+          }
         }
       }
     },
@@ -3308,6 +5068,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Передавать каталог данных"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтар каталогун өткөрүү"
           }
         }
       }
@@ -3320,6 +5086,12 @@
             "state": "translated",
             "value": "Выбрать любое приложение, в том числе не попавшее в список"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тизмеде жок болгондорду кошо алганда, каалаган колдонмону тандоо"
+          }
         }
       }
     },
@@ -3330,6 +5102,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выбрать любой другой цвет"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Башка каалаган түстү тандоо"
           }
         }
       }
@@ -3342,6 +5120,12 @@
             "state": "translated",
             "value": "Картинка"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сүрөт"
+          }
         }
       }
     },
@@ -3352,6 +5136,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Закрепить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бекитүү"
           }
         }
       }
@@ -3364,6 +5154,12 @@
             "state": "translated",
             "value": "Закреплённые"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бекитилгендер"
+          }
         }
       }
     },
@@ -3374,6 +5170,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сливовый"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кара өрүк"
           }
         }
       }
@@ -3386,6 +5188,12 @@
             "state": "translated",
             "value": "Плюс около %@ копий приложения — они создаются при первом запуске каждого аккаунта."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кошумча колдонмо көчүрмөлөрүнүн болжол менен %@ — алар ар бир аккаунт биринчи жолу ачылганда түзүлөт."
+          }
         }
       }
     },
@@ -3396,6 +5204,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Готовый цвет"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Пресет түсү"
           }
         }
       }
@@ -3408,6 +5222,12 @@
             "state": "translated",
             "value": "Название пресета"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Пресеттин аты"
+          }
         }
       }
     },
@@ -3419,6 +5239,12 @@
             "state": "translated",
             "value": "Предпросмотр"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алдын ала көрүү"
+          }
         }
       }
     },
@@ -3428,6 +5254,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "Процесс"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "Процесс"
           }
         }
@@ -3441,6 +5273,12 @@
             "state": "translated",
             "value": "Издатель ConstantaAI"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ConstantaAI тарабынан чыгарылган"
+          }
         }
       }
     },
@@ -3451,6 +5289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завершить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Чыгуу"
           }
         }
       }
@@ -3463,6 +5307,12 @@
             "state": "translated",
             "value": "Выйти из Double Bubble?"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble жабылсынбы?"
+          }
         }
       }
     },
@@ -3473,6 +5323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Недавние аккаунты"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Акыркы аккаунттар"
           }
         }
       }
@@ -3485,6 +5341,12 @@
             "state": "translated",
             "value": "Перекрашенная"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кайра боёлгон"
+          }
         }
       }
     },
@@ -3495,6 +5357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Указать приложение заново…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмону кайра көрсөтүү…"
           }
         }
       }
@@ -3507,6 +5375,12 @@
             "state": "translated",
             "value": "Удалить"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алып салуу"
+          }
         }
       }
     },
@@ -3517,6 +5391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» алып салуу"
           }
         }
       }
@@ -3529,6 +5409,12 @@
             "state": "translated",
             "value": "Удалить «%@» из Double Bubble"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» Double Bubble ичинен алып салуу"
+          }
         }
       }
     },
@@ -3539,6 +5425,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить аккаунтов: %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунтту алып салуу"
           }
         }
       }
@@ -3551,6 +5443,12 @@
             "state": "translated",
             "value": "Удалить аккаунтов: %lld?"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунт алып салынсынбы?"
+          }
         }
       }
     },
@@ -3561,6 +5459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить аккаунт…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунтту алып салуу…"
           }
         }
       }
@@ -3573,6 +5477,12 @@
             "state": "translated",
             "value": "Удалить все"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Баарын алып салуу"
+          }
         }
       }
     },
@@ -3583,6 +5493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить все приложения"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык колдонмолорду алып салуу"
           }
         }
       }
@@ -3595,6 +5511,12 @@
             "state": "translated",
             "value": "Удалить все приложения…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык колдонмолорду алып салуу…"
+          }
         }
       }
     },
@@ -3605,6 +5527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить приложение"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмону алып салуу"
           }
         }
       }
@@ -3617,6 +5545,12 @@
             "state": "translated",
             "value": "Удалить приложение…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмону алып салуу…"
+          }
         }
       }
     },
@@ -3627,6 +5561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить все приложения из Double Bubble?"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble ичинен бардык колдонмолор алып салынсынбы?"
           }
         }
       }
@@ -3639,6 +5579,12 @@
             "state": "translated",
             "value": "Удалить выбранное приложение"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тандалган колдонмону алып салуу"
+          }
         }
       }
     },
@@ -3649,6 +5595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить «%@» из Double Bubble?"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» Double Bubble ичинен алып салынсынбы?"
           }
         }
       }
@@ -3661,6 +5613,12 @@
             "state": "translated",
             "value": "Удалить «%@»?"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» алып салынсынбы?"
+          }
         }
       }
     },
@@ -3671,6 +5629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Удалить…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алып салуу…"
           }
         }
       }
@@ -3683,6 +5647,12 @@
             "state": "translated",
             "value": "Удаляются: %@%@"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алып салынууда: %@%@"
+          }
         }
       }
     },
@@ -3693,6 +5663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Переименовать «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» атын өзгөртүү"
           }
         }
       }
@@ -3705,6 +5681,12 @@
             "state": "translated",
             "value": "Переименовать…"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Атын өзгөртүү…"
+          }
         }
       }
     },
@@ -3715,6 +5697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Заменить…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алмаштыруу…"
           }
         }
       }
@@ -3727,6 +5715,12 @@
             "state": "translated",
             "value": "Перезапустите для обновления"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңыртуу үчүн кайра иштетиңиз"
+          }
         }
       }
     },
@@ -3737,6 +5731,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторить неудавшиеся"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аткарылбай калгандарды кайталоо"
           }
         }
       }
@@ -3749,6 +5749,12 @@
             "state": "translated",
             "value": "Проверка"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Текшерүү"
+          }
         }
       }
     },
@@ -3759,6 +5765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Розовый"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кызгылт"
           }
         }
       }
@@ -3771,6 +5783,12 @@
             "state": "translated",
             "value": "Размер строк"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Саптардын өлчөмү"
+          }
         }
       }
     },
@@ -3781,6 +5799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Одно приложение, запущенное несколько раз: у каждого запуска свой вход и свои данные. Само приложение о соседях не узнает."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир эле колдонмону бир нече жолу иштетиңиз: ар бир ишке киргизүүнүн өз кирүүсү жана өз маалыматтары болот. Колдонмо башкалар жөнүндө эч качан билбейт."
           }
         }
       }
@@ -3793,6 +5817,12 @@
             "state": "translated",
             "value": "Запущен"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштеп жатат"
+          }
         }
       }
     },
@@ -3803,6 +5833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запущено"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштеп жаткан аккаунттар"
           }
         }
       }
@@ -3815,6 +5851,12 @@
             "state": "translated",
             "value": "Работает"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштеп жатканы"
+          }
         }
       }
     },
@@ -3825,6 +5867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запущено сейчас"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Азыр иштеп жатат"
           }
         }
       }
@@ -3837,6 +5885,12 @@
             "state": "translated",
             "value": "Запущенные"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иштеп жаткандар гана"
+          }
         }
       }
     },
@@ -3847,6 +5901,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запускается переподписанная копия приложения со своим идентификатором."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо бандлынын өз идентификатору бар кайра кол коюлган көчүрмөсү ишке киргизилет."
           }
         }
       }
@@ -3859,6 +5919,12 @@
             "state": "translated",
             "value": "Запускается переподписанная копия приложения, направленная в свою папку данных."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо бандлынын өзүнүн маалыматтар папкасына багытталган кайра кол коюлган көчүрмөсү ишке киргизилет."
+          }
         }
       }
     },
@@ -3869,6 +5935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запускается снова из меню «Создать несколько» для любого приложения."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Каалаган колдонмо үчүн «Бир нечесин түзүү» менюсунан кайра ишке киргизилет."
           }
         }
       }
@@ -3881,6 +5953,12 @@
             "state": "translated",
             "value": "Каждый аккаунт запускается из своей копии, чтобы в Доке был виден его цвет. Занимает больше места и открывается дольше."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ар бир аккаунт өз көчүрмөсүнөн ишке киргизилет, ошондуктан Dock анын түсүн көрсөтө алат. Дискте көбүрөөк орун ээлейт жана жайыраак ачылат."
+          }
         }
       }
     },
@@ -3891,6 +5969,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Среда запускается со своими папками настроек, системных файлов и плагинов."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "IDE өзүнүн жөндөөлөр, тутумдук файлдар жана плагиндер папкалары менен ишке киргизилет."
           }
         }
       }
@@ -3903,6 +5987,12 @@
             "state": "translated",
             "value": "Приложение запускается со своей папкой настроек."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо өзүнүн жөндөөлөр папкасы менен ишке киргизилет."
+          }
         }
       }
     },
@@ -3913,6 +6003,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Приложение запускается со своей папкой данных."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо өзүнүн колдонуучу маалыматтары папкасы менен ишке киргизилет."
           }
         }
       }
@@ -3925,6 +6021,12 @@
             "state": "translated",
             "value": "Сохранить"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сактоо"
+          }
         }
       }
     },
@@ -3935,6 +6037,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сохранить изменения"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Өзгөртүүлөрдү сактоо"
           }
         }
       }
@@ -3947,6 +6055,12 @@
             "state": "translated",
             "value": "Сохранить эти настройки как пресет"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул жөндөөлөрдү пресет катары сактоо"
+          }
         }
       }
     },
@@ -3957,6 +6071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сохранённые пресеты"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сакталган пресеттер"
           }
         }
       }
@@ -3969,6 +6089,12 @@
             "state": "translated",
             "value": "Поиск приложений"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмолорду издөө"
+          }
         }
       }
     },
@@ -3979,6 +6105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поиск среди установленных"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Орнотулган колдонмолорду издөө"
           }
         }
       }
@@ -3991,6 +6123,12 @@
             "state": "translated",
             "value": "Раздел"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бөлүм"
+          }
         }
       }
     },
@@ -4001,6 +6139,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выберите аккаунт, чтобы увидеть подробности."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Чоо-жайын көрүү үчүн аккаунтту тандаңыз."
           }
         }
       }
@@ -4013,6 +6157,12 @@
             "state": "translated",
             "value": "Сначала выберите приложение"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алгач колдонмо тандаңыз"
+          }
         }
       }
     },
@@ -4023,6 +6173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выберите приложение, чтобы увидеть подробности."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Чоо-жайын көрүү үчүн колдонмо тандаңыз."
           }
         }
       }
@@ -4035,6 +6191,12 @@
             "state": "translated",
             "value": "Отдельная иконка в Dock для каждого аккаунта"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ар бир аккаунт үчүн Dock ичинде өзүнчө сүрөтчө"
+          }
         }
       }
     },
@@ -4045,6 +6207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Своя иконка в Доке для каждого аккаунта"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ар бир аккаунт үчүн өзүнчө Dock сүрөтчөсү"
           }
         }
       }
@@ -4057,6 +6225,12 @@
             "state": "translated",
             "value": "Отдельные настройки"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Өзүнчө жөндөөлөр"
+          }
         }
       }
     },
@@ -4067,6 +6241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отдельная копия"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Өзүнчө көчүрмө"
           }
         }
       }
@@ -4079,6 +6259,12 @@
             "state": "translated",
             "value": "Отдельные данные"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Өзүнчө маалыматтар"
+          }
         }
       }
     },
@@ -4089,6 +6275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Несколько — через запятую. Пригодится, когда данные у аккаунтов разные, а вход общий: значит, вход хранится там, куда каталог данных не достаёт."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир нечесин үтүр менен бөлүңүз. Бул аккаунттардын маалыматтары өзүнчө болгону менен кирүүсү жалпы болгон учурда колдонулат — кирүү маалыматтар каталогу жете албаган жерде сакталууда."
           }
         }
       }
@@ -4101,6 +6293,12 @@
             "state": "translated",
             "value": "Задано вами — собственный ответ Double Bubble для этого приложения не применяется."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сиз тарабынан коюлган — Double Bubble’дын бул колдонмо үчүн өз жообу этибарга алынбайт."
+          }
         }
       }
     },
@@ -4111,6 +6309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Настраиваю «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» жөндөлүүдө"
           }
         }
       }
@@ -4123,6 +6327,12 @@
             "state": "translated",
             "value": "Настройки"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жөндөөлөр"
+          }
         }
       }
     },
@@ -4133,6 +6343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выбрано несколько аккаунтов. Выберите один, чтобы увидеть подробности."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир нече аккаунт тандалды. Чоо-жайын көрүү үчүн бирөөнү тандаңыз."
           }
         }
       }
@@ -4145,6 +6361,12 @@
             "state": "translated",
             "value": "Настройки shell, SSH- и GPG-ключи, git-identity — общие для всех аккаунтов. Отдельными остаются только собственные данные %@."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Shell жөндөөлөрү, SSH жана GPG ачкычтары, git identity бардык аккаунттар үчүн жалпы — %@ өзүнүн маалыматтары гана өзүнчө."
+          }
         }
       }
     },
@@ -4155,6 +6377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көрсөтүү"
           }
         }
       }
@@ -4167,6 +6395,12 @@
             "state": "translated",
             "value": "Показать «%@» в Finder"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» Finder ичинде көрсөтүү"
+          }
         }
       }
     },
@@ -4177,6 +6411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать «%@» в разделе «%@»"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» «%@» астында көрсөтүү"
           }
         }
       }
@@ -4189,6 +6429,12 @@
             "state": "translated",
             "value": "Показать данные «%@» в Finder"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» маалыматтарын Finder ичинде көрсөтүү"
+          }
         }
       }
     },
@@ -4199,6 +6445,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать копию приложения в Finder"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо көчүрмөсүн Finder ичинде көрсөтүү"
           }
         }
       }
@@ -4211,6 +6463,12 @@
             "state": "translated",
             "value": "Показать данные в Finder"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Маалыматтарды Finder ичинде көрсөтүү"
+          }
         }
       }
     },
@@ -4221,6 +6479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показывать размер на диске"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дисктин колдонулушун көрсөтүү"
           }
         }
       }
@@ -4233,6 +6497,12 @@
             "state": "translated",
             "value": "Показывать занятое место по аккаунтам"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунт боюнча дисктин колдонулушун көрсөтүү"
+          }
         }
       }
     },
@@ -4243,6 +6513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать инспектор"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Инспекторду көрсөтүү"
           }
         }
       }
@@ -4255,6 +6531,12 @@
             "state": "translated",
             "value": "Показать окно"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Терезени көрсөтүү"
+          }
         }
       }
     },
@@ -4265,6 +6547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Показать в Finder"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder ичинде көрсөтүү"
           }
         }
       }
@@ -4277,6 +6565,12 @@
             "state": "translated",
             "value": "Показать инспектор"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Инспекторду көрсөтүү"
+          }
         }
       }
     },
@@ -4287,6 +6581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Вход и сессия"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кирүү жана сессия"
           }
         }
       }
@@ -4299,6 +6599,12 @@
             "state": "translated",
             "value": "Вход и настройки"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кирүү жана жөндөөлөр"
+          }
         }
       }
     },
@@ -4309,6 +6615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выходит из аккаунта и удаляет всё, что он сохранил: вход, историю, настройки. Сейчас он запущен, поэтому сначала будет остановлен. Сам аккаунт, его имя и цвет останутся."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттан чыгат жана ал сактаган бардык нерсени өчүрөт — кирүү, тарых, жөндөөлөр. Ал учурда иштеп жатат, ошондуктан адегенде токтотулат. Аккаунт өзү, анын аты жана түсү калат."
           }
         }
       }
@@ -4321,6 +6633,12 @@
             "state": "translated",
             "value": "Выйдет из аккаунта и удалит всё, что он сохранил, — вход, историю, настройки. Сейчас он запущен, поэтому сначала будет остановлен. Сам аккаунт, его имя и цвет останутся. Данные отправятся в Корзину."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттан чыгат жана ал сактаган бардык нерсени өчүрөт — кирүү, тарых, жөндөөлөр. Ал учурда иштеп жатат, ошондуктан адегенде токтотулат. Аккаунт өзү, анын аты жана түсү калат. Маалыматтар Себетке жөнөтүлөт."
+          }
         }
       }
     },
@@ -4331,6 +6649,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Выходит из аккаунта и удаляет всё, что он сохранил: вход, историю, настройки. Сам аккаунт, его имя и цвет останутся — при следующем запуске он начнёт с чистого листа."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттан чыгат жана ал сактаган бардык нерсени өчүрөт — кирүү, тарых, жөндөөлөр. Аккаунт өзү, анын аты жана түсү калат — кийинки жолу ачканыңызда, ал башынан башталат."
           }
         }
       }
@@ -4343,6 +6667,12 @@
             "state": "translated",
             "value": "Выйдет из аккаунта и удалит всё, что он сохранил, — вход, историю, настройки. Сам аккаунт, его имя и цвет останутся: в следующий раз он откроется с чистого листа. Данные отправятся в Корзину."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттан чыгат жана ал сактаган бардык нерсени өчүрөт — кирүү, тарых, жөндөөлөр. Аккаунт өзү, анын аты жана түсү калат — кийинки жолу ачканыңызда, ал башынан башталат. Маалыматтар Себетке жөнөтүлөт."
+          }
         }
       }
     },
@@ -4353,6 +6683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Часть учётных данных лежит в Связке ключей и привязана к подписи приложения, а не к его данным, — они не копируются, поэтому войти, возможно, придётся заново."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Айрым эсептик дайындар маалыматтарга эмес, колдонмонун кол тамгасына байланышып Keychain ичинде сакталат — алар көчүрүлбөйт, андыктан сизден кайра кирүү суралышы мүмкүн."
           }
         }
       }
@@ -4365,6 +6701,12 @@
             "state": "translated",
             "value": "Некоторые имена уже заняты"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Айрым аттар мурунтан эле ээленген"
+          }
         }
       }
     },
@@ -4375,6 +6717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сортировка"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Иреттөө"
           }
         }
       }
@@ -4387,6 +6735,12 @@
             "state": "translated",
             "value": "Сортировка приложений"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмолорду иреттөө"
+          }
         }
       }
     },
@@ -4397,6 +6751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разные цвета из палитры"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Палитра боюнча түрдүү түстөр"
           }
         }
       }
@@ -4409,6 +6769,12 @@
             "state": "translated",
             "value": "Начать с чистого"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Башынан баштоо"
+          }
         }
       }
     },
@@ -4419,6 +6785,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Взять за основу другой аккаунт"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Башка аккаунттан баштоо"
           }
         }
       }
@@ -4431,6 +6803,12 @@
             "state": "translated",
             "value": "Запущен на версии"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ишке киргизилген версиясы"
+          }
         }
       }
     },
@@ -4441,6 +6819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Основа"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Негиз"
           }
         }
       }
@@ -4453,6 +6837,12 @@
             "state": "translated",
             "value": "Состояние"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Абал"
+          }
         }
       }
     },
@@ -4463,6 +6853,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Состояние"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Абал"
           }
         }
       }
@@ -4475,6 +6871,12 @@
             "state": "translated",
             "value": "Работает версия %@. Остановите и запустите заново, чтобы обновиться."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Дагы эле %@ иштеп жатат. Жаңы версияны алуу үчүн аны токтотуп, кайра ачыңыз."
+          }
         }
       }
     },
@@ -4485,6 +6887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Остановить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Токтотуу"
           }
         }
       }
@@ -4497,6 +6905,12 @@
             "state": "translated",
             "value": "Остановить «%@»"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» токтотуу"
+          }
         }
       }
     },
@@ -4507,6 +6921,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Остановить аккаунт"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунтту токтотуу"
           }
         }
       }
@@ -4519,6 +6939,12 @@
             "state": "translated",
             "value": "Остановить все"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Баарын токтотуу"
+          }
         }
       }
     },
@@ -4529,6 +6955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Остановить всё"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Баарын токтотуу"
           }
         }
       }
@@ -4541,6 +6973,12 @@
             "state": "translated",
             "value": "Сначала остановить"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алгач токтотуу"
+          }
         }
       }
     },
@@ -4551,6 +6989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Остановить и дублировать"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Токтотуу жана көчүрмөсүн жасоо"
           }
         }
       }
@@ -4563,6 +7007,12 @@
             "state": "translated",
             "value": "Остановить все аккаунты"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бардык аккаунттарды токтотуу"
+          }
         }
       }
     },
@@ -4573,6 +7023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Остановите все аккаунты, чтобы изменить это"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Муну өзгөртүү үчүн бардык аккаунттарды токтотуңуз"
           }
         }
       }
@@ -4585,6 +7041,12 @@
             "state": "translated",
             "value": "Чтобы изменить, остановите все аккаунты."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Муну өзгөртүү үчүн бардык аккаунттарды токтотуңуз."
+          }
         }
       }
     },
@@ -4595,6 +7057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Остановить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Токтотуу"
           }
         }
       }
@@ -4607,6 +7075,12 @@
             "state": "translated",
             "value": "Системный"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тутум"
+          }
         }
       }
     },
@@ -4617,6 +7091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Разрешения системы"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тутум уруксаттары"
           }
         }
       }
@@ -4629,6 +7109,12 @@
             "state": "translated",
             "value": "Перенести настройки другого аккаунта — и, если нужно, его вход, — чтобы новый не начинал с нуля."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңы аккаунт башынан баштабашы үчүн башка аккаунттун жөндөөлөрүн — жана кааласаңыз, анын кирүүсүн — көчүрүп алуу."
+          }
         }
       }
     },
@@ -4639,6 +7125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Занимает больше всего места и в копии почти никогда не нужен. Приложение соберёт его заново во время работы."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эң көп орун ээлейт жана көчүрмөдө дээрлик эч качан керектелбейт. Колдонмо иштеп жатканда аны кайра түзүп алат."
           }
         }
       }
@@ -4651,6 +7143,12 @@
             "state": "translated",
             "value": "Бирюзовый"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бирюза"
+          }
         }
       }
     },
@@ -4661,6 +7159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Подскажите Double Bubble, как его разделять."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble’га аны кантип изоляциялоо керектигин көрсөтүңүз."
           }
         }
       }
@@ -4673,6 +7177,12 @@
             "state": "translated",
             "value": "Это много аккаунтов"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул өтө көп аккаунт"
+          }
         }
       }
     },
@@ -4683,6 +7193,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Само приложение и всё, во что оно вошло, останутся как есть."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмо өзү жана ал кирген бардык нерсе өзгөрүүсүз калат."
           }
         }
       }
@@ -4695,6 +7211,12 @@
             "state": "translated",
             "value": "Собственный аккаунт приложения"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмонун өз аккаунту"
+          }
         }
       }
     },
@@ -4705,6 +7227,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Родная иконка приложения, только с меткой в углу."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бурчунда гана белгиси бар колдонмонун өз сүрөтчөсү."
           }
         }
       }
@@ -4717,6 +7245,12 @@
             "state": "translated",
             "value": "Копия откроется уже под этим входом. Снимите галочку, чтобы войти заново."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көчүрмө бул аккаунт катары кирип ачылат. Кайрадан кирүү үчүн муну өчүрүңүз."
+          }
         }
       }
     },
@@ -4727,6 +7261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Данные изолированных аккаунтов отправятся в Корзину. Аккаунт на собственном профиле приложения сохранит всё, во что вошёл."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Изоляцияланган аккаунттардын маалыматтары Себетке жөнөтүлөт. Колдонмонун өз профилиндеги аккаунт бардык кирген нерселерин сактап калат."
           }
         }
       }
@@ -4739,6 +7279,12 @@
             "state": "translated",
             "value": "Не удалось распаковать загруженное."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жүктөлүп алынган файлды ачууга мүмкүн болгон жок."
+          }
         }
       }
     },
@@ -4749,6 +7295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "В загруженном файле нет приложения."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жүктөлүп алынган файлда колдонмо жок."
           }
         }
       }
@@ -4761,6 +7313,12 @@
             "state": "translated",
             "value": "Загрузка не началась."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жүктөө башталган жок."
+          }
         }
       }
     },
@@ -4771,6 +7329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Загруженное не совпало с объявленным обновлением."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жүктөлүп алынган файл жарыяланган жаңыртууга дал келген жок."
           }
         }
       }
@@ -4783,6 +7347,12 @@
             "state": "translated",
             "value": "Иконка на подложке цвета аккаунта — проще всего найти в забитом Dock."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттун түсүндөгү негиздеги сүрөтчө — толуп калган Dock ичинен табуу эң оңой."
+          }
         }
       }
     },
@@ -4793,6 +7363,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Иконка, перерисованная в цвет аккаунта."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аккаунттун түсүндө кайра тартылган сүрөтчө."
           }
         }
       }
@@ -4805,6 +7381,12 @@
             "state": "translated",
             "value": "Номер добавится в конец."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Номер аягына кошулат."
+          }
         }
       }
     },
@@ -4815,6 +7397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Неудавшиеся откатились — недоделанного не осталось."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аткарылбай калгандары кайтарылды — бүтпөй калган эч нерсе калган жок."
           }
         }
       }
@@ -4827,6 +7415,12 @@
             "state": "translated",
             "value": "Обновление не прошло проверку целостности и установлено не было."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңыртуу өзүнүн бүтүндүгүн текшерүүдөн өткөн жок жана орнотулбады."
+          }
         }
       }
     },
@@ -4837,6 +7431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Их данные — входы, история, всё, что относится только к ним, — отправятся в Корзину."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алардын маалыматтары — кирүүлөр, тарых жана аларга гана тиешелүү бардык нерсе — Себетке жөнөтүлөт."
           }
         }
       }
@@ -4849,6 +7449,12 @@
             "state": "translated",
             "value": "Их изолированные данные — входы, история, настройки — отправятся в Корзину. Само приложение «%@» останется установленным."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алардын изоляцияланган маалыматтары — кирүүлөр, тарых, жөндөөлөр — Себетке жөнөтүлөт. «%@» колдонмосу өзү орнотулган бойдон калат."
+          }
         }
       }
     },
@@ -4859,6 +7465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Изолированные данные — вход, история, настройки — удаляются. Само приложение «%@» остаётся установленным."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Алардын изоляцияланган маалыматтары — кирүүлөр, тарых, жөндөөлөр — өчүрүлөт. «%@» колдонмосу өзү орнотулган бойдон калат."
           }
         }
       }
@@ -4871,6 +7483,12 @@
             "state": "translated",
             "value": "Оформление"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тема"
+          }
         }
       }
     },
@@ -4881,6 +7499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тема, горячие клавиши, расширения — то, как приложение настроено."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тема, ыкчам баскычтар, кеңейтүүлөр — колдонмонун жөндөлүшү."
           }
         }
       }
@@ -4893,6 +7517,12 @@
             "state": "translated",
             "value": "У этого аккаунта уже есть плитка в Dock, а macOS не перечитывает картинку для уже стоящей плитки. Вытащите её из Dock и откройте аккаунт заново — появится новая. Здесь и в Finder картинка меняется сразу."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул аккаунттун Dock ичинде мурунтан эле плиткасы бар, ал эми macOS мурунтан турган плитка үчүн сүрөттү кайра окубайт. Ал плитканы Dock ичинен чыгарып, аккаунтту кайра ачыңыз — жаңысы пайда болот. Бул жерде жана Finder ичинде ал дароо өзгөрөт."
+          }
         }
       }
     },
@@ -4903,6 +7533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Этот аккаунт работает на собственном профиле приложения, поэтому Double Bubble ничего не хранит для него отдельно. Копия начнёт с пустого места."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул аккаунт колдонмонун өз профилинде иштейт, ошондуктан Double Bubble ал үчүн өзүнчө эч нерсе сактабайт. Көчүрмө башынан башталат."
           }
         }
       }
@@ -4915,6 +7551,12 @@
             "state": "translated",
             "value": "Этот аккаунт работает на собственном профиле приложения. Double Bubble не хранит для него ничего отдельно."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул аккаунт колдонмонун өз профилинде иштейт. Double Bubble ал үчүн өзүнчө эч нерсе сактабайт."
+          }
         }
       }
     },
@@ -4925,6 +7567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Это приложение нельзя запустить дважды"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул колдонмону эки жолу ишке киргизүүгө болбойт"
           }
         }
       }
@@ -4937,6 +7585,12 @@
             "state": "translated",
             "value": "Это приложение уже есть в списке"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул колдонмо тизмеңизде бар"
+          }
         }
       }
     },
@@ -4947,6 +7601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Это приложение изолируется копией бандла, а она пересоздаётся из оригинала при каждом запуске. Отдельных данных для переноса нет."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул колдонмо бандлдын көчүрмөсү менен изоляцияланат, ал эми ал ар бир ачылган сайын түп нускадан кайра түзүлөт. Өткөрүп бере турган өзүнчө эч нерсе жок."
           }
         }
       }
@@ -4959,6 +7619,12 @@
             "state": "translated",
             "value": "У приложения не останется ни одного аккаунта, пока вы не добавите новый."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сиз жаңысын кайра кошмоюнча, колдонмодо бир да аккаунт калбайт."
+          }
         }
       }
     },
@@ -4969,6 +7635,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аккаунт закроется и исчезнет из Double Bubble. Само приложение и всё, во что оно вошло, останется как есть."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул аны жабат жана Double Bubble ичинен чыгарат. Колдонмо өзү жана ал кирген бардык нерсе өзгөрүүсүз калат."
           }
         }
       }
@@ -4981,6 +7653,12 @@
             "state": "translated",
             "value": "Данные аккаунта будут удалены безвозвратно — вход, история, всё, что относится только к нему."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул анын маалыматтарын биротоло өчүрөт — кирүү, тарых, ушул аккаунтка гана тиешелүү бардык нерсе."
+          }
         }
       }
     },
@@ -4991,6 +7669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Аккаунт исчезнет из Double Bubble. Само приложение и всё, во что оно вошло, останется как есть."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул аны Double Bubble ичинен чыгарат. Колдонмо өзү жана ал кирген бардык нерсе өзгөрүүсүз калат."
           }
         }
       }
@@ -5003,6 +7687,12 @@
             "state": "translated",
             "value": "Аккаунт остановится, а его данные будут удалены безвозвратно — вход, история, всё, что относится только к нему. Сейчас он запущен."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул аны токтотот жана анын маалыматтарын биротоло өчүрөт — кирүү, тарых, ушул аккаунтка гана тиешелүү бардык нерсе. Ал учурда иштеп жатат."
+          }
         }
       }
     },
@@ -5014,6 +7704,12 @@
             "state": "translated",
             "value": "Более плотные строки — больше помещается на экране, ближе к системному списку."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Экранга көбүрөөк бата турган тыгызыраак саптар — тутумдук тизмеге жакын."
+          }
         }
       }
     },
@@ -5023,6 +7719,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "Плитка"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "Плитка"
           }
         }
@@ -5036,6 +7738,12 @@
             "state": "translated",
             "value": "Всего"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жалпы"
+          }
         }
       }
     },
@@ -5046,6 +7754,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повторить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кайра аракет кылуу"
           }
         }
       }
@@ -5058,6 +7772,12 @@
             "state": "translated",
             "value": "Снимите «Историю и кэш» на первом шаге, чтобы копировать намного меньше, или создайте меньше аккаунтов."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кыйла аз көчүрүү үчүн биринчи кадамда «Тарых жана кэш» опциясын өчүрүңүз же азыраак аккаунт түзүңүз."
+          }
         }
       }
     },
@@ -5068,6 +7788,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Снимите «Историю и кэш», чтобы копировать намного меньше"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Кыйла аз көчүрүү үчүн «Тарых жана кэш» опциясын өчүрүңүз"
           }
         }
       }
@@ -5080,6 +7806,12 @@
             "state": "translated",
             "value": "Включите это для аккаунта, под которым вы уже сидели до Double Bubble. Тогда всё запускается из одного места, и у каждого своя иконка."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Муну Double Bubble’га чейин кирген аккаунтуңуз үчүн күйгүзүңүз. Ошондо баары бир жерден ишке киргизилет жана ар биринин өз сүрөтчөсү болот."
+          }
         }
       }
     },
@@ -5090,6 +7822,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Две иконки одного приложения выглядят одинаково. Цвет — это то, что помогает найти нужную, когда открыто сразу несколько."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бир эле колдонмонун эки сүрөтчөсү бирдей көрүнөт. Түс — бир нечеси бир убакта ачылганда аны табууга жардам берет."
           }
         }
       }
@@ -5102,6 +7840,12 @@
             "state": "translated",
             "value": "Неизвестно"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Белгисиз"
+          }
         }
       }
     },
@@ -5112,6 +7856,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Открепить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бекитүүдөн чыгаруу"
           }
         }
       }
@@ -5124,6 +7874,12 @@
             "state": "translated",
             "value": "Открепить %@"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» бекитүүдөн чыгаруу"
+          }
         }
       }
     },
@@ -5134,6 +7890,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обновить и перезапустить"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңыртуу жана кайра иштетүү"
           }
         }
       }
@@ -5146,6 +7908,12 @@
             "state": "translated",
             "value": "Применить"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонуу"
+          }
         }
       }
     },
@@ -5156,6 +7924,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Использовать букву"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Анын ордуна баш тамга колдонуу"
           }
         }
       }
@@ -5168,6 +7942,12 @@
             "state": "translated",
             "value": "Использовать обычный аккаунт приложения"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Колдонмонун кадимки аккаунтун колдонуу"
+          }
         }
       }
     },
@@ -5178,6 +7958,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Версия"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Версиясы"
           }
         }
       }
@@ -5190,6 +7976,12 @@
             "state": "translated",
             "value": "Версия %@ (%@)"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Версиясы %@ (%@)"
+          }
         }
       }
     },
@@ -5200,6 +7992,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Версия %@ (%@) · ConstantaAI"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Версиясы %@ (%@) · ConstantaAI"
           }
         }
       }
@@ -5212,6 +8010,12 @@
             "state": "translated",
             "value": "Доступна версия %@"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ версиясы жеткиликтүү"
+          }
         }
       }
     },
@@ -5222,6 +8026,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Вид"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көрүнүш"
           }
         }
       }
@@ -5234,6 +8044,12 @@
             "state": "translated",
             "value": "Параметры вида"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көрүнүш параметрлери"
+          }
         }
       }
     },
@@ -5244,6 +8060,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ожидает"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Күтүп жатат"
           }
         }
       }
@@ -5256,6 +8078,12 @@
             "state": "translated",
             "value": "Знакомство с Double Bubble"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Double Bubble колдонмосуна кош келиңиз"
+          }
         }
       }
     },
@@ -5266,6 +8094,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Что перенести"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эмнени өткөрүү керек"
           }
         }
       }
@@ -5278,6 +8112,12 @@
             "state": "translated",
             "value": "Что нового"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эмне жаңылык"
+          }
         }
       }
     },
@@ -5288,6 +8128,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Определить самостоятельно"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Автоматтык түрдө аныктоо"
           }
         }
       }
@@ -5300,6 +8146,12 @@
             "state": "translated",
             "value": "данные аккаунтов, без копий приложений"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "аккаунт маалыматтары, колдонмо көчүрмөлөрү эмес"
+          }
         }
       }
     },
@@ -5310,6 +8162,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "всё в порядке"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "баары жайында"
           }
         }
       }
@@ -5322,6 +8180,12 @@
             "state": "translated",
             "value": "ничего не требует внимания"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "эч нерсе көңүл бурууну талап кылбайт"
+          }
         }
       }
     },
@@ -5332,6 +8196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "и ещё %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "жана дагы %lld"
           }
         }
       }
@@ -5344,6 +8214,12 @@
             "state": "translated",
             "value": "требуют внимания"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "көңүл бурууну талап кылат"
+          }
         }
       }
     },
@@ -5354,6 +8230,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "ничего не запущено"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "эч нерсе иштебей жатат"
           }
         }
       }
@@ -5366,6 +8248,12 @@
             "state": "translated",
             "value": "из %lld аккаунтов"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аккаунттун ичинен"
+          }
         }
       }
     },
@@ -5377,6 +8265,12 @@
             "state": "translated",
             "value": "см. ниже"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "төмөндө караңыз"
+          }
         }
       }
     },
@@ -5386,6 +8280,12 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
+            "value": "·"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
             "value": "·"
           }
         }
@@ -5399,6 +8299,12 @@
             "state": "translated",
             "value": "«%@» ни разу не открывали, поэтому копировать пока нечего."
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» бир да жолу ачыла элек, ошондуктан көчүрө турган эч нерсе жок."
+          }
         }
       }
     },
@@ -5410,6 +8316,12 @@
             "state": "translated",
             "value": "«%@» сейчас запущен"
           }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» иштеп жатат"
+          }
         }
       }
     },
@@ -5420,6 +8332,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "«%@» работает на старой версии"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«%@» эски версияда иштеп жатат"
           }
         }
       }
@@ -5437,6 +8355,267 @@
           "stringUnit": {
             "state": "translated",
             "value": "Проверить обновления…"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жаңыртууларды текшерүү…"
+          }
+        }
+      }
+    },
+    "Launch arguments": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аргументы запуска"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ишке киргизүү аргументтери"
+          }
+        }
+      }
+    },
+    "Extra command-line flags the app is started with every time this account opens. Separate them with spaces; quote one that contains a space.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительные флаги командной строки, с которыми приложение запускается при каждом открытии этого аккаунта. Разделяйте их пробелами; флаг с пробелом внутри возьмите в кавычки."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Бул аккаунт ачылган сайын колдонмо ишке киргизилүүчү кошумча буйрук сабынын желекчелери. Аларды боштуктар менен бөлүңүз; боштугу барын тырмакчага алыңыз."
+          }
+        }
+      }
+    },
+    "Arguments that will be passed: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будет передано аргументов: %lld"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Өткөрүлүүчү аргументтер: %lld"
+          }
+        }
+      }
+    },
+    "Stop this account to change this.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы изменить, остановите этот аккаунт."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Муну өзгөртүү үчүн бул аккаунтту токтотуңуз."
+          }
+        }
+      }
+    },
+    "Changing this rebuilds this account’s copy the next time it opens, and macOS will ask again for permissions such as Screen Recording.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После изменения копия этого аккаунта будет пересобрана при следующем открытии, и macOS заново запросит разрешения — например, «Запись экрана»."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Муну өзгөрткөндөн кийин бул аккаунттун көчүрмөсү кийинки ачылганда кайра куралат жана macOS кайра уруксаттарды сурайт — мисалы, «Экранды жаздыруу»."
+          }
+        }
+      }
+    },
+    "A quote is opened and never closed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кавычка открыта, но не закрыта."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тырмакча ачылган, бирок жабылган эмес."
+          }
+        }
+      }
+    },
+    "A backslash at the end has nothing to escape.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обратной косой черте в конце нечего экранировать."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аягындагы тескери кыйгач сызыктын экранирлей турган эч нерсеси жок."
+          }
+        }
+      }
+    },
+    "Arguments can’t contain line breaks or other control characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В аргументах не может быть переводов строки и других управляющих символов."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аргументтерде сап которуулар жана башка башкаруу белгилери болбошу керек."
+          }
+        }
+      }
+    },
+    "No more than %lld arguments.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не больше %lld аргументов."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld аргументтен ашык эмес."
+          }
+        }
+      }
+    },
+    "An argument can’t be longer than %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аргумент не может быть длиннее %lld символов."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Аргумент %lld белгиден узун болбошу керек."
+          }
+        }
+      }
+    },
+    "%@ is set by Double Bubble to keep this account’s data separate, so it can’t be passed here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Флаг %@ задаёт сам Double Bubble, чтобы данные этого аккаунта оставались отдельными, поэтому передать его здесь нельзя."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ бул аккаунттун маалыматтары өзүнчө болушу үчүн Double Bubble тарабынан коюлат, ошондуктан аны бул жерге өткөрүүгө болбойт."
+          }
+        }
+      }
+    },
+    "Copy is outdated: original %@, copy %@ — rebuilt when opened": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копия устарела: оригинал %@, копия %@ — пересоберётся при открытии"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көчүрмө эскирди: түп нуска %@, көчүрмө %@ — ачылганда кайра куралат"
+          }
+        }
+      }
+    },
+    "Copy is outdated: original %@, copy %@ — close it and open it again": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копия устарела: оригинал %@, копия %@ — закройте её и откройте снова"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Көчүрмө эскирди: түп нуска %@, көчүрмө %@ — аны жаап, кайра ачыңыз"
+          }
+        }
+      }
+    },
+    "Show or hide the sidebar": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать или скрыть боковую панель"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Каптал тилкени көрсөтүү же жашыруу"
+          }
+        }
+      }
+    },
+    "Sidebar": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Боковая панель"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Каптал тилке"
           }
         }
       }

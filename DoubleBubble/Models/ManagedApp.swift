@@ -51,6 +51,18 @@ struct Account: Identifiable, Codable, Equatable, Hashable {
     /// Whether this account leaves the app on its usual profile.
     var usesDefaultProfile: Bool { defaultProfile ?? false }
 
+    /// Extra command-line arguments this account's app is started with —
+    /// `--remote-debugging-port=9223` is the one that asked for this. `nil`
+    /// and empty both mean none. See `LaunchArguments`.
+    ///
+    /// Optional for the same decoding reason as `iconData`: a library saved
+    /// before this existed has no such key, and must still load.
+    var launchArguments: [String]?
+
+    /// What actually reaches the launcher: the stored arguments, minus any
+    /// that would not pass validation. The library is a file people edit.
+    var effectiveLaunchArguments: [String] { LaunchArguments.sanitized(launchArguments) }
+
     var nsColor: NSColor { NSColor(hex: colorHex) ?? .systemBlue }
     var color: Color { Color(nsColor) }
     var initial: String { String(name.prefix(1)).uppercased() }

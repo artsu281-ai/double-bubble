@@ -641,7 +641,27 @@ final class LaunchEngine: @unchecked Sendable {
         appURL: URL, account: Account, bakedArgument: String?, bubbleCount: Int,
         homeDir: URL? = nil
     ) -> String {
-        let version = Self.bundleVersion(at: appURL) ?? "unknown"
+        Self.copyFingerprint(
+            version: Self.bundleVersion(at: appURL) ?? "unknown",
+            account: account, bakedArgument: bakedArgument,
+            bubbleCount: bubbleCount, homeDirPath: homeDir?.path)
+    }
+
+    /// The fingerprint itself, with nothing read from disk, so it can be
+    /// pinned by a test.
+    ///
+    /// An account with no launch arguments must produce *exactly* the string
+    /// it produced before launch arguments existed. The fingerprint is
+    /// compared against a file already sitting beside every copy on every
+    /// user's disk; one extra separator here and the next Open after an
+    /// upgrade rebuilds every copy of every application, each with a fresh
+    /// ad-hoc signature — and every Screen Recording and Accessibility grant
+    /// ever given to one of them silently stops applying. So the arguments
+    /// are a ninth component that exists only when there are any.
+    static func copyFingerprint(
+        version: String, account: Account, bakedArgument: String?, bubbleCount: Int,
+        homeDirPath: String?
+    ) -> String {
         let iconDigest = account.iconData.map {
             SHA256.hash(data: $0).map { String(format: "%02x", $0) }.joined()
         } ?? "none"
@@ -650,10 +670,61 @@ final class LaunchEngine: @unchecked Sendable {
         // or reordering accounts so the mark should show a different number,
         // left the old icon in place until something unrelated forced a
         // rebuild — the setting looked like it did nothing.
-        return [version, account.name, account.colorHex, iconDigest,
+        var components = [version, account.name, account.colorHex, iconDigest,
                 account.accent.rawValue, String(bubbleCount),
                 bakedArgument ?? "none",
-                homeDir?.path ?? "none"].joined(separator: "\u{0}")
+                homeDirPath ?? "none"]
+        let extra = account.effectiveLaunchArguments
+        if !extra.isEmpty {
+            components.append("args:" + extra.map(shellQuoted).joined(separator: " "))
+        }
+        return components.joined(separator: "\u{0}")
+    }
+
+    /// Whether redrawing the tile is all that separates the copy on disk
+    /// (`stored`) from what the account now asks for (`current`).
+    ///
+    /// Colour, picture, accent and bubble count are what `IconFactory.brand`
+    /// draws. Everything else in a fingerprint — version, name, isolation
+    /// flag, home, launch arguments — is written by the full build only.
+    static func rebrandCovers(stored: String?, current: String) -> Bool {
+        guard let stored else { return false }
+        let drawn: Set<Int> = [2, 3, 4, 5]
+        let old = stored.components(separatedBy: "\u{0}")
+        let new = current.components(separatedBy: "\u{0}")
+        guard old.count == new.count else { return false }
+        return zip(old, new).enumerated().allSatisfy { index, pair in
+            drawn.contains(index) || pair.0 == pair.1
+        }
+    }
+
+    /// The isolation flag as argv entries: `--flag=/path`, or `-flag` and
+    /// `/path` for apps that want the value on its own.
+    static func isolationArguments(
+        flag: String, separateValue: Bool, dataDirectory: String
+    ) -> [String] {
+        separateValue ? [flag, dataDirectory] : ["\(flag)=\(dataDirectory)"]
+    }
+
+    /// The isolation flag as the fingerprint has always recorded it: each
+    /// entry shell-quoted, joined by a space. `nil` when there is no flag.
+    static func fingerprintForm(ofIsolationArguments arguments: [String]) -> String? {
+        arguments.isEmpty ? nil : arguments.map(shellQuoted).joined(separator: " ")
+    }
+
+    /// The environment every launch performed from here carries — the one
+    /// variable that tells the launcher not to hand the start back.
+    static var launchEnvironment: [String: String] {
+        [launchedByDoubleBubbleVariable: "1"]
+    }
+
+    /// The check to bake into this account's launcher, or `nil` when the
+    /// original has no version to compare against.
+    private func stalenessCheck(appURL: URL, account: Account) -> StalenessCheck? {
+        guard let stamp = Self.versionStamp(at: appURL) else { return nil }
+        return StalenessCheck(
+            sourceApp: appURL.standardizedFileURL.path, versionStamp: stamp,
+            accountID: account.id)
     }
 
     // MARK: - Strategy: Electron / Chromium
@@ -732,7 +803,8 @@ final class LaunchEngine: @unchecked Sendable {
                 appURL: appURL,
                 account: account,
                 bubbleCount: bubbleCount,
-                homeDir: home
+                homeDir: home,
+                staleness: stalenessCheck(appURL: appURL, account: account)
             )
             try? fingerprint.write(to: fingerprintURL, atomically: true, encoding: .utf8)
             // Written in place, so the path never stopped existing — but its
@@ -743,6 +815,7 @@ final class LaunchEngine: @unchecked Sendable {
 
         let config = NSWorkspace.OpenConfiguration()
         config.createsNewApplicationInstance = true
+        config.environment = Self.launchEnvironment
 
         let app: NSRunningApplication = try await withCheckedThrowingContinuation { continuation in
             NSWorkspace.shared.openApplication(at: wrapperURL, configuration: config) { app, error in
@@ -810,7 +883,8 @@ final class LaunchEngine: @unchecked Sendable {
         appURL: URL,
         account: Account,
         bubbleCount: Int = 2,
-        homeDir: URL? = nil
+        homeDir: URL? = nil,
+        staleness: StalenessCheck? = nil
     ) throws {
         let fm = FileManager.default
         let contentsDir = wrapperURL.appendingPathComponent("Contents")
@@ -826,12 +900,15 @@ final class LaunchEngine: @unchecked Sendable {
         // profile can be launched from here too, with its own name and icon,
         // rather than through the app's shared Dock tile.
         let launcherPath = macosDir.appendingPathComponent("launcher")
-        let profileArgument = userDataDir.map { " \"--user-data-dir=\($0.path)\"" } ?? ""
-        let home = homeDir.map { "HOME=\(Self.shellQuoted($0.path))\nexport HOME\n" } ?? ""
-        let script = """
-        #!/bin/sh
-        \(home)exec "\(realBinary)"\(profileArgument) "$@"
-        """
+        let script = Self.wrapperScript(
+            realBinary: realBinary,
+            isolationArguments: userDataDir.map {
+                Self.isolationArguments(
+                    flag: "--user-data-dir", separateValue: false, dataDirectory: $0.path)
+            } ?? [],
+            extraArguments: account.effectiveLaunchArguments,
+            homeDir: homeDir?.path,
+            staleness: staleness)
         try script.write(to: launcherPath, atomically: true, encoding: .utf8)
         // chmod +x
         try fm.setAttributes(
@@ -901,6 +978,7 @@ final class LaunchEngine: @unchecked Sendable {
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: binaryPath)
+        process.arguments = account.effectiveLaunchArguments
         process.environment = env
         try process.run()
 
@@ -930,9 +1008,11 @@ final class LaunchEngine: @unchecked Sendable {
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: binaryPath)
-        process.arguments = separateValue
-            ? [flag, configDir.path]
-            : ["\(flag)=\(configDir.path)"]
+        // Same order as the launcher scripts: the account's own arguments,
+        // then the isolation flag.
+        process.arguments = account.effectiveLaunchArguments
+            + Self.isolationArguments(
+                flag: flag, separateValue: separateValue, dataDirectory: configDir.path)
         process.environment = ProcessInfo.processInfo.environment
         try process.run()
 
@@ -970,12 +1050,12 @@ final class LaunchEngine: @unchecked Sendable {
         // The isolation flag is baked into the copy rather than passed on the
         // command line, so that it applies however the copy is started. See
         // `bakeIsolationFlag`.
-        let bakedArgument: String? = workdir.map { w in
-            let dataDir = dataDirectory(slug: slug, account: account)
-            return w.separateValue
-                ? "\(Self.shellQuoted(w.flag)) \(Self.shellQuoted(dataDir.path))"
-                : Self.shellQuoted("\(w.flag)=\(dataDir.path)")
-        }
+        let isolationArguments = workdir.map { w in
+            Self.isolationArguments(
+                flag: w.flag, separateValue: w.separateValue,
+                dataDirectory: dataDirectory(slug: slug, account: account).path)
+        } ?? []
+        let bakedArgument = Self.fingerprintForm(ofIsolationArguments: isolationArguments)
         let homeDir = privateHome(for: appURL, slug: slug, account: account)
         let fingerprint = copyFingerprint(
             appURL: appURL, account: account, bakedArgument: bakedArgument,
@@ -1010,10 +1090,26 @@ final class LaunchEngine: @unchecked Sendable {
             // flag: a copy started from a pinned tile never sees anything we
             // would have passed at launch, and a copy that opens on the shared
             // login is the bug this exists to fix.
+            //
+            // Launch arguments are a third reason for the shim, and on their
+            // own a sufficient one: a plain `.bundleCopy` app has no flag and
+            // usually no private home, and used to get no shim at all. It goes
+            // through the very same path — shim as `CFBundleExecutable`, real
+            // binary signed explicitly below — so there is one shape of baked
+            // copy, not two.
+            //
+            // And a fourth: the staleness check (see `StalenessCheck`), which
+            // every copy gets whenever the original has a version to compare
+            // with — so in practice every copy now has the shim.
+            let extraArguments = account.effectiveLaunchArguments
+            let staleness = stalenessCheck(appURL: appURL, account: account)
             var realBinary: URL?
-            if bakedArgument != nil || homeDir != nil {
+            if staleness != nil || !isolationArguments.isEmpty || homeDir != nil
+                || !extraArguments.isEmpty {
                 realBinary = try bakeIsolationFlag(
-                    into: copyURL, argument: bakedArgument, homeDir: homeDir)
+                    into: copyURL, isolationArguments: isolationArguments,
+                    extraArguments: extraArguments, homeDir: homeDir,
+                    staleness: staleness)
             }
 
             // Brand the Dock tile before signing — editing resources afterwards
@@ -1058,6 +1154,7 @@ final class LaunchEngine: @unchecked Sendable {
         let app: NSRunningApplication = try await withCheckedThrowingContinuation { continuation in
             let config = NSWorkspace.OpenConfiguration()
             config.createsNewApplicationInstance = true
+            config.environment = Self.launchEnvironment
             NSWorkspace.shared.openApplication(at: copyURL, configuration: config) { app, error in
                 if let error = error {
                     continuation.resume(throwing: error)
@@ -1134,8 +1231,146 @@ final class LaunchEngine: @unchecked Sendable {
     private static let launcherName = "doublebubble-launcher"
 
     /// Wraps `'` in a POSIX-safe single-quoted string.
-    private static func shellQuoted(_ value: String) -> String {
+    static func shellQuoted(_ value: String) -> String {
         "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+
+    // MARK: - The two launcher scripts
+    //
+    // Pure, so what ends up in a file that runs on every Open can be read in
+    // a test instead of inside a signed bundle. Every value is single-quoted
+    // on its way in — the executable name comes from a third-party
+    // Info.plist, the paths from the filesystem, and the extra arguments from
+    // whatever someone typed.
+    //
+    // The order is the one that was measured working by hand before this
+    // existed: the account's own arguments first, the isolation flag after
+    // them, whatever the caller passed last.
+
+    private static func scriptWords(
+        isolationArguments: [String], extraArguments: [String]
+    ) -> String {
+        (extraArguments + isolationArguments).map { " " + shellQuoted($0) }.joined()
+    }
+
+    private static func homeLines(_ homeDir: String?) -> String {
+        homeDir.map { "HOME=\(shellQuoted($0))\nexport HOME\n" } ?? ""
+    }
+
+    // MARK: Staleness
+
+    /// What a launcher needs in order to notice, on a launch Double Bubble did
+    /// not perform, that the copy it is about to start is older than the
+    /// application it was copied from.
+    ///
+    /// A copy is only ever rebuilt by `launchViaBundleCopy`, which runs when
+    /// an account is opened *through Double Bubble*. A copy pinned in the Dock
+    /// is started by launchd with Double Bubble nowhere in the picture, and
+    /// the copy cannot update itself: its signature is ad-hoc and its own
+    /// updater directory stays empty. Measured on this machine: a Claude copy
+    /// sat on 2.26454.0 for a day after /Applications/Claude.app had moved to
+    /// 2.31226.0, because it had only ever been started from the Dock.
+    ///
+    /// So the launcher reads the original's version at every start and, when
+    /// it no longer matches what was baked in here, hands the launch to
+    /// Double Bubble through `doublebubble://open?account=…` — the same path a
+    /// click on the account takes, which rebuilds the copy and starts it.
+    struct StalenessCheck: Equatable {
+        /// The original application bundle the copy was made from.
+        var sourceApp: String
+        /// `versionStamp(at:)` of that bundle at the moment the copy was built.
+        var versionStamp: String
+        var accountID: UUID
+        /// Double Bubble's own identifier, for `open -b`.
+        var bundleID: String = "com.doublebubble.app"
+    }
+
+    /// Set in the environment of every launch Double Bubble performs itself,
+    /// so the launcher knows this start already went through the rebuild and
+    /// does not hand it back — a copy that did would never start at all.
+    static let launchedByDoubleBubbleVariable = "DOUBLEBUBBLE_LAUNCHED"
+
+    /// The version of a bundle exactly as the launcher's `PlistBuddy` calls
+    /// print it: the short version, then the build, each on its own line,
+    /// each omitted when missing. `nil` when the bundle has neither, which
+    /// leaves nothing to compare.
+    static func versionStamp(at appURL: URL) -> String? {
+        let plistURL = appURL.appendingPathComponent("Contents/Info.plist")
+        guard let data = try? Data(contentsOf: plistURL),
+              let plist = try? PropertyListSerialization.propertyList(
+                from: data, options: [], format: nil) as? [String: Any]
+        else { return nil }
+        let parts = [plist["CFBundleShortVersionString"], plist["CFBundleVersion"]]
+            .compactMap { $0 as? String }
+        return parts.isEmpty ? nil : parts.joined(separator: "\n")
+    }
+
+    /// The lines that compare the original's version with the baked one and
+    /// hand a stale launch to Double Bubble. Empty when there is no check.
+    ///
+    /// `PlistBuddy` rather than `defaults`: it reads the file in front of it
+    /// and exits, with no preferences daemon to wait on, and it lives at an
+    /// absolute path, so it is there whatever `PATH` a Dock launch arrives
+    /// with. `open` *is* looked up on `PATH` — launchd gives every Dock launch
+    /// the standard one — and if it cannot be found, or Double Bubble is not
+    /// installed for it to find, the line fails and the copy starts as it is:
+    /// a stale copy is better than none. The same when the original is gone.
+    /// The shell variables are not exported, so the application sees nothing
+    /// of this.
+    private static func stalenessLines(_ check: StalenessCheck?) -> String {
+        guard let check else { return "" }
+        let plist = shellQuoted(check.sourceApp + "/Contents/Info.plist")
+        let url = shellQuoted(DeepLink.openURL(accountID: check.accountID))
+        return """
+        if [ -z "$\(launchedByDoubleBubbleVariable)" ] && [ -x /usr/libexec/PlistBuddy ] && [ -r \(plist) ]; then
+          DB_NOW=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' \(plist) 2>/dev/null; /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' \(plist) 2>/dev/null)
+          if [ -n "$DB_NOW" ] && [ "$DB_NOW" != \(shellQuoted(check.versionStamp)) ]; then
+            open -b \(shellQuoted(check.bundleID)) \(url) >/dev/null 2>&1 && exit 0
+          fi
+        fi
+
+        """
+    }
+
+    /// The shim that takes a copy's place as `CFBundleExecutable`.
+    ///
+    /// The real executable is resolved relative to the shim rather than baked
+    /// in as an absolute path, so the copy still works if it is ever moved.
+    ///
+    /// Without a `staleness` check the text is byte for byte what it was
+    /// before one existed.
+    static func launcherScript(
+        realExecutable: String, isolationArguments: [String],
+        extraArguments: [String], homeDir: String?,
+        staleness: StalenessCheck? = nil
+    ) -> String {
+        let words = scriptWords(
+            isolationArguments: isolationArguments, extraArguments: extraArguments)
+        return """
+        #!/bin/sh
+        DIR=$(cd "$(dirname "$0")" && pwd)
+        \(stalenessLines(staleness))\(homeLines(homeDir))exec "$DIR"/\(shellQuoted(realExecutable))\(words) "$@"
+        """
+    }
+
+    /// The thin wrapper's executable: exec's the installed binary by its
+    /// absolute path.
+    ///
+    /// The binary it runs is always the installed one, so what goes stale in
+    /// a wrapper is only what was drawn and written into it. The check is
+    /// still here so that a wrapper started from the Dock after an update
+    /// comes back through Double Bubble like a copy does, and is rebuilt.
+    static func wrapperScript(
+        realBinary: String, isolationArguments: [String],
+        extraArguments: [String], homeDir: String?,
+        staleness: StalenessCheck? = nil
+    ) -> String {
+        let words = scriptWords(
+            isolationArguments: isolationArguments, extraArguments: extraArguments)
+        return """
+        #!/bin/sh
+        \(stalenessLines(staleness))\(homeLines(homeDir))exec \(shellQuoted(realBinary))\(words) "$@"
+        """
     }
 
     /// Writes the isolation flag *into* the copy instead of passing it on the
@@ -1160,7 +1395,8 @@ final class LaunchEngine: @unchecked Sendable {
     /// returned so `resignBundle` re-signs it ad-hoc explicitly.
     @discardableResult
     private func bakeIsolationFlag(
-        into copyURL: URL, argument: String?, homeDir: URL?
+        into copyURL: URL, isolationArguments: [String], extraArguments: [String],
+        homeDir: URL?, staleness: StalenessCheck? = nil
     ) throws -> URL {
         let contentsDir = copyURL.appendingPathComponent("Contents")
         let plistURL = contentsDir.appendingPathComponent("Info.plist")
@@ -1185,13 +1421,10 @@ final class LaunchEngine: @unchecked Sendable {
         // single-quoted like any other untrusted value: interpolated bare into
         // a double-quoted word, a name containing `$(...)` would run as a
         // command every time the copy launched.
-        let home = homeDir.map { "HOME=\(Self.shellQuoted($0.path))\nexport HOME\n" } ?? ""
-        let flag = argument.map { " " + $0 } ?? ""
-        let script = """
-        #!/bin/sh
-        DIR=$(cd "$(dirname "$0")" && pwd)
-        \(home)exec "$DIR"/\(Self.shellQuoted(realExecName))\(flag) "$@"
-        """
+        let script = Self.launcherScript(
+            realExecutable: realExecName, isolationArguments: isolationArguments,
+            extraArguments: extraArguments, homeDir: homeDir?.path,
+            staleness: staleness)
         let launcherURL = macosDir.appendingPathComponent(Self.launcherName)
         try script.write(to: launcherURL, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes(
@@ -1256,21 +1489,28 @@ final class LaunchEngine: @unchecked Sendable {
         // Kept in step deliberately. Without this the next Open would see a
         // stale fingerprint, throw the copy away and rebuild it from scratch —
         // for an icon that is already exactly right.
-        let bakedArgument: String? = workdir.map { w in
-            let dataDir = dataDirectory(slug: slug, account: account)
-            return w.separateValue
-                ? "\(Self.shellQuoted(w.flag)) \(Self.shellQuoted(dataDir.path))"
-                : Self.shellQuoted("\(w.flag)=\(dataDir.path)")
-        }
+        let isolationArguments = workdir.map { w in
+            Self.isolationArguments(
+                flag: w.flag, separateValue: w.separateValue,
+                dataDirectory: dataDirectory(slug: slug, account: account).path)
+        } ?? []
+        let bakedArgument = Self.fingerprintForm(ofIsolationArguments: isolationArguments)
         let fingerprint = copyFingerprint(
             appURL: appURL, account: account,
             bakedArgument: bakedArgument, bubbleCount: bubbleCount,
             homeDir: privateHome(for: appURL, slug: slug, account: account)
         )
-        try? fingerprint.write(
-            to: accountDir.appendingPathComponent(".doublebubble-fingerprint"),
-            atomically: true, encoding: .utf8
-        )
+        // But only where the rebrand can vouch for it. It redrew the tile and
+        // nothing else: if the copy was already out of date in some other way
+        // — launch arguments edited since it was built, a rename, the app
+        // updated — stamping it current would make the next Open reuse a copy
+        // whose launcher still says the old thing, and nothing would ever
+        // notice. Left stale, that Open rebuilds it, which is what was owed.
+        let fingerprintURL = accountDir.appendingPathComponent(".doublebubble-fingerprint")
+        let stored = try? String(contentsOf: fingerprintURL, encoding: .utf8)
+        if Self.rebrandCovers(stored: stored, current: fingerprint) {
+            try? fingerprint.write(to: fingerprintURL, atomically: true, encoding: .utf8)
+        }
 
         // Both the Dock and Finder cache icons they have already read, and a
         // fresh modification date on its own does not clear that. Re-registering

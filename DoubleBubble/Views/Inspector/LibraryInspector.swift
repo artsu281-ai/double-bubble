@@ -128,6 +128,12 @@ struct LibraryInspector: View {
                             .foregroundStyle(palette.warning)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding(.top, Metrics.xs)
+                        } else if let stale = library.staleAccounts[account.id] {
+                            Text(L("Copy is outdated: original \(stale.sourceVersion), copy \(stale.copyVersion) — close it and open it again"))
+                                .font(.meta)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.top, Metrics.xs)
                         }
                     } else {
                         InspectorRow(label: L("State")) {
@@ -137,6 +143,13 @@ struct LibraryInspector: View {
                             Text(account.lastOpenedAt.map {
                                 $0.formatted(.relative(presentation: .named).locale(AppLocale.current))
                             } ?? L("Never"))
+                        }
+                        if let stale = library.staleAccounts[account.id] {
+                            Text(L("Copy is outdated: original \(stale.sourceVersion), copy \(stale.copyVersion) — rebuilt when opened"))
+                                .font(.meta)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.top, Metrics.xs)
                         }
                     }
                 }

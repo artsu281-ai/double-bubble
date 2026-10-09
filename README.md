@@ -40,7 +40,7 @@ common questions in plain language, no implementation details.
   still running.
 - A Menu Bar Extra for opening/stopping accounts without opening the main
   window.
-- English/Russian localization, an appearance theme (Terracotta/Light/
+- English/Russian/Kyrgyz localization, an appearance theme (Terracotta/Light/
   Dark/System), and two levels of interface density.
 - An optional once-a-day check for new releases, which links you to one
   rather than installing anything. It is the app's only network request —
@@ -140,7 +140,7 @@ DoubleBubble/
 │   ├── AboutSettingsView.swift  # Settings window (Language/Interface/General/About)
 │   └── Components/BubbleMark.swift # The animated mark
 ├── Assets.xcassets/             # App icon, publisher logo
-├── Localizable.xcstrings        # EN/RU strings
+├── Localizable.xcstrings        # EN/RU/KY strings
 ├── Info.plist / DoubleBubble.entitlements
 Scripts/
 ├── make_app_icon.py             # Generates AppIcon.icns from source art

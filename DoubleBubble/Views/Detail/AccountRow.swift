@@ -183,9 +183,25 @@ struct AccountRow: View {
                 }
                 .foregroundStyle(palette.warning)
                 .help(L("Still running \(outdated). Stop and open it again to pick up the newer version."))
+            } else if detail == .full, let notice = staleNotice {
+                // Quiet on purpose: nothing is wrong yet, and the next Open
+                // puts it right. The running case does ask for something,
+                // and says so.
+                Text(verbatim: "·")
+                Text(notice)
             }
         }
         .fixedSize(horizontal: true, vertical: false)
+    }
+
+    /// One line for a copy built from an older version than the one
+    /// installed. `nil` when the copy is current, or when the running
+    /// notice above already covers it.
+    private var staleNotice: String? {
+        guard let stale = library.staleAccounts[account.id] else { return nil }
+        return isRunning
+            ? L("Copy is outdated: original \(stale.sourceVersion), copy \(stale.copyVersion) — close it and open it again")
+            : L("Copy is outdated: original \(stale.sourceVersion), copy \(stale.copyVersion) — rebuilt when opened")
     }
 
     private var quickActions: some View {
@@ -261,6 +277,8 @@ struct AccountRow: View {
         if showDiskUsage, let sizeText { parts.append(sizeText) }
         if library.outdatedVersion(for: account, in: app) != nil {
             parts.append(L("Restart to update"))
+        } else if let notice = staleNotice {
+            parts.append(notice)
         }
         return parts.joined(separator: ", ")
     }

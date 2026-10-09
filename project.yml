@@ -9,8 +9,8 @@ settings:
   base:
     SWIFT_VERSION: "5.10"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
-    MARKETING_VERSION: "2.1.1"
-    CURRENT_PROJECT_VERSION: "20"
+    MARKETING_VERSION: "2.2.0"
+    CURRENT_PROJECT_VERSION: "21"
     PRODUCT_NAME: "Double Bubble"
 
 targets:
@@ -25,17 +25,27 @@ targets:
         CFBundleName: Double Bubble
         CFBundleDisplayName: Double Bubble
         CFBundleIdentifier: com.doublebubble.app
-        CFBundleVersion: "20"
-        CFBundleShortVersionString: "2.1.1"
+        CFBundleVersion: "21"
+        CFBundleShortVersionString: "2.2.0"
         # Shown in the standard About window and in Finder's Get Info.
         NSHumanReadableCopyright: "© 2026 ConstantaAI"
-        CFBundleLocalizations: [en, ru]
+        CFBundleLocalizations: [en, ru, ky]
         CFBundleDevelopmentRegion: en
         NSPrincipalClass: NSApplication
+        # Opts out of the macOS 26 Liquid Glass chrome (glass toolbar and
+        # sidebar): the owner prefers the classic look. Apple documents this
+        # key as temporary, so expect to revisit it with a later Xcode.
+        UIDesignRequiresCompatibility: true
         LSMinimumSystemVersion: "14.0"
         LSUIElement: false
         NSHighResolutionCapable: true
         NSSupportsAutomaticGraphicsSwitching: true
+        # doublebubble://open?account=<UUID> — how the launcher baked into a
+        # copy hands a stale Dock launch back to this app. See `DeepLink`.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.doublebubble.app
+            CFBundleURLSchemes: [doublebubble]
+            CFBundleTypeRole: Viewer
         # Entitlements for security-scoped bookmarks
         com.apple.security.app-sandbox: false
     entitlements:

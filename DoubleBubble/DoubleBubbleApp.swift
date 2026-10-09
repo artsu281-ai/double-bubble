@@ -15,6 +15,11 @@ struct DoubleBubbleApp: App {
             LibraryView(library: library, ui: ui)
                 .frame(minWidth: Metrics.windowMinWidth, minHeight: Metrics.windowMinHeight)
                 .onAppear { appDelegate.library = library }
+                // Belt and braces with `application(_:open:)` below: SwiftUI
+                // delivers a URL to whichever of the two it decides on, and
+                // `AppLibrary.open` refuses a second launch of an account
+                // already in flight, so hearing it twice costs nothing.
+                .onOpenURL { appDelegate.handle(urls: [$0]) }
                 .themed()
                 // Dates and byte counts SwiftUI formats for itself read this,
                 // not `AppleLanguages` — without it the interface came back in
@@ -68,12 +73,49 @@ struct DoubleBubbleApp: App {
 // both: they keep running, but nothing can Stop or re-attach to them until
 // the app relaunches and re-discovers them.
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    weak var library: AppLibrary?
+    /// Set once the window has appeared. A URL that launched this app can
+    /// arrive before then, so it waits here until there is a library to
+    /// answer it.
+    weak var library: AppLibrary? {
+        didSet { flushPendingURLs() }
+    }
+
+    private var pendingURLs: [URL] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NotificationService.requestAuthorizationIfNeeded()
         DockIcon.start()
         Task { await UpdateChecker.shared.checkIfDue() }
+    }
+
+    // MARK: URLs
+
+    /// `doublebubble://…`, from the launcher of a stale copy or from anything
+    /// else that opens a URL. See `DeepLink`.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        handle(urls: urls)
+    }
+
+    func handle(urls: [URL]) {
+        guard let library else {
+            pendingURLs.append(contentsOf: urls)
+            return
+        }
+        for url in urls {
+            guard let link = DeepLink.parse(url) else {
+                Diagnostics.launch.notice(
+                    "ignoring a URL this app does not answer to: \(url.absoluteString, privacy: .public)")
+                continue
+            }
+            Task { @MainActor in await library.handle(link) }
+        }
+    }
+
+    private func flushPendingURLs() {
+        guard library != nil, !pendingURLs.isEmpty else { return }
+        let urls = pendingURLs
+        pendingURLs = []
+        handle(urls: urls)
     }
 
     @MainActor

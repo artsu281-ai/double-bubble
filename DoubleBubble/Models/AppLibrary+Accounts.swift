@@ -108,6 +108,7 @@ extension AppLibrary {
         iconData: Data? = nil,
         accent: IconAccent = .tint,
         usesDefaultProfile: Bool = false,
+        launchArguments: [String] = [],
         in appID: ManagedApp.ID,
         copyingFrom source: Account? = nil,
         groups: Set<DataGroup> = [],
@@ -123,6 +124,7 @@ extension AppLibrary {
         account.iconData = iconData
         account.iconAccent = accent.rawValue
         account.defaultProfile = usesDefaultProfile
+        account.launchArguments = LaunchArguments.stored(launchArguments)
 
         if let source,
            !groups.isEmpty,

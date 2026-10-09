@@ -51,8 +51,6 @@ enum DockIconTheme: String, CaseIterable, Identifiable {
 @MainActor
 enum DockIcon {
 
-    static let glassKey = "dockIconGlass"
-
     private static var appearanceObservation: NSKeyValueObservation?
     private static var systemAppearanceObserver: NSObjectProtocol?
     private static var cache: [String: NSImage] = [:]
@@ -99,17 +97,9 @@ enum DockIcon {
         }
     }
 
-    static var isGlass: Bool {
-        get { UserDefaults.standard.object(forKey: glassKey) as? Bool ?? true }
-        set {
-            UserDefaults.standard.set(newValue, forKey: glassKey)
-            apply()
-        }
-    }
-
     /// Exposed so the settings cards can show the exact artwork they offer.
-    static func preview(theme: DockIconTheme, glass: Bool) -> NSImage? {
-        image(named: variant(for: theme, glass: glass))
+    static func preview(theme: DockIconTheme) -> NSImage? {
+        image(named: variant(for: theme))
     }
 
     // MARK: - Private
@@ -117,17 +107,19 @@ enum DockIcon {
     /// Internal so a test can ask what the Dock would be shown without
     /// going through `NSApp.applicationIconImage`.
     static var resolvedVariant: String {
-        variant(for: theme, glass: isGlass)
+        variant(for: theme)
     }
 
-    private static func variant(for theme: DockIconTheme, glass: Bool) -> String {
+    /// Flat only. The Liquid Glass drawing (lit edge, sheen, shadow) was
+    /// taken out on 9 Oct 2026 at the owner's request, together with its toggle.
+    private static func variant(for theme: DockIconTheme) -> String {
         let tone: String
         switch theme {
         case .light: tone = "light"
         case .dark:  tone = "dark"
         case .auto:  tone = systemIsDark ? "dark" : "light"
         }
-        return "AppIcon-\(tone)-\(glass ? "glass" : "flat")"
+        return "AppIcon-\(tone)-flat"
     }
 
     /// Whether **macOS** is dark — not whether this app is.

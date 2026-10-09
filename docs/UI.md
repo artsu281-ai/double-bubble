@@ -62,7 +62,7 @@ from what's used every day:
 2. **General** (`GeneralSettingsTab`) — everyday toggles: launch at login
    ([`LaunchAtLogin`](../DoubleBubble/Services/LaunchAtLogin.swift)),
    notifications on launch failure.
-3. **Language** (`LanguageSettingsSection`) — switching between EN/RU/
+3. **Language** (`LanguageSettingsSection`) — switching between EN/RU/KY/
    System, see [below](#localization).
 4. **Advanced** (`AdvancedSettingsTab`) — "dangerous" operations that need
    direct access to `library` (resetting/clearing data at the whole-
@@ -136,7 +136,7 @@ of apps who'd rather see more at once without scrolling).
 
 ## Localization
 
-[`AppLanguage.swift`](../DoubleBubble/Services/AppLanguage.swift) — EN/RU
+[`AppLanguage.swift`](../DoubleBubble/Services/AppLanguage.swift) — EN/RU/KY
 + System; strings live in
 [`Localizable.xcstrings`](../DoubleBubble/Localizable.xcstrings) (a String
 Catalog, Xcode's modern format). macOS resolves the app's language at

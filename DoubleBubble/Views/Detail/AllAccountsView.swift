@@ -79,15 +79,18 @@ struct AllAccountsView: View {
         .background(palette.windowBackground)
         .navigationTitle(L("All Accounts"))
         .toolbar {
-            ToolbarItem {
-                Button {
-                    library.stopEverything()
-                } label: {
-                    Label(L("Stop All"), systemImage: "stop.fill")
+            Group {
+                ToolbarItem {
+                    Button {
+                        library.stopEverything()
+                    } label: {
+                        Label(L("Stop All"), systemImage: "stop.fill")
+                    }
+                    .disabled(library.totalRunningCount == 0)
+                    .help(L("Stop every account"))
                 }
-                .disabled(library.totalRunningCount == 0)
-                .help(L("Stop every account"))
             }
+            .withoutGlass()
         }
         .onAppear(perform: primeSizesFromCache)
         .task { await measure() }

@@ -13,11 +13,17 @@ struct AppInstance: Identifiable {
 
     /// Version of the source app at the moment this instance started.
     ///
-    /// A copy is rebuilt from the original on every launch, so a *new* launch
-    /// always picks up an update — but a process already running keeps the
-    /// build it started with. Recording it lets the UI notice when the
-    /// original has moved on and say so, instead of leaving someone on a
-    /// stale build without a word.
+    /// A launch *through Double Bubble* rebuilds a copy whose original has
+    /// moved on, so an account opened here always starts on the installed
+    /// build — but a process already running keeps the build it started
+    /// with. Recording it lets the UI notice when the original has moved on
+    /// and say so, instead of leaving someone on a stale build without a
+    /// word.
+    ///
+    /// A launch from the Dock, Finder or Spotlight never passes through here
+    /// at all, and the copy cannot update itself. That case is the
+    /// launcher's: see `LaunchEngine.StalenessCheck`, and
+    /// `AppLibrary.staleAccounts` for the copies that are behind right now.
     ///
     /// `nil` when unknown — notably for instances adopted after Double Bubble
     /// itself restarted, where guessing would risk a false alarm.

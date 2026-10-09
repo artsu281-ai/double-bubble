@@ -10,6 +10,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case system
     case english = "en"
     case russian = "ru"
+    case kyrgyz = "ky"
 
     var id: String { rawValue }
 
@@ -21,6 +22,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .system: return L("System")
         case .english: return "English"
         case .russian: return "Русский"
+        case .kyrgyz: return "Кыргызча"
         }
     }
 
@@ -31,7 +33,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     ///
     /// Keeps the user's *region* and swaps only the language: someone in
     /// Russia reading an English interface still wants 24.08.2026 and a comma
-    /// decimal separator. Pinning plain "en" or "ru" would take the region
+    /// decimal separator. Pinning plain "en", "ru" or "ky" would take the region
     /// with it and quietly change how every number is written.
     var locale: Locale {
         guard let code else { return .autoupdatingCurrent }

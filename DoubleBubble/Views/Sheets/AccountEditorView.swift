@@ -21,6 +21,7 @@ struct AccountEditorView: View {
 
     @ObservedObject var library: AppLibrary
     @ObservedObject private var localizer = Localizer.shared
+    @ObservedObject private var monitor = ProcessMonitor.shared
 
     let app: ManagedApp
     let mode: Mode
@@ -38,6 +39,7 @@ struct AccountEditorView: View {
     @State private var usesDefaultProfile = false
     @State private var accent: IconAccent = .tint
     @State private var isPinnedInDock = false
+    @State private var launchArgumentsText = ""
     @FocusState private var nameFocused: Bool
 
     // Starting from another account
@@ -101,8 +103,41 @@ struct AccountEditorView: View {
         return selectedBytes > freeSpace
     }
 
+    /// What the arguments field currently amounts to. Parsed on every read
+    /// rather than stored: it is at most sixteen short words.
+    private var parsedLaunchArguments: Result<[String], LaunchArguments.ParseError> {
+        LaunchArguments.parse(launchArgumentsText)
+    }
+
+    private var launchArgumentsProblem: String? {
+        if case .failure(let error) = parsedLaunchArguments {
+            return LaunchArguments.message(for: error)
+        }
+        return nil
+    }
+
+    /// The arguments are baked into a signed launcher, and the account that is
+    /// running is running from it.
+    private var isRunning: Bool {
+        editing.map { library.isRunning($0, monitor: monitor) } ?? false
+    }
+
+    /// True when this account runs from a full copy of the application, which
+    /// is where a rebuild costs something: a fresh signature, and with it the
+    /// permissions macOS had tied to the old one.
+    private var rebuildCostsPermissions: Bool {
+        guard editing != nil else { return false }
+        switch library.strategy(for: app) {
+        case .bundleCopy, .copyThenFlag: return true
+        case .electronFlag, .jetbrains, .configDir, nil: return false
+        }
+    }
+
     private var blockingReason: String? {
         if trimmed.isEmpty { return L("Enter a name for the account") }
+        // Not while it runs: the field is disabled then and what it holds is
+        // not saved, so it must not be able to hold the rest of the sheet up.
+        if !isRunning, let launchArgumentsProblem { return launchArgumentsProblem }
         if duplicateDefaultProfile {
             return L("\(app.name) already has an account on its own profile")
         }
@@ -132,6 +167,7 @@ struct AccountEditorView: View {
                 if case .failed(let message) = phase { failure(message) }
                 dockSection
                 ownProfileSection
+                launchArgumentsSection
             }
         } buttons: {
             Spacer()
@@ -371,6 +407,55 @@ struct AccountEditorView: View {
         }
     }
 
+    /// One field rather than a list editor: what goes here is pasted from
+    /// documentation far more often than it is composed.
+    private var launchArgumentsSection: some View {
+        SheetGroup(header: L("Launch arguments")) {
+            VStack(alignment: .leading, spacing: Metrics.xs) {
+                TextField(
+                    text: $launchArgumentsText,
+                    prompt: Text(verbatim: "--remote-debugging-port=9223")
+                ) { Text(L("Launch arguments")) }
+                    .textFieldStyle(.roundedBorder)
+                    .labelsHidden()
+                    .font(.metaMono)
+                    .autocorrectionDisabled()
+                    .disabled(isRunning)
+
+                Text(L("Extra command-line flags the app is started with every time this account opens. Separate them with spaces; quote one that contains a space."))
+                    .font(.meta)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if let launchArgumentsProblem {
+                    Label(launchArgumentsProblem, systemImage: "exclamationmark.triangle")
+                        .font(.meta)
+                        .foregroundStyle(palette.danger)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if case .success(let arguments) = parsedLaunchArguments, !arguments.isEmpty {
+                    Label(L("Arguments that will be passed: \(arguments.count)"), systemImage: "checkmark.circle")
+                        .font(.meta)
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                }
+
+                if isRunning {
+                    Label(L("Stop this account to change this."), systemImage: "exclamationmark.circle")
+                        .font(.meta)
+                        .foregroundStyle(palette.warning)
+                } else if rebuildCostsPermissions {
+                    Label(
+                        L("Changing this rebuilds this account’s copy the next time it opens, and macOS will ask again for permissions such as Screen Recording."),
+                        systemImage: "info.circle"
+                    )
+                    .font(.meta)
+                    .foregroundStyle(palette.warning)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
     private func failure(_ message: String) -> some View {
         NoticeCard(tone: .danger, symbol: "exclamationmark.octagon.fill") {
             Text(L("Couldn’t create the account"))
@@ -418,6 +503,9 @@ struct AccountEditorView: View {
             iconData = editing.iconData
             usesDefaultProfile = editing.usesDefaultProfile
             accent = editing.accent
+            // What actually reaches the launcher, which for a library edited
+            // by hand can be less than what is stored. Saving stores this.
+            launchArgumentsText = LaunchArguments.describe(editing.effectiveLaunchArguments)
             // Only worth mentioning the Dock when this copy is actually in it.
             if let folder = library.bundleCopyFolder(for: app, account: editing) {
                 isPinnedInDock = DockPins.containsAnything(under: folder)
@@ -469,6 +557,9 @@ struct AccountEditorView: View {
 
     private func save() {
         guard blockingReason == nil, !isCopying else { return }
+        // A failure here is only reachable while the account runs, when the
+        // arguments are not saved at all; everywhere else it blocks above.
+        let launchArguments = (try? parsedLaunchArguments.get()) ?? []
 
         if var updated = editing {
             updated.name = trimmed
@@ -476,6 +567,10 @@ struct AccountEditorView: View {
             updated.iconData = iconData
             updated.defaultProfile = usesDefaultProfile
             updated.iconAccent = accent.rawValue
+            // Left as they were while the account runs: the field is disabled
+            // then, and an account that started after the sheet opened must
+            // not have its launcher's arguments changed underneath it either.
+            if !isRunning { updated.launchArguments = LaunchArguments.stored(launchArguments) }
             library.updateAccount(updated, in: app.id)
             onFinished(updated)
             dismiss()
@@ -488,6 +583,7 @@ struct AccountEditorView: View {
             created.iconData = iconData
             created.defaultProfile = usesDefaultProfile
             created.iconAccent = accent.rawValue
+            created.launchArguments = LaunchArguments.stored(launchArguments)
             library.insert(created, in: app.id)
             onFinished(created)
             dismiss()
@@ -503,6 +599,7 @@ struct AccountEditorView: View {
                     iconData: iconData,
                     accent: accent,
                     usesDefaultProfile: usesDefaultProfile,
+                    launchArguments: launchArguments,
                     in: app.id,
                     copyingFrom: copyFrom,
                     groups: groups,

@@ -21,6 +21,10 @@ struct WelcomeView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.themePalette) private var palette
+    // `L(...)` reads `Localizer.shared` from a free function, which SwiftUI
+    // can't track; observing it here redraws the sheet when the language
+    // picked at the top of it changes.
+    @ObservedObject private var localizer = Localizer.shared
 
     @State private var candidates: [InstalledApps.Entry] = []
     @State private var isScanning = true
@@ -34,6 +38,19 @@ struct WelcomeView: View {
             title: L("Welcome to Double Bubble"),
             subtitle: L("Run one application several times over, each with its own login and its own data. The application never learns about the others.")
         ) {
+            // First, before anything has to be read: the rest of this sheet
+            // is in whatever language macOS picked, which may not be theirs.
+            SheetGroup(header: L("Interface Language")) {
+                HStack(spacing: Metrics.s) {
+                    Text(L("Applies right away — no need to restart."))
+                        .font(.rowSubtitle)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: Metrics.s)
+                    LanguagePicker()
+                }
+            }
+
             SheetGroup(header: L("Applications on this Mac it can run twice")) {
                 if isScanning {
                     HStack(spacing: Metrics.s) {

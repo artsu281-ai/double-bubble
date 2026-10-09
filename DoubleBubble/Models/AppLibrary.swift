@@ -29,6 +29,25 @@ final class AppLibrary: ObservableObject {
     /// actor and `L()` is; the window says it in words.
     @Published private(set) var loadFailed = false
 
+    /// A copy on disk built from an older version of its application than the
+    /// one installed now.
+    struct StaleCopy: Equatable {
+        /// The version baked into the copy, from its fingerprint.
+        var copyVersion: String
+        /// The version the original is on now.
+        var sourceVersion: String
+    }
+
+    /// Accounts whose copy is behind the application it was copied from,
+    /// keyed by account id. See `refreshStaleAccounts`.
+    @Published private(set) var staleAccounts: [UUID: StaleCopy] = [:]
+
+    /// Accounts whose launch is in progress. A second `open` for the same
+    /// account while the first is still copying would start a second copy on
+    /// top of the first, deleting the directory under it — and a URL can
+    /// arrive twice.
+    private var opening: Set<UUID> = []
+
     /// A copy of the library beside the data it describes.
     ///
     /// The library lived in one place, `UserDefaults`, in about four kilobytes
@@ -106,6 +125,67 @@ final class AppLibrary: ObservableObject {
         }
         adoptRunningInstances()
         pruneDeadInstances()
+
+        // Read-only: a few Info.plists and fingerprint files. Not under tests
+        // for the same reason as the sweeps — nothing hosted by the test
+        // runner should look at the operator's real copies.
+        if !Self.isRunningTests, !loadFailed {
+            refreshStaleAccounts()
+            // An update usually lands while this app is in the background;
+            // coming back to it is the moment the notice is worth having.
+            NotificationCenter.default
+                .publisher(for: NSApplication.didBecomeActiveNotification)
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] _ in self?.refreshStaleAccounts() }
+                .store(in: &cancellables)
+        }
+    }
+
+    // MARK: - Stale copies
+
+    /// Compares what a copy's fingerprint says it was built from with what
+    /// the original is now. `nil` when there is no copy, no readable
+    /// original, or nothing between them.
+    ///
+    /// The version is the first component of the fingerprint, which is the
+    /// one thing about its layout that may never change — see
+    /// `LaunchEngine.copyFingerprint`.
+    static func staleCopy(fingerprintURL: URL, sourceApp: URL) -> StaleCopy? {
+        guard let stored = try? String(contentsOf: fingerprintURL, encoding: .utf8),
+              let copyVersion = stored.components(separatedBy: "\u{0}").first,
+              !copyVersion.isEmpty,
+              let sourceVersion = LaunchEngine.bundleVersion(at: sourceApp),
+              copyVersion != sourceVersion
+        else { return nil }
+        return StaleCopy(copyVersion: copyVersion, sourceVersion: sourceVersion)
+    }
+
+    /// Re-reads every full copy's fingerprint against its original.
+    ///
+    /// Only the strategies that copy the *binary* are looked at. A thin
+    /// wrapper runs the installed binary whatever its fingerprint says, so a
+    /// notice about it being behind would be describing a picture, not a
+    /// build. Nothing is rebuilt from here, ever: a rebuild deletes the
+    /// directory, and a stale copy may be running out of it right now. The
+    /// next Open rebuilds a stopped one; a running one is told to close.
+    func refreshStaleAccounts() {
+        var found: [UUID: StaleCopy] = [:]
+        for app in apps {
+            switch strategy(for: app) {
+            case .bundleCopy, .copyThenFlag: break
+            default: continue
+            }
+            guard let source = url(for: app) else { continue }
+            for account in app.accounts {
+                guard let folder = bundleCopyFolder(for: app, account: account) else { continue }
+                let fingerprint = URL(fileURLWithPath: (folder as NSString).expandingTildeInPath)
+                    .appendingPathComponent(".doublebubble-fingerprint")
+                if let stale = Self.staleCopy(fingerprintURL: fingerprint, sourceApp: source) {
+                    found[account.id] = stale
+                }
+            }
+        }
+        if found != staleAccounts { staleAccounts = found }
     }
 
     /// Drops records for copies that exited on their own — the user quitting a
@@ -175,6 +255,10 @@ final class AppLibrary: ObservableObject {
     /// is not the user's library, and saving it would destroy the thing that
     /// could not be read.
     private func save() {
+        // The tests are hosted by the real app, so `apps` here is the operator's real library.
+        // Re-encoding it through whatever build is under test would drop every field that build
+        // does not know (an older checkout would erase launch arguments).
+        guard !Self.isRunningTests else { return }
         guard !loadFailed, let data = try? JSONEncoder().encode(apps) else { return }
         UserDefaults.standard.set(data, forKey: storeKey)
 
@@ -491,6 +575,9 @@ final class AppLibrary: ObservableObject {
     /// claiming the copy is current while the name it displays is not.
     private func canRebrandInPlace(from old: Account, to new: Account) -> Bool {
         guard old.name == new.name else { return false }
+        // Nor can new launch arguments: they live in the launcher script,
+        // which only the full rebuild writes (and signs).
+        guard old.effectiveLaunchArguments == new.effectiveLaunchArguments else { return false }
         return old.colorHex != new.colorHex
             || old.iconAccent != new.iconAccent
             || old.iconData != new.iconData
@@ -778,6 +865,9 @@ final class AppLibrary: ObservableObject {
             ProcessMonitor.shared.unregister(pid: existing.pid)
             instances[account.id] = nil
         }
+        guard !opening.contains(account.id) else { return }
+        opening.insert(account.id)
+        defer { opening.remove(account.id) }
         guard let url = url(for: app) else { throw LaunchError.noAppSelected }
 
         let instance = try await LaunchEngine.shared.launch(
@@ -786,6 +876,9 @@ final class AppLibrary: ObservableObject {
             bubbleCount: app.bubbleCount(of: account.id)
         )
         instances[account.id] = instance
+        // The launch just rebuilt whatever was behind — that is what the
+        // fingerprint comparison in `LaunchEngine` is for.
+        staleAccounts[account.id] = nil
 
         var updated = account
         updated.lastOpenedAt = Date()

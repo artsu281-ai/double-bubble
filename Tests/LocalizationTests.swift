@@ -124,11 +124,19 @@ final class LocalizationTests: XCTestCase {
     }
 
     func testEveryKeyIsTranslatedIntoRussian() {
+        XCTAssertEqual(untranslated(into: "ru"), [], "these fall back to English in a Russian interface")
+    }
+
+    func testEveryKeyIsTranslatedIntoKyrgyz() {
+        XCTAssertEqual(untranslated(into: "ky"), [], "these fall back to English in a Kyrgyz interface")
+    }
+
+    private func untranslated(into language: String) -> [String] {
         var untranslated: [String] = []
         for (key, entry) in Self.catalogue {
             guard let entry = entry as? [String: Any],
                   let localizations = entry["localizations"] as? [String: Any],
-                  localizations["ru"] != nil else {
+                  localizations[language] != nil else {
                 // A key that is only a specifier — "%@" — is a pass-through
                 // with nothing to translate.
                 if key.trimmingCharacters(in: CharacterSet(charactersIn: "%@ldiu$/1234567890")).isEmpty { continue }
@@ -136,7 +144,7 @@ final class LocalizationTests: XCTestCase {
                 continue
             }
         }
-        XCTAssertEqual(untranslated.sorted(), [], "these fall back to English in a Russian interface")
+        return untranslated.sorted()
     }
 
     // MARK: Scanning

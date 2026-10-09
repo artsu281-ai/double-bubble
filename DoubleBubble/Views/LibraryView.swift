@@ -36,10 +36,16 @@ struct LibraryView: View {
                     ideal: Metrics.sidebarIdeal,
                     max: Metrics.sidebarMax
                 )
+                // The system's own sidebar button is drawn on a Liquid Glass
+                // disc that nothing can switch off; it is replaced by an
+                // ordinary one (see `sharedToolbar`) that sends the same action
+                // as View ▸ Hide Sidebar. It has to be removed from the sidebar
+                // column itself: on the split view as a whole it is ignored.
+                .toolbar(removing: .sidebarToggle)
         } detail: {
             detail
         }
-        .toolbar { sharedToolbar }
+        .toolbar { sharedToolbar.withoutGlass() }
         .sheet(item: $ui.route, content: sheet)
         .confirmationDialog(
             confirmationTitle,
@@ -140,6 +146,15 @@ struct LibraryView: View {
     /// actually looks beats where the rule says to put it.
     @ToolbarContentBuilder
     private var sharedToolbar: some ToolbarContent {
+        ToolbarItem(placement: .navigation) {
+            Button {
+                NSApp.sendAction(#selector(NSSplitViewController.toggleSidebar(_:)), to: nil, from: nil)
+            } label: {
+                Label(L("Sidebar"), systemImage: "sidebar.leading")
+            }
+            .help(L("Show or hide the sidebar"))
+        }
+
         if let job = tasks.headline {
             ToolbarItem(placement: .status) {
                 TaskIndicator(job: job) { TaskCenter.shared.cancel(job.id) }
@@ -484,5 +499,31 @@ private struct WindowMinSizeEnforcer: NSViewRepresentable {
         DispatchQueue.main.async {
             nsView.window?.minSize = NSSize(width: minWidth, height: minHeight)
         }
+    }
+}
+
+// MARK: - No glass
+
+extension ToolbarContent {
+    /// Drops the Liquid Glass capsule macOS 26 draws behind toolbar items.
+    ///
+    /// The owner turned glass down on 9 Oct 2026. `UIDesignRequiresCompatibility`
+    /// in Info.plist would have done it for the whole window, but macOS 27
+    /// ignores that key, so every toolbar opts out here instead.
+    ///
+    /// Behind a compiler check as well as an availability one: CI builds with
+    /// an Xcode whose SDK predates macOS 26 and has no such modifier, and
+    /// there is no glass to remove there anyway.
+    @ToolbarContentBuilder
+    func withoutGlass() -> some ToolbarContent {
+        #if compiler(>=6.2)
+        if #available(macOS 26.0, *) {
+            sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
+        #else
+        self
+        #endif
     }
 }

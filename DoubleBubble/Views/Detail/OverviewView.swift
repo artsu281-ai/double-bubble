@@ -96,23 +96,26 @@ struct OverviewView: View {
         .background(palette.windowBackground)
         .navigationTitle(L("Overview"))
         .toolbar {
-            ToolbarItem {
-                Button {
-                    ui.present(.addApp)
-                } label: {
-                    Label(L("Add Application"), systemImage: "plus")
+            Group {
+                ToolbarItem {
+                    Button {
+                        ui.present(.addApp)
+                    } label: {
+                        Label(L("Add Application"), systemImage: "plus")
+                    }
+                    .help(L("Add an application"))
                 }
-                .help(L("Add an application"))
-            }
-            ToolbarItem {
-                Button {
-                    library.stopEverything()
-                } label: {
-                    Label(L("Stop All"), systemImage: "stop.fill")
+                ToolbarItem {
+                    Button {
+                        library.stopEverything()
+                    } label: {
+                        Label(L("Stop All"), systemImage: "stop.fill")
+                    }
+                    .disabled(runningTotal == 0)
+                    .help(runningTotal == 0 ? L("No accounts are running") : L("Stop every account"))
                 }
-                .disabled(runningTotal == 0)
-                .help(runningTotal == 0 ? L("No accounts are running") : L("Stop every account"))
             }
+            .withoutGlass()
         }
     }
 

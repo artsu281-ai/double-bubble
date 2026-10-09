@@ -271,12 +271,14 @@ def filename(points, scale):
 
 # What ships, and under which name. The bundle's own icon is the default pick;
 # the rest are loaded at runtime by DockIcon when the user chooses otherwise.
-DEFAULT_VARIANT = "light-glass"
+#
+# Flat only: the owner turned the Liquid Glass drawing down on 9 Oct 2026.
+# `GLASS` and the glass branch of `render` stay, so it can be brought back by
+# adding the variants here again.
+DEFAULT_VARIANT = "light-flat"
 VARIANTS = [
     ("light-flat", LIGHT, 0.0),
-    ("light-glass", LIGHT, GLASS),
     ("dark-flat", DARK, 0.0),
-    ("dark-glass", DARK, GLASS),
 ]
 
 
