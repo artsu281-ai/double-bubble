@@ -131,4 +131,133 @@ final class LaunchEngineTests: XCTestCase {
         _ = LaunchEngine.shared.wrapperLocation(in: dir, fallbackName: "Work")
         XCTAssertTrue(FileManager.default.fileExists(atPath: bystander.path))
     }
+
+    // MARK: Wrapper name & path traversal guards
+
+    func testSafeWrapperNameSanitizesTraversalAndControlCharacters() {
+        let name = LaunchEngine.safeWrapperName("../../Desktop/evil\0name", fallback: "Chrome")
+        XCTAssertFalse(name.contains("/"))
+        XCTAssertFalse(name.contains(".."))
+        XCTAssertFalse(name.contains("\0"))
+        XCTAssertEqual(name, "Chrome")
+
+        XCTAssertEqual(LaunchEngine.safeWrapperName("Work / Personal", fallback: "App"), "Work _ Personal")
+        XCTAssertEqual(LaunchEngine.safeWrapperName("...", fallback: "App"), "App")
+    }
+
+    func testWrapperLocationNeverEscapesAccountDirectory() throws {
+        let dir = try scratch()
+        let url = LaunchEngine.shared.wrapperLocation(in: dir, fallbackName: "../../Desktop/evil")
+        XCTAssertEqual(url.standardizedFileURL.deletingLastPathComponent(), dir.standardizedFileURL)
+    }
+
+    // MARK: Private home failure propagation
+
+    func testPreparePrivateHomeThrowsInsteadOfFallingBackToNil() throws {
+        let root = try scratch()
+        XCTAssertThrowsError(
+            try LaunchEngine.shared.preparePrivateHome(
+                paths: ["a/../../../Desktop"],
+                slug: "Antigravity",
+                isolationKey: "deadbeef",
+                usesDefaultProfile: false,
+                shadowRoot: root
+            )
+        ) { error in
+            guard case LaunchError.privateHomePreparationFailed = error else {
+                return XCTFail("expected privateHomePreparationFailed, got \(error)")
+            }
+            XCTAssertNotNil((error as? LocalizedError)?.recoverySuggestion)
+        }
+
+        // Default-profile accounts deliberately bypass shadow home creation.
+        XCTAssertNil(
+            try LaunchEngine.shared.preparePrivateHome(
+                paths: [".gemini"],
+                slug: "Antigravity",
+                isolationKey: "deadbeef",
+                usesDefaultProfile: true,
+                shadowRoot: root
+            )
+        )
+    }
+
+    // MARK: Baked binary selection
+
+    func testBakedBinarySkipsNonExecutablesAndIgnoredExtensionsDeterministically() throws {
+        let fm = FileManager.default
+        let dir = try scratch()
+        let copyURL = dir.appendingPathComponent("TestApp.app", isDirectory: true)
+        let macos = copyURL.appendingPathComponent("Contents/MacOS", isDirectory: true)
+        try fm.createDirectory(at: macos, withIntermediateDirectories: true)
+
+        func makeExecutable(_ name: String) throws {
+            let file = macos.appendingPathComponent(name)
+            try "#!/bin/sh\necho ok\n".write(to: file, atomically: true, encoding: .utf8)
+            try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: file.path)
+        }
+
+        try makeExecutable("doublebubble-launcher")
+        try makeExecutable("aaa.dylib")
+        try makeExecutable("bbb.so")
+        try fm.createDirectory(at: macos.appendingPathComponent("Aaa.framework"), withIntermediateDirectories: true)
+        try fm.createDirectory(at: macos.appendingPathComponent("Bbb.dSYM"), withIntermediateDirectories: true)
+        try fm.createDirectory(at: macos.appendingPathComponent("AaaSubdir"), withIntermediateDirectories: true)
+        XCTAssertTrue(fm.createFile(atPath: macos.appendingPathComponent("aaa_readme").path, contents: Data("x".utf8)))
+        try makeExecutable("zzz_RealBinary")
+
+        let picked = LaunchEngine.shared.bakedBinary(in: copyURL)
+        XCTAssertEqual(picked?.lastPathComponent, "zzz_RealBinary")
+    }
+
+    // MARK: Chromium browsers & blocked system apps
+
+    func testChromiumBrowsersAreSupportedViaOriginalBundleWithoutCopying() throws {
+        let fm = FileManager.default
+        let dir = try scratch()
+        let browsers: [(name: String, bundleID: String)] = [
+            ("Google Chrome", "com.google.Chrome"),
+            ("Microsoft Edge", "com.microsoft.edgemac"),
+            ("Brave Browser", "com.brave.Browser"),
+            ("Vivaldi", "com.vivaldi.Vivaldi"),
+            ("Opera", "com.operasoftware.Opera"),
+            ("Yandex", "ru.yandex.desktop.yandex-browser"),
+        ]
+
+        for (index, item) in browsers.enumerated() {
+            let app = dir.appendingPathComponent("\(item.name)-\(index).app", isDirectory: true)
+            let contents = app.appendingPathComponent("Contents", isDirectory: true)
+            let macos = contents.appendingPathComponent("MacOS", isDirectory: true)
+            try fm.createDirectory(at: macos, withIntermediateDirectories: true)
+
+            let bin = macos.appendingPathComponent(item.name)
+            try "#!/bin/sh\nexit 0\n".write(to: bin, atomically: true, encoding: .utf8)
+            try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: bin.path)
+
+            let plist: [String: Any] = [
+                "CFBundleIdentifier": item.bundleID,
+                "CFBundleName": item.name,
+                "CFBundleExecutable": item.name,
+            ]
+            let data = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+            try data.write(to: contents.appendingPathComponent("Info.plist"))
+
+            XCTAssertTrue(LaunchEngine.shared.requiresOriginalBundle(for: app))
+            let resolved = LaunchEngine.shared.resolvedStrategy(for: app, distinctIcons: true)
+            guard case .electronFlag = resolved else {
+                return XCTFail("expected .electronFlag for \(item.bundleID), got \(resolved)")
+            }
+
+            let entry = try XCTUnwrap(InstalledApps.describe(app))
+            XCTAssertFalse(entry.blocked, "\(item.name) should not be blocked")
+            XCTAssertTrue(entry.requiresOriginalBundle, "\(item.name) should note shared Dock icon / original bundle")
+        }
+    }
+
+    func testAppleSystemAppStoreRemainsBlocked() {
+        let appStore = URL(fileURLWithPath: "/System/Applications/App Store.app")
+        guard FileManager.default.fileExists(atPath: appStore.path) else { return }
+        XCTAssertTrue(InstalledApps.cannotBeCopied(appStore))
+        XCTAssertNotNil(InstalledApps.blockReason(for: appStore))
+    }
 }

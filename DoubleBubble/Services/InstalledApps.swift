@@ -18,8 +18,12 @@ enum InstalledApps {
         var bundleID: String?
         /// What isolation would be used — already localized, ready to show.
         var isolationLabel: String
-        /// Non-nil when this app can't be run twice at all.
+        /// True when this app can't be run twice at all.
         var blocked: Bool
+        /// True when this app is supported via its original bundle (shares one Dock icon).
+        var requiresOriginalBundle: Bool = false
+        /// Specific explanation when `blocked == true`.
+        var blockedReason: String? = nil
         var icon: NSImage?
 
         static func == (lhs: Entry, rhs: Entry) -> Bool { lhs.url == rhs.url }
@@ -78,44 +82,61 @@ enum InstalledApps {
         let name = (bundle.object(forInfoDictionaryKey: "CFBundleName") as? String)
             ?? url.deletingPathExtension().lastPathComponent
 
+        let strategy = LaunchEngine.shared.resolvedStrategy(for: url, distinctIcons: true)
+        let reason = blockReason(for: url, resolvedStrategy: strategy)
+        let originalBundleOnly = reason == nil && (
+            (known?.requiresOriginalBundle ?? false)
+            || LaunchEngine.supportsDistinctIconsUpgrade(strategy)
+        )
+
         return Entry(
             url: url,
             name: name,
             bundleID: bundleID,
             isolationLabel: "",   // filled in on the main actor, where L() lives
-            blocked: (known?.requiresOriginalBundle ?? false) || cannotBeCopied(url),
+            blocked: reason != nil,
+            requiresOriginalBundle: originalBundleOnly,
+            blockedReason: reason,
             icon: nil             // loaded lazily by the row that shows it
         )
     }
 
-    /// Whether copying this application would produce something that cannot
-    /// run — asked here, in the list, rather than discovered on the first Open.
+    /// Why copying this application would fail (making it unusable for a second
+    /// account), or `nil` when it can run separately.
     ///
-    /// The list used to ask only whether an app insists on running from its
-    /// installed bundle, which catches browsers and nothing else. Telegram
-    /// went on being offered by both the Add sheet and the welcome screen
-    /// although its own entry in the knowledge base says plainly that the
-    /// sandbox check rejects it: it is sandboxed and built around App Groups,
-    /// so a re-signed copy is locked out of its own data and there is no
-    /// workaround short of Telegram's signing identity. Being offered
-    /// something and then refused it is the wrong order.
-    ///
-    /// Asked against the strategy adding it would *actually* use, per-account
-    /// Dock icons included, since `addApp` turns those on and they are what
-    /// turns a flag-based strategy into a copy-based one.
+    /// Asked against the strategy `addApp` would *actually* use — including
+    /// whether per-account Dock icons can upgrade a flag-based strategy to a
+    /// copy. Apps with `requiresOriginalBundle` (such as Chromium browsers)
+    /// stay on `--user-data-dir` from their original bundle and are NOT blocked;
+    /// only copy-based strategies that hit sandbox App Groups, library
+    /// validation, or Apple system containers are blocked.
     ///
     /// Both checks shell out to `codesign`, which is why this lives in the
     /// background scan and not in `decorate` on the main actor.
-    static func cannotBeCopied(_ url: URL) -> Bool {
-        switch LaunchEngine.upgradedForDistinctIcons(
-            LaunchEngine.shared.detectStrategy(for: url)
-        ) {
+    static func blockReason(for url: URL, resolvedStrategy: LaunchStrategy? = nil) -> String? {
+        let strategy = resolvedStrategy ?? LaunchEngine.shared.resolvedStrategy(for: url, distinctIcons: true)
+        switch strategy {
         case .bundleCopy, .copyThenFlag:
-            return LaunchEngine.shared.sandboxInfo(for: url).blocksBundleCopy
-                || LaunchEngine.shared.usesLibraryValidation(for: url)
+            if LaunchEngine.shared.sandboxInfo(for: url).blocksBundleCopy {
+                return LaunchError.sandboxedAppGroup.recoverySuggestion
+            }
+            if LaunchEngine.shared.usesLibraryValidation(for: url) {
+                return LaunchError.libraryValidation.recoverySuggestion
+            }
+            if LaunchEngine.shared.isAppleSystemBundle(for: url) {
+                return "Apple system applications are protected by macOS system containers and private entitlements, so a copy can’t run separately."
+            }
+            if LaunchEngine.shared.requiresOriginalBundle(for: url) {
+                return "It has to run from the bundle it was installed in, so a copy can’t be isolated."
+            }
+            return nil
         case .electronFlag, .jetbrains, .configDir:
-            return false
+            return nil
         }
+    }
+
+    static func cannotBeCopied(_ url: URL) -> Bool {
+        blockReason(for: url) != nil
     }
 
     /// The label and icon are deliberately left out of the background scan:
@@ -158,16 +179,21 @@ extension InstalledApps {
             .flatMap { $0.object(forInfoDictionaryKey: "CFBundleName") as? String }
             ?? url.deletingPathExtension().lastPathComponent
 
+        let strategy = LaunchEngine.shared.resolvedStrategy(for: url, distinctIcons: true)
+        let reason = blockReason(for: url, resolvedStrategy: strategy)
+        let originalBundleOnly = reason == nil && (
+            LaunchEngine.shared.requiresOriginalBundle(for: url)
+            || LaunchEngine.supportsDistinctIconsUpgrade(strategy)
+        )
+
         return decorate(Entry(
             url: url,
             name: name,
             bundleID: Bundle(url: url)?.bundleIdentifier,
             isolationLabel: "",
-            // The same question the list asks. Asking a smaller one here meant
-            // an app the list would have refused could still be added by
-            // picking it from the file panel, and failed on its first Open.
-            blocked: LaunchEngine.shared.requiresOriginalBundle(for: url)
-                || cannotBeCopied(url),
+            blocked: reason != nil,
+            requiresOriginalBundle: originalBundleOnly,
+            blockedReason: reason,
             icon: nil
         ))
     }

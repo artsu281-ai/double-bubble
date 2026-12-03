@@ -67,7 +67,34 @@ enum IsolationOverrides {
         guard let data = UserDefaults.standard.data(forKey: storeKey),
               let decoded = try? JSONDecoder().decode([String: Entry].self, from: data)
         else { return [:] }
-        return decoded
+        return decoded.mapValues { entry in
+            var sanitized = entry
+            sanitized.homePaths = entry.homePaths.filter(isValidHomeRelativePath)
+            return sanitized
+        }
+    }
+
+    /// Validates an already-normalized home-relative path, rejecting empty strings,
+    /// NUL bytes, backslashes, leading slashes, `.` or `..` path components, and
+    /// anything whose canonicalized path escapes a synthetic shadow home root.
+    static func isValidHomeRelativePath(_ path: String) -> Bool {
+        guard !path.isEmpty,
+              !path.contains("\0"),
+              !path.contains("\\"),
+              !path.hasPrefix("/")
+        else { return false }
+
+        let segments = path.split(separator: "/", omittingEmptySubsequences: false)
+        guard !segments.isEmpty,
+              segments.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." })
+        else { return false }
+
+        let base = ShadowHome.root
+            .appendingPathComponent("validation-home", isDirectory: true)
+            .standardizedFileURL
+        let basePrefix = base.path.hasSuffix("/") ? base.path : base.path + "/"
+        let candidate = base.appendingPathComponent(path).standardizedFileURL
+        return candidate.path.hasPrefix(basePrefix)
     }
 
     /// Splits what someone typed into home-relative paths.
@@ -78,14 +105,20 @@ enum IsolationOverrides {
     /// appended to the shadow home as a literal directory called `~`.
     static func parse(_ text: String) -> [String] {
         text.split(whereSeparator: { $0 == "," || $0.isNewline })
-            .map { component in
+            .compactMap { component -> String? in
                 var path = component.trimmingCharacters(in: .whitespaces)
-                if path.hasPrefix("~") { path.removeFirst() }
+                guard !path.contains("\0") else { return nil }
+                if path == "~" { return nil }
+                if path.hasPrefix("~/") {
+                    path.removeFirst(2)
+                } else if path.hasPrefix("~") {
+                    return nil
+                }
                 while path.hasPrefix("/") { path.removeFirst() }
                 while path.hasSuffix("/") { path.removeLast() }
+                guard isValidHomeRelativePath(path) else { return nil }
                 return path
             }
-            .filter { !$0.isEmpty && $0 != "." && !$0.hasPrefix("..") }
     }
 
     static func describe(_ paths: [String]) -> String {

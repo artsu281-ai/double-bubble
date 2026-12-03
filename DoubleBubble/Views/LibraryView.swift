@@ -13,6 +13,7 @@ import UniformTypeIdentifiers
 struct LibraryView: View {
     @ObservedObject var library: AppLibrary
     @ObservedObject var ui: LibraryUIState
+    var onOpenWindowReady: ((@escaping () -> Void) -> Void)? = nil
     @ObservedObject private var updates = UpdateChecker.shared
     @ObservedObject private var tasks = TaskCenter.shared
     // `L(...)` reads `Localizer.shared` from inside a free function, which
@@ -22,6 +23,7 @@ struct LibraryView: View {
 
     @Environment(\.themePalette) private var palette
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
     @State private var isDropTargeted = false
     /// Shown once, and only to someone who has nothing in their library yet —
     /// an existing user does not need to be welcomed to an app they have been
@@ -73,8 +75,10 @@ struct LibraryView: View {
         }
         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted, perform: handleDrop)
         .onAppear {
+            onOpenWindowReady?({ openWindow(id: "main") })
             if library.loadFailed {
                 ui.errorMessage = L("Double Bubble couldn’t read its library, so it has changed nothing: no account, no data and no application copy has been touched, and nothing has been written over. Quitting is safe. The library lives under com.doublebubble.library in this app’s preferences, with a copy at ~/.double_bubble/library.json.")
+                return
             }
             guard !hasSeenWelcome else { return }
             hasSeenWelcome = true

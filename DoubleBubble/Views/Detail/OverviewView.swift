@@ -271,7 +271,8 @@ struct OverviewView: View {
                     library.stop(account: account)
                 } else {
                     Task { @MainActor in
-                        try? await library.open(account: account, in: app)
+                        do { try await library.open(account: account, in: app) }
+                        catch { ui.errorMessage = AccountRow.describe(error) }
                     }
                 }
             }
@@ -354,7 +355,7 @@ struct OverviewView: View {
                 if runningCount > 0 {
                     HStack(spacing: Metrics.xs) {
                         RunningDot(size: 6)
-                        Text("\(runningCount) \(L("Running").lowercased())")
+                        Text(L("\(runningCount) running"))
                             .font(.meta)
                             .foregroundStyle(.secondary)
                     }

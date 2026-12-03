@@ -116,4 +116,62 @@ final class ShadowHomeTests: XCTestCase {
     func testDirectoryIsAlwaysUnderTheAppsOwnFolder() {
         XCTAssertTrue(home.path.contains("/.double_bubble/homes/"))
     }
+
+    private func scratchRoot() throws -> URL {
+        let dir = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("shadow-root-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: dir) }
+        return dir
+    }
+
+    func testPrepareRejectsTraversalInSlugAndIsolatedPaths() throws {
+        let root = try scratchRoot().appendingPathComponent("homes", isDirectory: true)
+
+        XCTAssertThrowsError(
+            try ShadowHome.prepare(slug: "../evil", isolationKey: key, isolating: isolated, under: root)
+        )
+        XCTAssertThrowsError(
+            try ShadowHome.prepare(slug: "App", isolationKey: key, isolating: ["a/../../../Desktop"], under: root)
+        )
+        XCTAssertThrowsError(
+            try ShadowHome.prepare(slug: "App", isolationKey: key, isolating: ["/etc"], under: root)
+        )
+        XCTAssertThrowsError(
+            try ShadowHome.prepare(slug: "App", isolationKey: key, isolating: [".x\0y"], under: root)
+        )
+    }
+
+    func testClearAndRemoveEnforceCanonicalContainment() throws {
+        let container = try scratchRoot()
+        let homes = container.appendingPathComponent("homes", isDirectory: true)
+        let outside = container.appendingPathComponent("outside", isDirectory: true)
+        try fm.createDirectory(at: homes, withIntermediateDirectories: true)
+        try fm.createDirectory(at: outside, withIntermediateDirectories: true)
+        let victim = outside.appendingPathComponent("victim.txt")
+        XCTAssertTrue(fm.createFile(atPath: victim.path, contents: Data("keep".utf8)))
+
+        let testHome = try ShadowHome.prepare(slug: "App", isolationKey: key, isolating: isolated, under: homes)
+        // A symlink inside home pointing outside must never be traversed during clear.
+        let link = testHome.appendingPathComponent(".escape")
+        try fm.createSymbolicLink(at: link, withDestinationURL: outside)
+
+        ShadowHome.clear(
+            slug: "App",
+            isolationKey: key,
+            isolating: ["a/../../../outside", ".escape", ".escape/victim.txt", "/etc"],
+            under: homes
+        )
+        XCTAssertTrue(fm.fileExists(atPath: victim.path))
+
+        // A symlinked home directory inside homes/ pointing outside must also be refused by clear.
+        let symlinkedHome = homes.appendingPathComponent("Symlinked-\(key)")
+        try fm.createSymbolicLink(at: symlinkedHome, withDestinationURL: outside)
+        ShadowHome.clear(slug: "Symlinked", isolationKey: key, isolating: ["victim.txt"], under: homes)
+        XCTAssertTrue(fm.fileExists(atPath: victim.path))
+
+        // Traversal in slug during remove must leave outside directories untouched.
+        ShadowHome.remove(slug: "../outside", isolationKey: key, under: homes)
+        XCTAssertTrue(fm.fileExists(atPath: victim.path))
+    }
 }

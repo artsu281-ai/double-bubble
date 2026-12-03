@@ -60,6 +60,9 @@ final class AppLibrary: ObservableObject {
     private let storeKey = "com.doublebubble.library"
     private let legacyKey = "com.doublebubble.profiles"
     private let presetKey = "com.doublebubble.presets"
+    private let privateHomePathsKey = "com.doublebubble.privateHomePaths"
+    private let appBundleIDsKey = "com.doublebubble.appBundleIDs"
+    private let pendingCleanupsKey = "com.doublebubble.pendingCleanups"
 
     // Resolving a bookmark and reading an icon are syscalls, and both are
     // touched from view bodies — cache them per app.
@@ -69,6 +72,16 @@ final class AppLibrary: ObservableObject {
     private var strategyCache: [UUID: LaunchStrategy] = [:]
     private var sandboxCache: [UUID: LaunchEngine.SandboxInfo] = [:]
     private var libraryValidationCache: [UUID: Bool] = [:]
+
+    /// Persisted per-app isolation metadata so cleanup (such as deleting or
+    /// clearing a ShadowHome) still works after the original `.app` is deleted.
+    private var privateHomePathsMetadata: [String: [String]] = [:]
+    private var bundleIDMetadata: [String: String] = [:]
+
+    private let cleanupLock = NSLock()
+    private let cleanupGroup = DispatchGroup()
+    private var isTerminating = false
+    private var activeCleanupItems: [PendingCleanup] = []
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -88,7 +101,8 @@ final class AppLibrary: ObservableObject {
         // no sweep, and a message saying so.
         switch Self.load(
             stored: UserDefaults.standard.data(forKey: storeKey),
-            backup: try? Data(contentsOf: Self.backupURL)
+            backup: try? Data(contentsOf: Self.backupURL),
+            backupExists: FileManager.default.fileExists(atPath: Self.backupURL.path)
         ) {
         case .decoded(let decoded):
             apps = decoded
@@ -102,6 +116,10 @@ final class AppLibrary: ObservableObject {
             // Property observers don't fire from init, so persist explicitly.
             apps = Self.migrateFromLegacyProfiles(key: legacyKey)
             save()
+        }
+
+        if !Self.isRunningTests {
+            loadAppMetadata()
         }
 
         if let data = UserDefaults.standard.data(forKey: presetKey),
@@ -118,6 +136,12 @@ final class AppLibrary: ObservableObject {
         // `loadFailed` means the key set below would be a lie, and these
         // sweeps act on it by deleting.
         if !Self.isRunningTests, !loadFailed {
+            for app in apps {
+                if let url = url(for: app) {
+                    recordAppMetadata(for: app, url: url)
+                }
+            }
+            drainPersistedCleanups()
             let isolationKeys = Set(apps.flatMap { $0.accounts.map(\.isolationKey) })
             LaunchEngine.shared.cleanUpOrphanedBundles(keeping: isolationKeys)
             LaunchEngine.shared.cleanUpOrphanedData(keeping: isolationKeys)
@@ -285,6 +309,9 @@ final class AppLibrary: ObservableObject {
         strategyCache[id] = nil
         sandboxCache[id] = nil
         libraryValidationCache[id] = nil
+        if let app = app(id), let url = url(for: app) {
+            recordAppMetadata(for: app, url: url)
+        }
     }
 
     /// One-time upgrade from the old two-slot model.
@@ -311,7 +338,7 @@ final class AppLibrary: ObservableObject {
         case fresh
     }
 
-    static func load(stored: Data?, backup: Data?) -> Load {
+    static func load(stored: Data?, backup: Data?, backupExists: Bool = false) -> Load {
         let decoder = JSONDecoder()
         if let stored, let apps = try? decoder.decode([ManagedApp].self, from: stored) {
             return .decoded(apps)
@@ -322,7 +349,10 @@ final class AppLibrary: ObservableObject {
             // same accident as one that will not parse.
             return .recovered(apps)
         }
-        return stored == nil ? .fresh : .unreadable
+        if stored != nil || backup != nil || backupExists {
+            return .unreadable
+        }
+        return .fresh
     }
 
     private static func migrateFromLegacyProfiles(key: String) -> [ManagedApp] {
@@ -385,6 +415,7 @@ final class AppLibrary: ObservableObject {
             distinctIcons: true
         )
         apps.append(app)
+        recordAppMetadata(for: app, url: url)
         return app.id
     }
 
@@ -413,14 +444,13 @@ final class AppLibrary: ObservableObject {
               let account = apps[i].accounts.first(where: { $0.id == accountID })
         else { return }
 
-        let wasRunning = isRunning(account)
+        let app = apps[i]
+        let stoppedPID = instances[account.id]?.pid
         stop(account: account)
         apps[i].accounts.removeAll { $0.id == accountID }
 
-        let path = (dataFolder(for: apps[i], account: account) as NSString).expandingTildeInPath
-        deleteDataFolder(atPath: path, wasRunning: wasRunning)
-        deleteBundleCopy(for: apps[i], account: account, wasRunning: wasRunning)
-        deletePrivateHome(for: apps[i], account: account)
+        let items = removalCleanupItems(for: app, account: account)
+        enqueueCleanup(items, waitingForPID: stoppedPID)
     }
 
     /// Wipes an account's login and data without removing the account
@@ -431,98 +461,299 @@ final class AppLibrary: ObservableObject {
               let j = apps[i].accounts.firstIndex(where: { $0.id == accountID })
         else { return }
 
-        let wasRunning = isRunning(apps[i].accounts[j])
-        stop(account: apps[i].accounts[j])
+        let app = apps[i]
+        let account = apps[i].accounts[j]
+        let stoppedPID = instances[account.id]?.pid
+        stop(account: account)
         apps[i].accounts[j].lastOpenedAt = nil
 
-        let path = (dataFolder(for: apps[i], account: apps[i].accounts[j]) as NSString).expandingTildeInPath
-        deleteDataFolder(atPath: path, wasRunning: wasRunning)
+        var items: [PendingCleanup] = []
+        if let dataItem = dataFolderCleanupItem(for: app, account: account) {
+            items.append(dataItem)
+        }
         // Without this, "Clear Data" clears everything except the one thing
         // anyone means by it: for an app that keeps its account outside the
         // profile, the sign-in survives the wipe.
-        clearPrivateHome(for: apps[i], account: apps[i].accounts[j])
+        let paths = privateHomePaths(for: app)
+        if !account.usesDefaultProfile, !paths.isEmpty {
+            let slug = LaunchEngine.slug(for: app.name)
+            let home = ShadowHome.directory(slug: slug, isolationKey: account.isolationKey)
+            items.append(PendingCleanup(
+                kind: .clearPrivateHome,
+                path: home.path,
+                slug: slug,
+                isolationKey: account.isolationKey,
+                isolatedPaths: paths
+            ))
+        }
+        enqueueCleanup(items, waitingForPID: stoppedPID)
     }
 
-    /// A just-stopped process can still hold its own files open for a moment,
-    /// so an immediate delete can silently fail (`try?` swallows it) and
-    /// leave an orphaned folder nothing points to anymore. `terminate(_:)`
-    /// waits 3s for the same reason when cleaning up a bundle copy — this
-    /// matches that.
-    ///
-    /// Trashed rather than removed outright. This folder can be a JetBrains
-    /// config with every plugin and an activated license, or a browser
-    /// profile with months of saved sessions — a slip on the confirmation
-    /// dialog, or confirming and then remembering mid-click that this was the
-    /// wrong account, shouldn't be as final as it would be otherwise. It's
-    /// still one Empty Trash away from gone; it's just not gone on this click.
-    private func deleteDataFolder(atPath path: String, wasRunning: Bool) {
-        guard path != "—" else { return }
-        let url = URL(fileURLWithPath: path)
-        let delay: DispatchTimeInterval = wasRunning ? .seconds(3) : .seconds(0)
-        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + delay) {
-            // Worth hearing about: someone who was told their data is gone and
-            // finds it still on disk has been misled about something private.
-            Diagnostics.attempt("trashing the data folder at \(path)") {
-                try FileManager.default.trashItem(at: url, resultingItemURL: nil)
+    struct PendingCleanup: Codable, Equatable, Identifiable {
+        enum Kind: String, Codable {
+            case trashDataFolder
+            case removeBundleCopy
+            case removePrivateHome
+            case clearPrivateHome
+        }
+
+        var id: UUID = UUID()
+        var kind: Kind
+        var path: String
+        var slug: String? = nil
+        var isolationKey: String? = nil
+        var isolatedPaths: [String]? = nil
+    }
+
+    private func removalCleanupItems(for app: ManagedApp, account: Account) -> [PendingCleanup] {
+        var items: [PendingCleanup] = []
+        if let dataItem = dataFolderCleanupItem(for: app, account: account) {
+            items.append(dataItem)
+        }
+        if let bundleItem = bundleCopyCleanupItem(for: app, account: account) {
+            items.append(bundleItem)
+        }
+        if !account.usesDefaultProfile {
+            let slug = LaunchEngine.slug(for: app.name)
+            let homeURL = ShadowHome.directory(slug: slug, isolationKey: account.isolationKey)
+            if !privateHomePaths(for: app).isEmpty || FileManager.default.fileExists(atPath: homeURL.path) {
+                items.append(PendingCleanup(
+                    kind: .removePrivateHome,
+                    path: homeURL.path,
+                    slug: slug,
+                    isolationKey: account.isolationKey
+                ))
             }
+        }
+        return items
+    }
+
+    private func dataFolderCleanupItem(for app: ManagedApp, account: Account) -> PendingCleanup? {
+        guard !account.usesDefaultProfile else { return nil }
+        let path: String
+        let raw = dataFolder(for: app, account: account)
+        if raw != "—" {
+            path = (raw as NSString).expandingTildeInPath
+        } else {
+            let fallback = NSString(
+                string: "~/.double_bubble/data/\(LaunchEngine.slug(for: app.name))-\(account.isolationKey)"
+            ).expandingTildeInPath
+            guard FileManager.default.fileExists(atPath: fallback) else { return nil }
+            path = fallback
+        }
+        return PendingCleanup(kind: .trashDataFolder, path: path)
+    }
+
+    private func bundleCopyCleanupItem(for app: ManagedApp, account: Account) -> PendingCleanup? {
+        let path: String
+        if let folder = bundleCopyFolder(for: app, account: account) {
+            path = (folder as NSString).expandingTildeInPath
+        } else {
+            let fallback = NSString(
+                string: "~/.double_bubble/bundles/\(LaunchEngine.slug(for: app.name))-\(account.isolationKey)"
+            ).expandingTildeInPath
+            guard FileManager.default.fileExists(atPath: fallback) else { return nil }
+            path = fallback
+        }
+        return PendingCleanup(kind: .removeBundleCopy, path: path)
+    }
+
+    private func enqueueCleanup(_ items: [PendingCleanup], waitingForPID stoppedPID: pid_t?) {
+        guard !items.isEmpty else { return }
+
+        cleanupLock.lock()
+        activeCleanupItems.append(contentsOf: items)
+        persistActiveCleanupsLocked()
+        cleanupLock.unlock()
+
+        cleanupGroup.enter()
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            defer { self?.cleanupGroup.leave() }
+            if let pid = stoppedPID {
+                let deadline = Date().addingTimeInterval(2.5)
+                while Date() < deadline && kill(pid, 0) == 0 {
+                    let terminating = self?.withCleanupLock { self?.isTerminating ?? false } ?? true
+                    if terminating { break }
+                    Thread.sleep(forTimeInterval: 0.05)
+                }
+            }
+            for item in items {
+                Self.performCleanup(item)
+            }
+            self?.markCleanupsCompleted(items)
         }
     }
 
-    /// Removes an account's copy of the application along with the account.
-    ///
-    /// Deleting an account used to take its data folder and leave the copy —
-    /// several hundred megabytes, sometimes most of a gigabyte, for
-    /// `cleanUpOrphanedBundles` to collect at some later launch. That sweep
-    /// deliberately spares a copy anything is still running from, which is
-    /// exactly the state a copy is in right after the account that owned it
-    /// was deleted: one Antigravity copy sat there through several launches
-    /// for that reason, 435 MB reachable from nowhere in the interface. An
-    /// account the user deleted should free its room now, not eventually.
-    ///
-    /// Unregistered before it goes, for the same reason `discardCopy` does it:
-    /// a bundle deleted out from under LaunchServices leaves a registration
-    /// pointing at nothing, and a pinned tile turns into a question mark. The
-    /// same wait as the data folder, since a just-stopped process can still
-    /// hold its own files open — but removed outright rather than trashed,
-    /// because a rebuildable copy of an app you still have is not something
-    /// anyone wants to find in the Trash.
-    private func deleteBundleCopy(for app: ManagedApp, account: Account, wasRunning: Bool) {
-        guard let folder = bundleCopyFolder(for: app, account: account) else { return }
-        let path = (folder as NSString).expandingTildeInPath
-        guard path.contains(".double_bubble") else { return }
+    /// Ensures pending file cleanups complete before Double Bubble exits so a
+    /// quick quit after Remove/Clear doesn't drop a delayed deletion.
+    func flushPendingCleanups() {
+        withCleanupLock { isTerminating = true }
+        _ = cleanupGroup.wait(timeout: .now() + 2.0)
 
-        let delay: DispatchTimeInterval = wasRunning ? .seconds(3) : .seconds(0)
-        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + delay) {
-            let bundle = (try? FileManager.default.contentsOfDirectory(atPath: path))?
-                .first { $0.hasSuffix(".app") }
-                .map { path + "/" + $0 }
-            if let bundle { LaunchEngine.unregister(bundleAt: bundle) }
-            Diagnostics.attempt("removing the application copy at \(path)") {
-                try FileManager.default.removeItem(atPath: path)
+        let remaining = withCleanupLock { activeCleanupItems }
+        guard !remaining.isEmpty else { return }
+        for item in remaining {
+            Self.performCleanup(item)
+        }
+        markCleanupsCompleted(remaining)
+    }
+
+    private func drainPersistedCleanups() {
+        guard !Self.isRunningTests,
+              let data = UserDefaults.standard.data(forKey: pendingCleanupsKey),
+              let saved = try? JSONDecoder().decode([PendingCleanup].self, from: data),
+              !saved.isEmpty
+        else { return }
+
+        for item in saved {
+            Self.performCleanup(item)
+        }
+        UserDefaults.standard.removeObject(forKey: pendingCleanupsKey)
+    }
+
+    private func markCleanupsCompleted(_ completed: [PendingCleanup]) {
+        let doneIDs = Set(completed.map(\.id))
+        withCleanupLock {
+            activeCleanupItems.removeAll { doneIDs.contains($0.id) }
+            persistActiveCleanupsLocked()
+        }
+    }
+
+    private func withCleanupLock<T>(_ body: () -> T) -> T {
+        cleanupLock.lock()
+        defer { cleanupLock.unlock() }
+        return body()
+    }
+
+    private func persistActiveCleanupsLocked() {
+        guard !Self.isRunningTests else { return }
+        if activeCleanupItems.isEmpty {
+            UserDefaults.standard.removeObject(forKey: pendingCleanupsKey)
+        } else if let data = try? JSONEncoder().encode(activeCleanupItems) {
+            UserDefaults.standard.set(data, forKey: pendingCleanupsKey)
+        }
+    }
+
+    private static var doubleBubbleRoot: URL {
+        URL(fileURLWithPath: NSString(string: "~/.double_bubble").expandingTildeInPath)
+    }
+
+    private static func isInsideDoubleBubble(_ path: String, underRoot root: URL = doubleBubbleRoot) -> Bool {
+        let canonRoot = root.resolvingSymlinksInPath().standardizedFileURL.path
+        let prefix = canonRoot.hasSuffix("/") ? canonRoot : canonRoot + "/"
+        let candidate = URL(fileURLWithPath: path).resolvingSymlinksInPath().standardizedFileURL.path
+        return candidate.hasPrefix(prefix)
+    }
+
+    static func performCleanup(_ item: PendingCleanup, containerRoot: URL? = nil) {
+        let root = containerRoot ?? doubleBubbleRoot
+        let fm = FileManager.default
+        switch item.kind {
+        case .trashDataFolder:
+            guard isInsideDoubleBubble(item.path, underRoot: root),
+                  fm.fileExists(atPath: item.path) else { return }
+            let url = URL(fileURLWithPath: item.path)
+            Diagnostics.attempt("trashing the data folder at \(item.path)") {
+                try fm.trashItem(at: url, resultingItemURL: nil)
             }
+
+        case .removeBundleCopy:
+            let bundlesRoot = root.appendingPathComponent("bundles", isDirectory: true)
+            guard isInsideDoubleBubble(item.path, underRoot: bundlesRoot),
+                  fm.fileExists(atPath: item.path) else { return }
+            let bundle = (try? fm.contentsOfDirectory(atPath: item.path))?
+                .first { $0.hasSuffix(".app") }
+                .map { item.path + "/" + $0 }
+            if let bundle { LaunchEngine.unregister(bundleAt: bundle) }
+            Diagnostics.attempt("removing the application copy at \(item.path)") {
+                try fm.removeItem(atPath: item.path)
+            }
+
+        case .removePrivateHome:
+            guard let slug = item.slug, let key = item.isolationKey else { return }
+            let homesRoot = containerRoot?.appendingPathComponent("homes", isDirectory: true) ?? ShadowHome.root
+            ShadowHome.remove(slug: slug, isolationKey: key, under: homesRoot)
+
+        case .clearPrivateHome:
+            guard let slug = item.slug, let key = item.isolationKey,
+                  let paths = item.isolatedPaths, !paths.isEmpty else { return }
+            let homesRoot = containerRoot?.appendingPathComponent("homes", isDirectory: true) ?? ShadowHome.root
+            ShadowHome.clear(slug: slug, isolationKey: key, isolating: paths, under: homesRoot)
         }
     }
 
     /// Home-relative paths this app keeps its account in — empty for almost
     /// everything, since almost everything respects the profile flag it was
     /// given. See `ShadowHome`.
+    ///
+    /// Falls back to persisted metadata (`bundleID` / `privateHomePaths`) so
+    /// cleanup and disk accounting keep working even if the source `.app` was
+    /// removed from disk.
     func privateHomePaths(for app: ManagedApp) -> [String] {
-        guard let url = url(for: app) else { return [] }
-        return LaunchEngine.shared.privateHomePaths(for: url)
+        if let url = url(for: app) {
+            let paths = LaunchEngine.shared.privateHomePaths(for: url)
+            recordAppMetadata(for: app, url: url, privateHomePaths: paths)
+            return paths
+        }
+        return Self.resolvePrivateHomePaths(
+            bundleID: bundleIDMetadata[app.id.uuidString],
+            cachedPaths: privateHomePathsMetadata[app.id.uuidString] ?? []
+        )
     }
 
-    private func deletePrivateHome(for app: ManagedApp, account: Account) {
-        guard !privateHomePaths(for: app).isEmpty else { return }
-        ShadowHome.remove(
-            slug: LaunchEngine.slug(for: app.name), isolationKey: account.isolationKey)
+    static func resolvePrivateHomePaths(bundleID: String?, cachedPaths: [String]) -> [String] {
+        if let bundleID {
+            let known = AppKnowledgeBase.descriptor(forBundleID: bundleID)?.privateHomePaths ?? []
+            let chosen = IsolationOverrides.entry(forBundleID: bundleID)?.homePaths ?? []
+            var merged = known
+            for path in chosen where !merged.contains(path) { merged.append(path) }
+            if !merged.isEmpty { return merged }
+        }
+        return cachedPaths.filter(IsolationOverrides.isValidHomeRelativePath)
     }
 
-    private func clearPrivateHome(for app: ManagedApp, account: Account) {
-        let paths = privateHomePaths(for: app)
-        guard !paths.isEmpty else { return }
-        ShadowHome.clear(
-            slug: LaunchEngine.slug(for: app.name),
-            isolationKey: account.isolationKey, isolating: paths)
+    private func loadAppMetadata() {
+        if let storedPaths = UserDefaults.standard.dictionary(forKey: privateHomePathsKey) as? [String: [String]] {
+            privateHomePathsMetadata = storedPaths
+        }
+        if let storedIDs = UserDefaults.standard.dictionary(forKey: appBundleIDsKey) as? [String: String] {
+            bundleIDMetadata = storedIDs
+        }
+    }
+
+    func recordAppMetadata(for app: ManagedApp, url: URL, privateHomePaths: [String]? = nil) {
+        guard !Self.isRunningTests, !loadFailed else { return }
+        let key = app.id.uuidString
+        let resolvedPaths = privateHomePaths ?? LaunchEngine.shared.privateHomePaths(for: url)
+        let bundleID = LaunchEngine.shared.bundleID(for: url)
+
+        var changed = false
+        if privateHomePathsMetadata[key] != resolvedPaths {
+            if resolvedPaths.isEmpty {
+                privateHomePathsMetadata[key] = nil
+            } else {
+                privateHomePathsMetadata[key] = resolvedPaths
+            }
+            UserDefaults.standard.set(privateHomePathsMetadata, forKey: privateHomePathsKey)
+            changed = true
+        }
+        if let bundleID, bundleIDMetadata[key] != bundleID {
+            bundleIDMetadata[key] = bundleID
+            UserDefaults.standard.set(bundleIDMetadata, forKey: appBundleIDsKey)
+            changed = true
+        }
+        _ = changed
+    }
+
+    private func removeAppMetadata(for id: ManagedApp.ID) {
+        guard !Self.isRunningTests else { return }
+        let key = id.uuidString
+        if privateHomePathsMetadata.removeValue(forKey: key) != nil {
+            UserDefaults.standard.set(privateHomePathsMetadata, forKey: privateHomePathsKey)
+        }
+        if bundleIDMetadata.removeValue(forKey: key) != nil {
+            UserDefaults.standard.set(bundleIDMetadata, forKey: appBundleIDsKey)
+        }
     }
 
     /// Stops anything still running for this app before dropping it, so we
@@ -534,16 +765,18 @@ final class AppLibrary: ObservableObject {
             // its data goes with it. Leaving the folders behind meant a
             // re-added app got fresh isolation keys and the old logins sat on
             // disk forever, unreachable from anywhere in the UI.
-            let wasRunning = isRunning(account)
+            let stoppedPID = instances[account.id]?.pid
             stop(account: account)
-            let path = (dataFolder(for: app, account: account) as NSString).expandingTildeInPath
-            deleteDataFolder(atPath: path, wasRunning: wasRunning)
-            deleteBundleCopy(for: app, account: account, wasRunning: wasRunning)
-            deletePrivateHome(for: app, account: account)
+            let items = removalCleanupItems(for: app, account: account)
+            enqueueCleanup(items, waitingForPID: stoppedPID)
         }
         urlCache[id] = nil
         iconCache[id] = nil
+        artworkCache[id] = nil
         strategyCache[id] = nil
+        sandboxCache[id] = nil
+        libraryValidationCache[id] = nil
+        removeAppMetadata(for: id)
         apps.removeAll { $0.id == id }
     }
 
@@ -869,6 +1102,7 @@ final class AppLibrary: ObservableObject {
         opening.insert(account.id)
         defer { opening.remove(account.id) }
         guard let url = url(for: app) else { throw LaunchError.noAppSelected }
+        recordAppMetadata(for: app, url: url)
 
         let instance = try await LaunchEngine.shared.launch(
             appURL: url, appName: app.name, account: account,

@@ -81,6 +81,99 @@ final class LibraryLoadTests: XCTestCase {
             .unreadable
         )
     }
+
+    func testUnreadableBackupWithMissingPreferencesIsNotMistakenForAFreshInstall() {
+        XCTAssertEqual(
+            AppLibrary.load(stored: nil, backup: Data("broken".utf8)),
+            .unreadable
+        )
+    }
+
+    func testExistingUnreadableBackupFileWithMissingPreferencesIsUnreadable() {
+        XCTAssertEqual(
+            AppLibrary.load(stored: nil, backup: nil, backupExists: true),
+            .unreadable
+        )
+    }
+
+    func testResolvePrivateHomePathsFallsBackWhenSourceAppIsMissing() {
+        XCTAssertEqual(
+            AppLibrary.resolvePrivateHomePaths(bundleID: "com.google.antigravity", cachedPaths: []),
+            [".gemini"]
+        )
+        XCTAssertEqual(
+            AppLibrary.resolvePrivateHomePaths(
+                bundleID: nil,
+                cachedPaths: [".gemini", "a/../../../Desktop", "/etc", "."]
+            ),
+            [".gemini"]
+        )
+    }
+
+    func testPerformCleanupRemovesPrivateHomeAndBundleCopyWithinContainer() throws {
+        let fm = FileManager.default
+        let container = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("cleanup-\(UUID().uuidString)", isDirectory: true)
+        let homes = container.appendingPathComponent("homes", isDirectory: true)
+        let bundles = container.appendingPathComponent("bundles", isDirectory: true)
+        let outside = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("outside-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: homes, withIntermediateDirectories: true)
+        try fm.createDirectory(at: bundles, withIntermediateDirectories: true)
+        try fm.createDirectory(at: outside, withIntermediateDirectories: true)
+        addTeardownBlock {
+            try? fm.removeItem(at: container)
+            try? fm.removeItem(at: outside)
+        }
+
+        _ = try ShadowHome.prepare(slug: "App", isolationKey: "deadbeef", isolating: [".gemini"], under: homes)
+        let token = homes.appendingPathComponent("App-deadbeef/.gemini/token")
+        XCTAssertTrue(fm.createFile(atPath: token.path, contents: Data("secret".utf8)))
+
+        let bundleDir = bundles.appendingPathComponent("App-deadbeef", isDirectory: true)
+        try fm.createDirectory(at: bundleDir, withIntermediateDirectories: true)
+
+        AppLibrary.performCleanup(
+            AppLibrary.PendingCleanup(
+                kind: .clearPrivateHome,
+                path: homes.appendingPathComponent("App-deadbeef").path,
+                slug: "App",
+                isolationKey: "deadbeef",
+                isolatedPaths: [".gemini"]
+            ),
+            containerRoot: container
+        )
+        XCTAssertFalse(fm.fileExists(atPath: token.path))
+
+        AppLibrary.performCleanup(
+            AppLibrary.PendingCleanup(
+                kind: .removePrivateHome,
+                path: homes.appendingPathComponent("App-deadbeef").path,
+                slug: "App",
+                isolationKey: "deadbeef"
+            ),
+            containerRoot: container
+        )
+        XCTAssertFalse(fm.fileExists(atPath: homes.appendingPathComponent("App-deadbeef").path))
+
+        AppLibrary.performCleanup(
+            AppLibrary.PendingCleanup(kind: .removeBundleCopy, path: bundleDir.path),
+            containerRoot: container
+        )
+        XCTAssertFalse(fm.fileExists(atPath: bundleDir.path))
+
+        // Paths escaping the container must never be removed.
+        let victim = outside.appendingPathComponent("keep.txt")
+        XCTAssertTrue(fm.createFile(atPath: victim.path, contents: Data("safe".utf8)))
+        AppLibrary.performCleanup(
+            AppLibrary.PendingCleanup(
+                kind: .removeBundleCopy,
+                path: bundles.path + "/../../" + outside.lastPathComponent
+            ),
+            containerRoot: container
+        )
+        XCTAssertTrue(fm.fileExists(atPath: victim.path))
+    }
 }
 
 /// Turning what someone typed into paths.
@@ -113,10 +206,30 @@ final class IsolationOverrideParsingTests: XCTestCase {
     /// Nothing that escapes the home directory, and nothing empty.
     func testRefusesPathsThatWouldNotStayInTheHome() {
         XCTAssertEqual(IsolationOverrides.parse("../../etc"), [])
+        XCTAssertEqual(IsolationOverrides.parse("a/../../../Desktop"), [])
+        XCTAssertEqual(IsolationOverrides.parse("~/.gemini/../../../Desktop"), [])
+        XCTAssertEqual(IsolationOverrides.parse("./.gemini"), [])
+        XCTAssertEqual(IsolationOverrides.parse("a/./b"), [])
+        XCTAssertEqual(IsolationOverrides.parse(".gemini\0/etc"), [])
+        XCTAssertEqual(IsolationOverrides.parse("~someone/.ssh"), [])
+        XCTAssertEqual(IsolationOverrides.parse("a//b"), [])
+        XCTAssertEqual(IsolationOverrides.parse("a\\b"), [])
         XCTAssertEqual(IsolationOverrides.parse("."), [])
+        XCTAssertEqual(IsolationOverrides.parse(".."), [])
         XCTAssertEqual(IsolationOverrides.parse("~/"), [])
         XCTAssertEqual(IsolationOverrides.parse(", ,"), [])
         XCTAssertEqual(IsolationOverrides.parse(""), [])
+    }
+
+    func testValidatesRawRelativePathsStrictly() {
+        XCTAssertTrue(IsolationOverrides.isValidHomeRelativePath(".gemini"))
+        XCTAssertTrue(IsolationOverrides.isValidHomeRelativePath(".config/thing"))
+        XCTAssertFalse(IsolationOverrides.isValidHomeRelativePath("/etc"))
+        XCTAssertFalse(IsolationOverrides.isValidHomeRelativePath("a/../../../Desktop"))
+        XCTAssertFalse(IsolationOverrides.isValidHomeRelativePath("a/./b"))
+        XCTAssertFalse(IsolationOverrides.isValidHomeRelativePath("."))
+        XCTAssertFalse(IsolationOverrides.isValidHomeRelativePath(".."))
+        XCTAssertFalse(IsolationOverrides.isValidHomeRelativePath("foo\0bar"))
     }
 
     func testRoundTripsThroughTheDisplayForm() {

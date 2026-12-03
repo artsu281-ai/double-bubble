@@ -42,13 +42,16 @@ common questions in plain language, no implementation details.
   window.
 - English/Russian/Kyrgyz localization, an appearance theme (Terracotta/Light/
   Dark/System), and two levels of interface density.
-- An optional once-a-day check for new releases, which links you to one
-  rather than installing anything. It is the app's only network request —
-  anonymous, and switched off with a single toggle. See
-  [docs/USER_GUIDE.md](docs/USER_GUIDE.md#updates).
+- An optional once-a-day check for new GitHub releases. Nothing is
+  downloaded or installed automatically — only when you click **Update and
+  Restart** in the update banner does Double Bubble download the release zip,
+  verify its bundle ID, version, and code signature, clear quarantine, replace
+  the `.app`, and relaunch. See [docs/USER_GUIDE.md](docs/USER_GUIDE.md#updates).
 
 ## Requirements
 
+- Apple Silicon Mac (M1–M4 / `arm64`) — [`project.yml`](project.yml) and
+  release builds target `arm64` only.
 - macOS 14.0+ (Sonoma) — to build and to run.
 - Xcode 16.0+, Swift 5.10.
 - Optional: [XcodeGen](https://github.com/yonaskolb/XcodeGen), if you need

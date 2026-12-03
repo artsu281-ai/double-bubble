@@ -281,7 +281,25 @@ final class LaunchEngine: @unchecked Sendable {
     static func slug(for appName: String) -> String {
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
         let cleaned = appName.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" }
-        return String(cleaned)
+        let result = String(cleaned)
+        return result.isEmpty ? "App" : result
+    }
+
+    /// Sanitizes an arbitrary display name into a single safe bundle filename stem
+    /// (never empty, never `.` or `..`, and never containing `/`, `\`, `:`, NUL, or control chars).
+    static func safeWrapperName(_ raw: String, fallback: String = "Account") -> String {
+        let sanitizedScalars = raw.unicodeScalars.compactMap { scalar -> Character? in
+            if scalar == "\0" || scalar.properties.generalCategory == .control { return nil }
+            if scalar == "/" || scalar == "\\" || scalar == ":" { return "_" }
+            return Character(scalar)
+        }
+        var cleaned = String(sanitizedScalars).trimmingCharacters(in: .whitespacesAndNewlines)
+        while cleaned.hasPrefix(".") { cleaned.removeFirst() }
+        cleaned = cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
+        if cleaned.isEmpty || cleaned == "." || cleaned == ".." || cleaned.contains("..") {
+            return fallback == raw ? "Account" : safeWrapperName(fallback, fallback: "Account")
+        }
+        return cleaned
     }
 
     // MARK: - Detect Strategy (pure, no side effects)
@@ -346,12 +364,36 @@ final class LaunchEngine: @unchecked Sendable {
     /// The home this account runs with, built and refreshed — `nil` when the
     /// app keeps nothing outside the profile, and for a default-profile
     /// account, which exists precisely to open on the shared login.
-    private func privateHome(for appURL: URL, slug: String, account: Account) -> URL? {
-        guard !account.usesDefaultProfile else { return nil }
+    ///
+    /// Never swallows preparation errors: falling back to `nil` would pass an
+    /// empty `HOME=` override and silently launch the app inside the user's real
+    /// home directory.
+    private func privateHome(for appURL: URL, slug: String, account: Account) throws -> URL? {
         let paths = privateHomePaths(for: appURL)
-        guard !paths.isEmpty else { return nil }
-        return try? ShadowHome.prepare(
-            slug: slug, isolationKey: account.isolationKey, isolating: paths)
+        return try preparePrivateHome(
+            paths: paths,
+            slug: slug,
+            isolationKey: account.isolationKey,
+            usesDefaultProfile: account.usesDefaultProfile
+        )
+    }
+
+    func preparePrivateHome(
+        paths: [String],
+        slug: String,
+        isolationKey: String,
+        usesDefaultProfile: Bool,
+        shadowRoot: URL = ShadowHome.root
+    ) throws -> URL? {
+        guard !usesDefaultProfile, !paths.isEmpty else { return nil }
+        do {
+            return try ShadowHome.prepare(
+                slug: slug, isolationKey: isolationKey, isolating: paths, under: shadowRoot)
+        } catch {
+            Diagnostics.launch.error(
+                "private home preparation failed for \(slug)-\(isolationKey): \(error.localizedDescription, privacy: .public)")
+            throw LaunchError.privateHomePreparationFailed(error.localizedDescription)
+        }
     }
 
     func bundleID(for appURL: URL) -> String? {
@@ -403,6 +445,13 @@ final class LaunchEngine: @unchecked Sendable {
         return (String(data: data, encoding: .utf8) ?? "").contains("library-validation")
     }
 
+    /// True when the bundle lives inside Apple's protected `/System` volume
+    /// (such as App Store or Apple system apps) and relies on system containers
+    /// that cannot be re-signed and run as a standalone copy.
+    func isAppleSystemBundle(for appURL: URL) -> Bool {
+        appURL.resolvingSymlinksInPath().standardizedFileURL.path.hasPrefix("/System/")
+    }
+
     func sandboxInfo(for appURL: URL) -> SandboxInfo {
         let empty = SandboxInfo(isSandboxed: false, appGroups: [])
 
@@ -421,9 +470,11 @@ final class LaunchEngine: @unchecked Sendable {
         guard let plist = try? PropertyListSerialization.propertyList(
             from: data, options: [], format: nil) as? [String: Any] else { return empty }
 
+        let standardGroups = (plist["com.apple.security.application-groups"] as? [String]) ?? []
+        let restrictedGroups = (plist["com.apple.private.security.restricted-application-groups"] as? [String]) ?? []
         return SandboxInfo(
             isSandboxed: (plist["com.apple.security.app-sandbox"] as? Bool) ?? false,
-            appGroups: (plist["com.apple.security.application-groups"] as? [String]) ?? []
+            appGroups: standardGroups + restrictedGroups
         )
     }
 
@@ -483,10 +534,16 @@ final class LaunchEngine: @unchecked Sendable {
             if FileManager.default.isExecutableFile(atPath: path) { return path }
         }
         let macosDir = appURL.appendingPathComponent("Contents/MacOS")
-        let items = (try? FileManager.default.contentsOfDirectory(atPath: macosDir.path)) ?? []
-        for item in items where !item.hasSuffix(".dylib") {
+        let fm = FileManager.default
+        let ignoredExtensions: Set<String> = ["framework", "dsym", "dylib", "so"]
+        let items = ((try? fm.contentsOfDirectory(atPath: macosDir.path)) ?? []).sorted()
+        for item in items where !item.hasPrefix(".") {
+            let ext = (item as NSString).pathExtension.lowercased()
+            guard !ignoredExtensions.contains(ext) else { continue }
             let path = macosDir.appendingPathComponent(item).path
-            if FileManager.default.isExecutableFile(atPath: path) { return path }
+            var isDir: ObjCBool = false
+            guard fm.fileExists(atPath: path, isDirectory: &isDir), !isDir.boolValue else { continue }
+            if fm.isExecutableFile(atPath: path) { return path }
         }
         return nil
     }
@@ -526,7 +583,16 @@ final class LaunchEngine: @unchecked Sendable {
     /// error at launch time.
     func canUpgradeForDistinctIcons(appURL: URL, strategy: LaunchStrategy) -> Bool {
         guard Self.supportsDistinctIconsUpgrade(strategy) else { return false }
+        guard !requiresOriginalBundle(for: appURL) else { return false }
         return !usesLibraryValidation(for: appURL)
+    }
+
+    func resolvedStrategy(for appURL: URL, distinctIcons: Bool) -> LaunchStrategy {
+        let strategy = detectStrategy(for: appURL)
+        guard distinctIcons, canUpgradeForDistinctIcons(appURL: appURL, strategy: strategy) else {
+            return strategy
+        }
+        return Self.upgradedForDistinctIcons(strategy)
     }
 
     /// Human-readable version of a bundle, as "1.2.3 (456)".
@@ -558,15 +624,7 @@ final class LaunchEngine: @unchecked Sendable {
         _ = appURL.startAccessingSecurityScopedResource()
         defer { appURL.stopAccessingSecurityScopedResource() }
 
-        var strategy = detectStrategy(for: appURL)
-        // Guarded here as well as in the UI: a preference saved before an app
-        // was known to refuse copies would otherwise still produce one, and
-        // for a Chromium browser that silently costs the second profile.
-        if distinctIcons,
-           !requiresOriginalBundle(for: appURL),
-           !usesLibraryValidation(for: appURL) {
-            strategy = Self.upgradedForDistinctIcons(strategy)
-        }
+        let strategy = resolvedStrategy(for: appURL, distinctIcons: distinctIcons)
         let slug = Self.slug(for: appName)
 
         // Read before launching: a copy-based launch rebuilds the copy from
@@ -768,8 +826,9 @@ final class LaunchEngine: @unchecked Sendable {
         let fm = FileManager.default
         try fm.createDirectory(at: accountDir, withIntermediateDirectories: true)
 
-        let wrapperURL = wrapperLocation(in: accountDir, fallbackName: account.name.isEmpty ? slug : account.name)
-        let home = privateHome(for: appURL, slug: slug, account: account)
+        let safeFallback = Self.safeWrapperName(account.name, fallback: slug)
+        let wrapperURL = wrapperLocation(in: accountDir, fallbackName: safeFallback)
+        let home = try privateHome(for: appURL, slug: slug, account: account)
 
         // The wrapper is rebuilt only when something it contains changed.
         //
@@ -855,18 +914,34 @@ final class LaunchEngine: @unchecked Sendable {
     /// here.
     func wrapperLocation(in accountDir: URL, fallbackName: String) -> URL {
         let fm = FileManager.default
+        let accountBase = accountDir.standardizedFileURL
         let bundles = ((try? fm.contentsOfDirectory(atPath: accountDir.path)) ?? [])
-            .filter { $0.hasSuffix(".app") }
+            .filter {
+                $0.hasSuffix(".app")
+                    && !$0.contains("/")
+                    && !$0.contains("\0")
+                    && $0 != "."
+                    && $0 != ".."
+            }
             .sorted()
-        guard let first = bundles.first else {
-            return accountDir.appendingPathComponent("\(fallbackName).app")
+        if let first = bundles.first {
+            for extra in bundles.dropFirst() {
+                let extraURL = accountDir.appendingPathComponent(extra)
+                guard extraURL.standardizedFileURL.deletingLastPathComponent() == accountBase else { continue }
+                Self.unregister(bundleAt: extraURL.path)
+                try? fm.removeItem(at: extraURL)
+            }
+            let firstURL = accountDir.appendingPathComponent(first)
+            if firstURL.standardizedFileURL.deletingLastPathComponent() == accountBase {
+                return firstURL
+            }
         }
-        for extra in bundles.dropFirst() {
-            let path = accountDir.appendingPathComponent(extra).path
-            Self.unregister(bundleAt: path)
-            try? fm.removeItem(atPath: path)
+        let safeName = Self.safeWrapperName(fallbackName)
+        let candidate = accountDir.appendingPathComponent("\(safeName).app")
+        if candidate.standardizedFileURL.deletingLastPathComponent() == accountBase {
+            return candidate
         }
-        return accountDir.appendingPathComponent(first)
+        return accountDir.appendingPathComponent("Account.app")
     }
 
     /// Assembles a minimal .app wrapper that exec's another binary.
@@ -1043,7 +1118,8 @@ final class LaunchEngine: @unchecked Sendable {
         let accountDir = bundleRoot.appendingPathComponent(
             "\(slug)-\(account.isolationKey)", isDirectory: true
         )
-        let appName = appURL.deletingPathExtension().lastPathComponent
+        let rawAppName = appURL.deletingPathExtension().lastPathComponent
+        let appName = Self.safeWrapperName(rawAppName, fallback: slug)
         let copyURL = accountDir.appendingPathComponent(appName + ".app")
         let fingerprintURL = accountDir.appendingPathComponent(".doublebubble-fingerprint")
 
@@ -1056,7 +1132,7 @@ final class LaunchEngine: @unchecked Sendable {
                 dataDirectory: dataDirectory(slug: slug, account: account).path)
         } ?? []
         let bakedArgument = Self.fingerprintForm(ofIsolationArguments: isolationArguments)
-        let homeDir = privateHome(for: appURL, slug: slug, account: account)
+        let homeDir = try privateHome(for: appURL, slug: slug, account: account)
         let fingerprint = copyFingerprint(
             appURL: appURL, account: account, bakedArgument: bakedArgument,
             bubbleCount: bubbleCount, homeDir: homeDir)
@@ -1194,10 +1270,18 @@ final class LaunchEngine: @unchecked Sendable {
             // Drop the wrapper (kilobytes, rebuilt on next launch — nothing
             // worth keeping). The account's data lives in ~/.double_bubble/data
             // and stays.
-            DispatchQueue.global().asyncAfter(deadline: .now() + 3) {
-                try? FileManager.default.removeItem(
-                    at: instance.bundleCopyURL.deletingLastPathComponent()
-                )
+            let wrapperDir = instance.bundleCopyURL.deletingLastPathComponent()
+            let canonicalRoot = bundleRoot.resolvingSymlinksInPath().standardizedFileURL
+            let canonicalTarget = wrapperDir.resolvingSymlinksInPath().standardizedFileURL
+            let rootPrefix = canonicalRoot.path.hasSuffix("/") ? canonicalRoot.path : canonicalRoot.path + "/"
+            guard canonicalTarget.path.hasPrefix(rootPrefix) else { break }
+            let pid = instance.pid
+            DispatchQueue.global(qos: .utility).async {
+                let deadline = Date().addingTimeInterval(3)
+                while Date() < deadline && kill(pid, 0) == 0 {
+                    Thread.sleep(forTimeInterval: 0.05)
+                }
+                try? FileManager.default.removeItem(at: wrapperDir)
             }
         case .bundleCopy, .copyThenFlag:
             // Kept, not dropped: launchViaBundleCopy reuses this exact copy
@@ -1495,10 +1579,19 @@ final class LaunchEngine: @unchecked Sendable {
                 dataDirectory: dataDirectory(slug: slug, account: account).path)
         } ?? []
         let bakedArgument = Self.fingerprintForm(ofIsolationArguments: isolationArguments)
+        let homeDir: URL?
+        let fingerprintValid: Bool
+        do {
+            homeDir = try privateHome(for: appURL, slug: slug, account: account)
+            fingerprintValid = true
+        } catch {
+            homeDir = nil
+            fingerprintValid = false
+        }
         let fingerprint = copyFingerprint(
             appURL: appURL, account: account,
             bakedArgument: bakedArgument, bubbleCount: bubbleCount,
-            homeDir: privateHome(for: appURL, slug: slug, account: account)
+            homeDir: homeDir
         )
         // But only where the rebrand can vouch for it. It redrew the tile and
         // nothing else: if the copy was already out of date in some other way
@@ -1508,7 +1601,7 @@ final class LaunchEngine: @unchecked Sendable {
         // notice. Left stale, that Open rebuilds it, which is what was owed.
         let fingerprintURL = accountDir.appendingPathComponent(".doublebubble-fingerprint")
         let stored = try? String(contentsOf: fingerprintURL, encoding: .utf8)
-        if Self.rebrandCovers(stored: stored, current: fingerprint) {
+        if fingerprintValid, Self.rebrandCovers(stored: stored, current: fingerprint) {
             try? fingerprint.write(to: fingerprintURL, atomically: true, encoding: .utf8)
         }
 
@@ -1558,12 +1651,26 @@ final class LaunchEngine: @unchecked Sendable {
     /// The copy's real executable, once `bakeIsolationFlag` has demoted it from
     /// `CFBundleExecutable` to an ordinary file. Found by elimination — the
     /// plist no longer names it, and `--deep` does not re-sign it on its own.
-    private func bakedBinary(in copyURL: URL) -> URL? {
+    func bakedBinary(in copyURL: URL) -> URL? {
         let macos = copyURL.appendingPathComponent("Contents/MacOS")
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: macos.path)) ?? []
-        guard names.contains(Self.launcherName),
-              let real = names.first(where: { $0 != Self.launcherName }) else { return nil }
-        return macos.appendingPathComponent(real)
+        let fm = FileManager.default
+        let names = ((try? fm.contentsOfDirectory(atPath: macos.path)) ?? []).sorted()
+        guard names.contains(Self.launcherName) else { return nil }
+        let ignoredExtensions: Set<String> = ["framework", "dsym", "dylib", "so"]
+        let candidates = names.filter { name in
+            guard name != Self.launcherName, !name.hasPrefix(".") else { return false }
+            let ext = (name as NSString).pathExtension.lowercased()
+            guard !ignoredExtensions.contains(ext) else { return false }
+            let path = macos.appendingPathComponent(name).path
+            var isDir: ObjCBool = false
+            guard fm.fileExists(atPath: path, isDirectory: &isDir), !isDir.boolValue else { return false }
+            return fm.isExecutableFile(atPath: path)
+        }
+        let bundleStem = copyURL.deletingPathExtension().lastPathComponent
+        if let matchingBundle = candidates.first(where: { $0 == bundleStem }) {
+            return macos.appendingPathComponent(matchingBundle)
+        }
+        return candidates.first.map { macos.appendingPathComponent($0) }
     }
 
     private func patchInfoPlist(at plistURL: URL, displayName: String, key: String) throws {
@@ -1655,6 +1762,7 @@ enum LaunchError: LocalizedError {
     case launchFailed
     case sandboxedAppGroup
     case libraryValidation
+    case privateHomePreparationFailed(String)
 
     var errorDescription: String? {
         switch self {
@@ -1663,6 +1771,8 @@ enum LaunchError: LocalizedError {
         case .launchFailed:    return "Failed to launch. System apps and heavily sandboxed apps may not work."
         case .sandboxedAppGroup, .libraryValidation:
             return "This app can't be run twice by copying it."
+        case .privateHomePreparationFailed(let detail):
+            return "Could not prepare isolated home directory: \(detail)"
         }
     }
 
@@ -1679,6 +1789,8 @@ enum LaunchError: LocalizedError {
                  + "this position almost always accept a data-directory flag "
                  + "instead — if this one does, add it to the knowledge base "
                  + "and no copy is needed."
+        case .privateHomePreparationFailed:
+            return "Double Bubble aborted the launch so this app would not read or write your real home directory."
         default:
             return nil
         }

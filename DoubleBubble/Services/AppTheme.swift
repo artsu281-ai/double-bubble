@@ -5,9 +5,8 @@ import AppKit
 ///
 /// Light and Dark just pin macOS's own appearance. Terracotta is the one
 /// house theme: the warm clay and cream ConstantaAI signs its work with,
-/// deliberately opposite the cool blue-violet of the Double Bubble mark, so
-/// the two read as brand and product rather than competing for the same
-/// colour.
+/// echoing the stepped clay and cream tones of the Double Bubble mark
+/// (`BubbleMark`) so the app and its icon share one palette.
 enum AppTheme: String, CaseIterable, Identifiable {
     // Order is the picker's order, and the house theme leads it. Raw values
     // are untouched so settings saved before this still resolve.
@@ -25,7 +24,7 @@ enum AppTheme: String, CaseIterable, Identifiable {
         // colour: the option people want is "the normal one", and a colour
         // name reads like one choice among equals.
         case .terracotta: return L("Default")
-        case .system: return L("System")
+        case .system: return L("System appearance")
         case .light: return L("Light")
         case .dark: return L("Dark")
         }

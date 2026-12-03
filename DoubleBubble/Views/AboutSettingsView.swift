@@ -294,7 +294,7 @@ private struct GeneralSection: View {
 
             SettingsRow(
                 title: L("Check for Updates"),
-                subtitle: L("Asks GitHub once a day whether a newer release exists — nothing is downloaded or installed for you. This is the only time Double Bubble uses the network, and the request says nothing about you or the accounts you run.")
+                subtitle: L("Asks GitHub Releases once a day whether a newer version exists. Nothing is downloaded automatically — an update is only downloaded and installed when you click Update and Restart, and the check sends nothing about you or your accounts.")
             ) {
                 Toggle("", isOn: Binding(
                     get: { checkForUpdates },
@@ -422,6 +422,13 @@ private struct AboutSection: View {
                     updateStatus
                     appIcon
                 }
+            }
+
+            SettingsRow(
+                title: L("System Requirements"),
+                subtitle: L("Apple Silicon (M1–M4 / arm64) · macOS 14.0 (Sonoma) or newer.")
+            ) {
+                EmptyView()
             }
         }
     }

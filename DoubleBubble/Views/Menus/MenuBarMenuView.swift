@@ -7,6 +7,7 @@ import AppKit
 /// where it was the only view in a file otherwise made of scenes.
 struct MenuBarMenuView: View {
     @ObservedObject var library: AppLibrary
+    var onOpenWindowReady: ((@escaping () -> Void) -> Void)? = nil
     @ObservedObject private var monitor = ProcessMonitor.shared
     // See the same property on `LibraryView`: `L(...)` alone doesn't subscribe
     // this view to language changes, only reading `localizer` during `body` does.
@@ -43,6 +44,10 @@ struct MenuBarMenuView: View {
             // NSApp.windows, which is empty once the window has been closed —
             // so the menu item silently did nothing.
             Button(L("Open Double Bubble…")) {
+                if let mainWindow = NSApp.windows.first(where: { $0.identifier?.rawValue.contains("main") == true }),
+                   mainWindow.isMiniaturized {
+                    mainWindow.deminiaturize(nil)
+                }
                 openWindow(id: "main")
                 NSApp.activate(ignoringOtherApps: true)
             }
@@ -52,6 +57,9 @@ struct MenuBarMenuView: View {
             Divider()
 
             Button(L("Quit")) { NSApp.terminate(nil) }
+        }
+        .onAppear {
+            onOpenWindowReady?({ openWindow(id: "main") })
         }
     }
 

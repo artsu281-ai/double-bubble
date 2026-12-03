@@ -28,35 +28,48 @@ struct AccountTile: View {
 
     var body: some View {
         VStack(spacing: Metrics.s) {
-            AccountAvatar(
-                account: account,
-                size: density.tileAvatarSize,
-                isRunning: isRunning,
-                tile: library.tile(for: account, in: app)
-            )
-                .padding(.top, Metrics.xs)
+            Button {
+                handleTap()
+            } label: {
+                VStack(spacing: Metrics.s) {
+                    AccountAvatar(
+                        account: account,
+                        size: density.tileAvatarSize,
+                        isRunning: isRunning,
+                        tile: library.tile(for: account, in: app)
+                    )
+                        .padding(.top, Metrics.xs)
 
-            VStack(spacing: 2) {
-                Text(account.name)
-                    .font(.rowTitle)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
+                    VStack(spacing: 2) {
+                        Text(account.name)
+                            .font(.rowTitle)
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
 
-                HStack(spacing: Metrics.xs) {
-                    if isRunning, let instance = library.instance(for: account.id) {
-                        RunningDot(size: 5)
-                        Text(instance.launchedAt, style: .relative).monospacedDigit()
-                    } else if let last = account.lastOpenedAt {
-                        Text(last.formatted(.relative(presentation: .named).locale(AppLocale.current)))
-                    } else {
-                        Text(L("Never opened"))
+                        HStack(spacing: Metrics.xs) {
+                            if isRunning, let instance = library.instance(for: account.id) {
+                                RunningDot(size: 5)
+                                Text(instance.launchedAt, style: .relative).monospacedDigit()
+                            } else if let last = account.lastOpenedAt {
+                                Text(last.formatted(.relative(presentation: .named).locale(AppLocale.current)))
+                            } else {
+                                Text(L("Never opened"))
+                            }
+                        }
+                        .font(.meta)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
                     }
+                    .frame(maxWidth: .infinity)
                 }
-                .font(.meta)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+                .padding([.top, .horizontal], Metrics.m)
+                .contentShape(Rectangle())
             }
-            .frame(maxWidth: .infinity)
+            .buttonStyle(.plain)
+            .accessibilityLabel(account.name)
+            .accessibilityValue(accessibilityValue)
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
 
             Button {
                 toggle()
@@ -76,8 +89,9 @@ struct AccountTile: View {
             .buttonStyle(.bordered)
             .tint(isRunning ? Color.secondary : palette.accentColor)
             .disabled(isBusy || (!isRunning && !canOpen))
+            .accessibilityLabel(isRunning ? L("Stop \(account.name)") : L("Open \(account.name)"))
+            .padding([.horizontal, .bottom], Metrics.m)
         }
-        .padding(Metrics.m)
         .frame(maxWidth: .infinity)
         .background(background)
         .contentShape(RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
@@ -87,9 +101,7 @@ struct AccountTile: View {
         // window that changed without any motion at all.
         .motion(Motion.state, value: isRunning)
         .motion(Motion.state, value: isSelected || isHighlighted)
-        .onTapGesture { handleTap() }
         .contextMenu { AccountMenu(library: library, ui: ui, app: app, account: account) }
-        .accessibilityLabel(label)
     }
 
     @ViewBuilder
@@ -125,9 +137,15 @@ struct AccountTile: View {
         }
     }
 
-    private var label: String {
-        var parts = [account.name]
-        parts.append(isRunning ? L("Running") : L("Not running"))
+    private var accessibilityValue: String {
+        var parts = [isRunning ? L("Running") : L("Not running")]
+        if isRunning, let instance = library.instance(for: account.id) {
+            parts.append(instance.launchedAt.formatted(.relative(presentation: .named).locale(AppLocale.current)))
+        } else if let last = account.lastOpenedAt {
+            parts.append(L("Last opened \(last.formatted(.relative(presentation: .named).locale(AppLocale.current)))"))
+        } else {
+            parts.append(L("Never opened"))
+        }
         return parts.joined(separator: ", ")
     }
 

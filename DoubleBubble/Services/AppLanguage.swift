@@ -19,7 +19,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     @MainActor
     var label: String {
         switch self {
-        case .system: return L("System")
+        case .system: return L("System language")
         case .english: return "English"
         case .russian: return "Русский"
         case .kyrgyz: return "Кыргызча"

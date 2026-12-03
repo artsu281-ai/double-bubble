@@ -1236,6 +1236,23 @@
         }
       }
     },
+    "Apple Silicon (M1–M4 / arm64) · macOS 14.0 (Sonoma) or newer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Silicon (M1–M4 / arm64) · macOS 14.0 (Sonoma) или новее."
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple Silicon (M1–M4 / arm64) · macOS 14.0 (Sonoma) же андан жаңысы."
+          }
+        }
+      }
+    },
     "Application": {
       "extractionState": "manual",
       "localizations": {
@@ -1423,19 +1440,19 @@
         }
       }
     },
-    "Asks GitHub once a day whether a newer release exists — nothing is downloaded or installed for you. This is the only time Double Bubble uses the network, and the request says nothing about you or the accounts you run.": {
+    "Asks GitHub Releases once a day whether a newer version exists. Nothing is downloaded automatically — an update is only downloaded and installed when you click Update and Restart, and the check sends nothing about you or your accounts.": {
       "extractionState": "manual",
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Раз в день проверяет на GitHub, не вышла ли новая версия — ничего не скачивается и не устанавливается автоматически. Это единственный случай, когда Double Bubble обращается к сети, и запрос не содержит никаких данных о вас или ваших аккаунтах."
+            "value": "Раз в день проверяет в GitHub Releases, не вышла ли новая версия. Ничего не скачивается автоматически — обновление загружается и устанавливается только после нажатия «Обновить и перезапустить», а проверка не отправляет никаких данных о вас или ваших аккаунтах."
           }
         },
         "ky": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Күнүнө бир жолу GitHub аркылуу жаңы версия бар-жогун текшерет — сиз үчүн эч нерсе жүктөлүп алынбайт же орнотулбайт. Бул Double Bubble тармакты колдонгон жалгыз учур, жана суроо-талапта сиз же сиз иштеткен аккаунттар жөнүндө эч кандай маалымат болбойт."
+            "value": "Күнүнө бир жолу GitHub Releases аркылуу жаңы версия бар-жогун текшерет. Эч нерсе автоматтык түрдө жүктөлбөйт — жаңыртуу сиз «Жаңыртуу жана кайра иштетүү» баскычын басканда гана жүктөлүп орнотулат, жана текшерүүдө сиз же аккаунттарыңыз жөнүндө эч кандай маалымат жөнөтүлбөйт."
           }
         }
       }
@@ -7067,23 +7084,6 @@
         }
       }
     },
-    "System": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Системный"
-          }
-        },
-        "ky": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Тутум"
-          }
-        }
-      }
-    },
     "System Permissions": {
       "extractionState": "manual",
       "localizations": {
@@ -7097,6 +7097,69 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Тутум уруксаттары"
+          }
+        }
+      }
+    },
+    "System Requirements": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системные требования"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тутумдук талаптар"
+          }
+        }
+      }
+    },
+    "System appearance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системное"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тутумдук"
+          }
+        }
+      }
+    },
+    "System language": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системный"
+          }
+        },
+        "ky": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тутум тили"
           }
         }
       }

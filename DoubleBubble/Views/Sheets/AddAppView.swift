@@ -95,8 +95,12 @@ struct AddAppView: View {
                     .foregroundStyle(.secondary)
             }
 
-            if let selected, selected.blocked {
-                blockedNotice(for: selected)
+            if let selected {
+                if selected.blocked {
+                    blockedNotice(for: selected)
+                } else if selected.requiresOriginalBundle && !isAdded(selected) {
+                    originalBundleNotice(for: selected)
+                }
             }
         } buttons: {
             Button(L("Choose Another…")) { chooseManually() }
@@ -221,6 +225,11 @@ struct AddAppView: View {
                     .font(.meta)
                     .foregroundStyle(palette.warning)
                     .labelStyle(.titleAndIcon)
+            } else if entry.requiresOriginalBundle {
+                Label(entry.isolationLabel, systemImage: "info.circle")
+                    .font(.meta)
+                    .foregroundStyle(.secondary)
+                    .labelStyle(.titleAndIcon)
             } else {
                 Text(entry.isolationLabel)
                     .font(.meta)
@@ -257,10 +266,17 @@ struct AddAppView: View {
         NoticeCard(tone: .warning, symbol: "exclamationmark.triangle.fill") {
             Text(L("\(entry.name) can’t run two accounts"))
                 .font(.cardTitle)
-            Text(L("It has to run from the bundle it was installed in, so there is nowhere for a second, separate profile to live."))
-                .font(.rowSubtitle)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            if let reason = entry.blockedReason {
+                Text(reason)
+                    .font(.rowSubtitle)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(L("It has to run from the bundle it was installed in, so there is nowhere for a second, separate profile to live."))
+                    .font(.rowSubtitle)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             if let bundleID = entry.bundleID,
                let alternative = AppKnowledgeBase.alternative(forBundleID: bundleID) {
@@ -269,6 +285,17 @@ struct AddAppView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+        }
+    }
+
+    private func originalBundleNotice(for entry: InstalledApps.Entry) -> some View {
+        NoticeCard(tone: .info, symbol: "info.circle.fill") {
+            Text(L("Runs the app with its own user-data directory."))
+                .font(.cardTitle)
+            Text("\(entry.name) launches from its original bundle using --user-data-dir. Each account keeps its own data, while all open instances share one Dock icon.")
+                .font(.rowSubtitle)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

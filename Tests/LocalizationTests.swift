@@ -131,6 +131,33 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(untranslated(into: "ky"), [], "these fall back to English in a Kyrgyz interface")
     }
 
+    func testThemeAndLanguageSystemKeysAreDistinct() {
+        XCTAssertNil(Self.catalogue["System"], "Theme and language must not share a single 'System' key")
+
+        let themeEntry = Self.catalogue["System appearance"] as? [String: Any]
+        let languageEntry = Self.catalogue["System language"] as? [String: Any]
+        XCTAssertNotNil(themeEntry)
+        XCTAssertNotNil(languageEntry)
+
+        let themeLocs = themeEntry?["localizations"] as? [String: Any]
+        let languageLocs = languageEntry?["localizations"] as? [String: Any]
+
+        let ruTheme = ((themeLocs?["ru"] as? [String: Any])?["stringUnit"] as? [String: Any])?["value"] as? String
+        let ruLanguage = ((languageLocs?["ru"] as? [String: Any])?["stringUnit"] as? [String: Any])?["value"] as? String
+        XCTAssertEqual(ruTheme, "Системное")
+        XCTAssertEqual(ruLanguage, "Системный")
+        XCTAssertNotEqual(ruTheme, ruLanguage)
+    }
+
+    func testRunningCountKeyExistsAndKeepsSpecifier() {
+        let entry = Self.catalogue["%lld running"] as? [String: Any]
+        let locs = entry?["localizations"] as? [String: Any]
+        let ru = ((locs?["ru"] as? [String: Any])?["stringUnit"] as? [String: Any])?["value"] as? String
+        let ky = ((locs?["ky"] as? [String: Any])?["stringUnit"] as? [String: Any])?["value"] as? String
+        XCTAssertEqual(ru, "Запущено: %lld")
+        XCTAssertEqual(ky, "Иштеп жатат: %lld")
+    }
+
     private func untranslated(into language: String) -> [String] {
         var untranslated: [String] = []
         for (key, entry) in Self.catalogue {

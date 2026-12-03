@@ -3,18 +3,25 @@ import AppKit
 
 @main
 struct DoubleBubbleApp: App {
-    @StateObject private var library = AppLibrary()
+    @StateObject private var library: AppLibrary
     /// One window means one shared state object; with a `WindowGroup` this
     /// would have to be a `@FocusedObject` so the menu acted on the right one.
     @StateObject private var ui = LibraryUIState()
     @ObservedObject private var localizer = Localizer.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
+    init() {
+        let library = AppLibrary()
+        _library = StateObject(wrappedValue: library)
+        appDelegate.library = library
+    }
+
     var body: some Scene {
         Window("Double Bubble", id: "main") {
-            LibraryView(library: library, ui: ui)
+            LibraryView(library: library, ui: ui) { opener in
+                appDelegate.openMainWindow = opener
+            }
                 .frame(minWidth: Metrics.windowMinWidth, minHeight: Metrics.windowMinHeight)
-                .onAppear { appDelegate.library = library }
                 // Belt and braces with `application(_:open:)` below: SwiftUI
                 // delivers a URL to whichever of the two it decides on, and
                 // `AppLibrary.open` refuses a second launch of an account
@@ -43,11 +50,17 @@ struct DoubleBubbleApp: App {
 
         // Menu Bar Extra
         MenuBarExtra {
-            MenuBarMenuView(library: library)
+            MenuBarMenuView(library: library) { opener in
+                appDelegate.openMainWindow = opener
+            }
                 .environment(\.locale, localizer.locale)
                 .id(localizer.language)
         } label: {
-            Label(L("Double Bubble"), systemImage: "bubbles.and.sparkles.fill")
+            MenuBarExtraLabel { opener in
+                if appDelegate.openMainWindow == nil {
+                    appDelegate.openMainWindow = opener
+                }
+            }
         }
         .menuBarExtraStyle(.menu)
 
@@ -65,6 +78,18 @@ struct DoubleBubbleApp: App {
     }
 }
 
+private struct MenuBarExtraLabel: View {
+    var onOpenWindowReady: (@escaping () -> Void) -> Void
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        Label(L("Double Bubble"), systemImage: "bubbles.and.sparkles.fill")
+            .onAppear {
+                onOpenWindowReady { openWindow(id: "main") }
+            }
+    }
+}
+
 // MARK: - App Delegate
 //
 // SwiftUI's Scene lifecycle has no hook for "should the app quit right now" —
@@ -73,12 +98,15 @@ struct DoubleBubbleApp: App {
 // both: they keep running, but nothing can Stop or re-attach to them until
 // the app relaunches and re-discovers them.
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    /// Set once the window has appeared. A URL that launched this app can
-    /// arrive before then, so it waits here until there is a library to
-    /// answer it.
+    /// Assigned immediately during `DoubleBubbleApp.init()`, and also handles
+    /// any pending URLs that arrived before then.
     weak var library: AppLibrary? {
         didSet { flushPendingURLs() }
     }
+
+    /// SwiftUI's `openWindow(id: "main")` action, forwarded so Dock clicks
+    /// reopen the main window even after SwiftUI destroys the closed `NSWindow`.
+    var openMainWindow: (() -> Void)?
 
     private var pendingURLs: [URL] = []
 
@@ -138,12 +166,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return alert.runModal() == .alertFirstButtonReturn ? .terminateNow : .terminateCancel
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        library?.flushPendingCleanups()
+    }
+
     /// Brings the window back when the Dock icon is clicked with no window
     /// open — otherwise the click does nothing and the app looks hung.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
-        guard !hasVisibleWindows else { return true }
-        NSApp.windows.first { $0.identifier?.rawValue.contains("main") == true }?
-            .makeKeyAndOrderFront(nil)
+        let mainWindow = NSApp.windows.first {
+            $0.identifier?.rawValue.contains("main") == true
+        }
+        if let mainWindow, mainWindow.isVisible {
+            return true
+        }
+        if let mainWindow, mainWindow.isMiniaturized {
+            mainWindow.deminiaturize(nil)
+            mainWindow.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return true
+        }
+        if let openMainWindow {
+            openMainWindow()
+        } else {
+            mainWindow?.makeKeyAndOrderFront(nil)
+        }
+        NSApp.activate(ignoringOtherApps: true)
         return true
     }
 }

@@ -29,7 +29,8 @@ xattr -cr "/Applications/Double Bubble.app"
 
 Prefer to build it yourself? See the [README](../README.md#building-and-running).
 
-macOS 14.0 (Sonoma) or newer.
+Requires an Apple Silicon Mac (M1–M4 / arm64) running macOS 14.0 (Sonoma) or
+newer.
 
 ## First run
 
@@ -150,19 +151,26 @@ The settings icon in the top-right of the main window (or ⌘,):
 
 ## Updates
 
-Double Bubble asks GitHub once a day whether a newer release exists. If one
-does, a bar appears at the top of the window with a link to it; dismissing
-that bar hides that particular version, and a later one will still show up.
-Nothing is downloaded or installed for you — the app is signed ad hoc, so
-installing an update always means unzipping it and approving it in
-Gatekeeper yourself, exactly as with the first install.
+Double Bubble asks GitHub Releases once a day whether a newer release exists.
+If one does, a banner appears at the top of the window with a **What’s new**
+link to the release page; dismissing that banner hides that particular version,
+and a later one will still show up.
 
-**This check is the only time Double Bubble uses the network.** It is an
-anonymous GET of a public URL: no account is involved, nothing identifies
-you or your machine, and nothing is sent about which apps you manage or how
-many accounts you run. Turn it off in **Settings → General → Check for
-Updates** and the app makes no network requests at all; **About** still has
-a button to check by hand whenever you want.
+Nothing is downloaded or installed automatically. Only when you click **Update
+and Restart** in the banner (available when the release includes a `.zip` asset
+and the `.app` sits in a writable directory such as `/Applications`) does
+Double Bubble download the release archive, verify its bundle identifier,
+version, and code signature, swap the `.app` in place (clearing
+`com.apple.quarantine` so it opens without a Gatekeeper prompt), and relaunch
+itself. If the app lives in a folder without write access, the banner links to
+the release page so you can download and install it manually.
+
+The daily check is an anonymous GET of a public GitHub API URL: no account is
+involved, nothing identifies you or your machine, and nothing is sent about
+which apps you manage or how many accounts you run. Turn it off in **Settings →
+General → Check for Updates** to disable automatic checks; **About** still has
+a **Check Now** button to check by hand whenever you want, and the only other
+network request happens if you click **Update and Restart**.
 
 ## Known limitations
 
