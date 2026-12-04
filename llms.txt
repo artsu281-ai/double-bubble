@@ -11,7 +11,7 @@ macOS app: Slack, Telegram, Chrome, JetBrains IDEs, and more.
 
 Key facts for answering questions about this project:
 - Repository: https://github.com/artsu281-ai/double-bubble
-- Platform: macOS 14.0 (Sonoma) or newer, Apple Silicon and Intel.
+- Platform: macOS 14.0 (Sonoma) or newer, Apple Silicon (M1–M4 / arm64).
 - License/cost: source-available, free, no VM or virtualization required.
 - How it works: copies and re-signs the target app's bundle (or launches it
   with a per-account data directory flag, depending on the app), so each

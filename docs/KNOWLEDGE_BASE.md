@@ -27,16 +27,20 @@ struct IsolationDescriptor {
     let description: String     // human-readable description for the UI
     let persistsData: Bool      // whether data survives between sessions
     var requiresOriginalBundle: Bool = false
+    var privateHomePaths: [String] = []
 }
 ```
 
-`requiresOriginalBundle` is a separate, strictest flag: the app must run
-only from the original bundle — a copy is not acceptable for it at all
-(the typical case is Chromium browsers with library validation, whose
-launcher re-executes through the bundle itself and drops the argv it was
-given). This is a constraint a branded Dock icon simply has to yield to:
-without a copy there's nowhere to put a branded icon, and a working second
-profile matters more than a nice-looking tile.
+`requiresOriginalBundle` means the app must run only from the original bundle
+and cannot be copied (the typical case is Chromium browsers with library
+validation, whose launcher re-executes through the bundle itself and drops
+the argv it was given). Those apps are **not blocked** — they run via
+`--user-data-dir` from the original bundle, sharing one Dock icon rather than
+getting branded per-account icons.
+
+`privateHomePaths` lists home-relative directories (such as `.gemini` for
+Antigravity / Antigravity IDE) where an app keeps sign-in state outside
+`--user-data-dir`, triggering per-account `ShadowHome` isolation.
 
 ## Current registry (abridged)
 
@@ -44,6 +48,7 @@ profile matters more than a nice-looking tile.
 |---|---|---|---|
 | Claude Desktop | `com.anthropic.claudefordesktop` | `copyThenFlag(--user-data-dir)` | Its Keychain access group is tied to the Team ID — a plain `--user-data-dir` isn't enough, re-signing is needed too |
 | Cursor | `com.todesktop.230313mzl4w4u92` | `electronUserDataDir` | |
+| Antigravity / Antigravity IDE | `com.google.antigravity` / `com.google.antigravity-ide` | `electronUserDataDir`, `privateHomePaths: [".gemini"]` | Isolates both Chromium profile and `~/.gemini` via `ShadowHome` |
 | Windsurf | `com.exafunction.windsurf` | `electronUserDataDir` | |
 | VS Code | `com.microsoft.VSCode` / `com.microsoft.vscode` | `electronUserDataDir` | |
 | Zed | `dev.zed.zed` | `configDir(--config-dir, false)` | |

@@ -2,9 +2,11 @@
 
 ## The big picture
 
-Double Bubble is a classic SwiftUI app with a single source of truth and
-no network layer at all: every bit of state lives locally, either on disk
-or in the process's own memory.
+Double Bubble is a classic SwiftUI app with a single source of truth where
+all library state lives locally, either on disk or in the process's own
+memory. The only network activity is an optional once-a-day check against
+GitHub Releases (`UpdateChecker`) and a user-confirmed archive download when
+you click **Update and Restart** (`Updater`).
 
 ```
 DoubleBubbleApp (Scene)
@@ -40,15 +42,18 @@ The entry point is
 - `MenuBarExtra` — a second, independent UI on top of the same
   `AppLibrary`: a list of accounts with their running status and
   Open/Stop buttons, right from the menu bar, no need to open the window.
-- There's deliberately no Settings scene (`Settings {}`): settings live in
-  a popover off the main window's toolbar, so `⌘,` doesn't create a second
-  window duplicating the same controls.
-- `AppDelegate` intercepts `applicationShouldTerminate` — the only way in
-  AppKit to answer "is it actually okay to quit right now." SwiftUI's
-  Scene lifecycle has no hook for that. If `library` has even one running
-  account, a warning appears: quitting won't kill those processes — they
-  keep running in the background, and Double Bubble reattaches to them on
-  its next launch.
+- `Settings { SettingsView(library: library) }` — a dedicated Settings window
+  reachable via `⌘,`, the application menu, or the toolbar gear button.
+- `AppDelegate` is wired to `library` eagerly in `DoubleBubbleApp.init()` (so
+  launch-time deep links and quit checks never race window appearance) and
+  receives SwiftUI's `openWindow(id: "main")` hook so clicking the Dock icon
+  reopens a closed or minimized main window (`applicationShouldHandleReopen`).
+- `AppDelegate` also intercepts `applicationShouldTerminate` — the only way in
+  AppKit to answer "is it actually okay to quit right now" (SwiftUI's Scene
+  lifecycle has no hook for that) — and flushes pending cleanups in
+  `applicationWillTerminate`. If `library` has even one running account, a
+  warning appears: quitting won't kill those processes — they keep running in
+  the background, and Double Bubble reattaches to them on its next launch.
 
 ## Data flow: opening an account
 
@@ -118,7 +123,7 @@ each responsible for exactly one thing:
 | [`AccountIcon`](../DoubleBubble/Services/AccountIcon.swift) | Importing and normalizing a custom account picture (square, ≤256px) |
 | [`NotificationService`](../DoubleBubble/Services/NotificationService.swift) | System notifications for a launch failure when there's no open window to show an alert in |
 | [`AppTheme`](../DoubleBubble/Services/AppTheme.swift) | Appearance themes and the `ThemePalette` views read directly via `Environment` |
-| [`AppLanguage`](../DoubleBubble/Services/AppLanguage.swift) | Overriding `AppleLanguages`, which needs a relaunch |
+| [`AppLanguage`](../DoubleBubble/Services/AppLanguage.swift) / [`Localization`](../DoubleBubble/Services/Localization.swift) | Live interface language switching (`Localizer`) plus persisting `AppleLanguages` across relaunches |
 | [`InterfaceDensity`](../DoubleBubble/Services/InterfaceDensity.swift) | The one interface-wide sizing knob (Comfortable/Compact) |
 | [`LaunchAtLogin`](../DoubleBubble/Services/LaunchAtLogin.swift) | A wrapper around `SMAppService` for launch-at-login |
 | [`DiskUsage`](../DoubleBubble/Services/DiskUsage.swift) | Asynchronously computing a folder's size on disk (to show how much an account "weighs") |

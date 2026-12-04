@@ -30,8 +30,8 @@ lines) is the app's one window, a `NavigationSplitView`:
 - **`SidebarAddButton`** — the entry point for adding a new app to the
   library (picking a `.app` via `NSOpenPanel`, behind
   `AppLibrary.addApp(at:)`).
-- **`SettingsToolbarButton`** — the settings popover in the toolbar's
-  top-right corner (see below for why it isn't a separate `⌘,` window).
+- **`SettingsToolbarButton`** — opens the `Settings` window from the
+  toolbar's top-right corner (alongside `⌘,` and the application menu).
 
 Editing an account (`EditingAccount`, routed through `.sheet(item:)`) and
 removing an app (`removingApp`, through `.alert`) are both driven by this
@@ -48,27 +48,24 @@ of the same app), and a custom picture via
 ### Settings — `SettingsView`
 
 [`AboutSettingsView.swift`](../DoubleBubble/Views/AboutSettingsView.swift)
-is **not a separate window** — it's a popover embedded in the main
-window's toolbar. The reason is spelled out in the code: a SwiftUI
-`Settings {}` scene would claim `⌘,` and create a second window with
-partly the same functionality, duplicating controls in two places instead
-of one. Four sections inside one scrolling `Form`, the same principle
-macOS's own System Settings uses — what's rarely touched is kept separate
-from what's used every day:
+backs the app's SwiftUI `Settings {}` scene (`⌘,`, application menu, and the
+toolbar gear button all open this single window). Five sections inside one
+scrolling `Form`, following macOS System Settings conventions — everyday
+toggles stay separate from rarely touched controls:
 
 1. **Interface** (`InterfaceSettingsTab`) — the appearance theme
    ([`AppTheme`](#appearance-themes)) and interface density
    ([`InterfaceDensity`](#interface-density-interfacedensity)).
 2. **General** (`GeneralSettingsTab`) — everyday toggles: launch at login
    ([`LaunchAtLogin`](../DoubleBubble/Services/LaunchAtLogin.swift)),
-   notifications on launch failure.
+   notifications on launch failure, and daily GitHub Releases update checks.
 3. **Language** (`LanguageSettingsSection`) — switching between EN/RU/KY/
    System, see [below](#localization).
 4. **Advanced** (`AdvancedSettingsTab`) — "dangerous" operations that need
    direct access to `library` (resetting/clearing data at the whole-
    library level).
-5. **About** (`AboutSection`) — version, copyright, publisher logo
-   (`PublisherLogo` from `Assets.xcassets`).
+5. **About** (`AboutSection`) — version, publisher logo
+   (`PublisherLogo` from `Assets.xcassets`), and manual **Check Now**.
 
 ### Menu Bar Extra
 
@@ -136,20 +133,17 @@ of apps who'd rather see more at once without scrolling).
 
 ## Localization
 
-[`AppLanguage.swift`](../DoubleBubble/Services/AppLanguage.swift) — EN/RU/KY
-+ System; strings live in
+[`AppLanguage.swift`](../DoubleBubble/Services/AppLanguage.swift) and
+[`Localization.swift`](../DoubleBubble/Services/Localization.swift) handle
+EN/RU/KY + System; strings live in
 [`Localizable.xcstrings`](../DoubleBubble/Localizable.xcstrings) (a String
-Catalog, Xcode's modern format). macOS resolves the app's language at
-launch from `AppleLanguages`, so a language change can't take effect on
-the fly — the picker is upfront about that and offers
-`AppLanguage.relaunch()` (opens a fresh copy of the app and quits the
-current one).
+Catalog, Xcode's modern format).
 
-`AppLanguage.launchedWith` records the language the process actually
-started with — comparing against it is what keeps the relaunch warning
-from showing unless switching the language would genuinely change
-something (toggling back and forth within one session shouldn't nag the
-user for no reason).
+Switching language takes effect immediately with no relaunch: `Localizer`
+loads the chosen `.lproj` bundle and updates the scene's `\.locale` and
+`.id(localizer.language)`, while `AppLanguage.apply(_:)` also writes
+`AppleLanguages` so the preference persists across restarts. The same picker
+is available on the welcome sheet on first launch.
 
 ## Icons and branding
 

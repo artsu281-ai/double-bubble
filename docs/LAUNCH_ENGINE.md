@@ -1,9 +1,9 @@
 # LaunchEngine — how a second copy gets launched
 
-[`LaunchEngine.swift`](../DoubleBubble/Services/LaunchEngine.swift) (962
-lines) is Double Bubble's core. Everything else in the app is UI and
-persistence wrapped around one question: "how do you get a second instance
-of this specific `.app` to start up with its own data."
+[`LaunchEngine.swift`](../DoubleBubble/Services/LaunchEngine.swift) is
+Double Bubble's core. Everything else in the app is UI and persistence
+wrapped around one question: "how do you get a second instance of this
+specific `.app` to start up with its own data."
 
 ## The problem
 
@@ -59,10 +59,18 @@ Before actually copying/signing a bundle, `LaunchEngine` asks `codesign`:
   (`LaunchError.sandboxedAppGroup`) instead of letting the user run into a
   broken copy on their own.
 - **`usesLibraryValidation(for:)`** — parses `codesign -dv`'s output for
-  `library-validation`. A bundle like that flat-out refuses to launch
-  after an ad-hoc re-sign ("Can't open the application," with no sane
-  reason from the system) — this covers every Chromium browser. Also
-  blocked ahead of time (`LaunchError.libraryValidation`).
+  `library-validation`. A bundle like that refuses to launch after an ad-hoc
+  re-sign, so copy-based strategies (`bundleCopy` / `copyThenFlag`) reject it
+  ahead of time (`LaunchError.libraryValidation`). Chromium browsers ship
+  with library validation and `requiresOriginalBundle: true`, so they are
+  **not** blocked: they stay on `.electronFlag` (`--user-data-dir`) from the
+  original bundle without copying it (sharing one Dock icon).
+
+All isolated paths (`account.name`, bundle/data directories, and per-account
+`ShadowHome` directories for apps declaring `privateHomePaths` such as
+`.gemini`) are validated with strict path-component checks and canonical
+symlink containment (`resolvingSymlinksInPath`), and `ShadowHome` throws on
+setup failure rather than silently falling back to the user's real `HOME`.
 
 Both checks are cached in `AppLibrary` (`sandboxCache`,
 `libraryValidationCache`) — `codesign` is an external process; calling it

@@ -9,10 +9,9 @@ account is throttled, the other keeps going.
 Double Bubble isn't an add-on or a hack bolted onto Claude Desktop — it's a
 general-purpose, native macOS app (SwiftUI + AppKit). The same mechanism
 runs multiple isolated copies of **any** macOS app — Slack, Telegram,
-Chrome, JetBrains IDEs, and more — each in its own Dock icon, with its own
-name, color, and (where possible) its own icon. Claude Desktop/Claude Code
-is just the most motivating example: this very conversation is running on
-it right now, inside one of the cloned accounts.
+Chrome, Antigravity, JetBrains IDEs, and more — each in its own Dock icon,
+with its own name, color, and (where possible) its own icon. Claude Desktop /
+Claude Code is just the most motivating example.
 
 The name comes from what a single cell looks like as it splits into two —
 that's the motion the app's mark traces
@@ -91,18 +90,27 @@ swift build
 xcodebuild test -project DoubleBubble.xcodeproj -scheme DoubleBubble -destination 'platform=macOS'
 ```
 
-Four suites, and each exists because the thing it checks has already shipped
-broken at least once:
+Eleven suites (`134` tests), covering regressions that have shipped broken or
+security/isolation invariants worth pinning down:
 
-- **Bulk naming** — numbering used to restart at 1 and ignore the names already
-  in use, so "three more accounts" collided with two that existed.
-- **Version comparison** — comparing release tags as strings puts 1.0.9 above
-  1.0.10, and the symptom is an update that is simply never offered.
-- **Shadow home** — the per-account `HOME`, including that clearing an account
-  takes its sign-in and that removing one does not reach through its symlinks.
-- **Localization** — that every `L("…")` in the source has a key in the
-  catalogue, and that no translation reorders format specifiers without
-  positional ones.
+- **Launch engine & stale copies** (`LaunchEngineTests`, `StaleCopyTests`) —
+  Chromium `requiresOriginalBundle` vs copy-blocked App Store / App Group apps,
+  executable filtering, fingerprint reuse, and path containment checks.
+- **Library persistence & deep links** (`LibraryLoadTests`, `DeepLinkTests`) —
+  refusing to wipe a damaged library when a backup exists and routing
+  `doublebubble://` URLs safely.
+- **Launch arguments & bulk naming** (`LaunchArgumentsTests`, `BulkNamingTests`) —
+  custom CLI flags and non-colliding numbering when creating accounts in bulk.
+- **Version comparison** (`VersionComparisonTests`) — comparing release tags
+  numerically rather than lexicographically (`1.0.9` vs `1.0.10`).
+- **Shadow home** (`ShadowHomeTests`) — per-account `HOME` isolation
+  (including `.gemini` for Antigravity), canonical symlink containment, and
+  refusing to fall back to the real home on setup errors.
+- **Appearance & contrast** (`PaletteContrastTests`, `DockIconAppearanceTests`) —
+  WCAG contrast across themes and light/dark Dock icon selection.
+- **Localization** (`LocalizationTests`) — that every `L("…")` in the source
+  has a key in the catalogue, and that no translation reorders format
+  specifiers without positional ones.
 
 That last check is not a nicety. `L()` takes a `String.LocalizationValue`, and
 Xcode's extractor does not look inside a wrapper, so a new string reaches the
